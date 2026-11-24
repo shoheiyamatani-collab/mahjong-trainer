@@ -82,6 +82,16 @@ describe("seven-shape wait training", () => {
     expect(() => buildSevenShapeQuestion(20)).toThrow();
   });
 
+  it.each(["m", "p", "s"] as const)("takes 1, 2, 4 and 7 for 2333456%s", (suit) => {
+    const question = buildSevenShapeQuestion(7, suit);
+    expect(question.tiles).toEqual([2, 3, 3, 3, 4, 5, 6]);
+    expect(question.suit).toBe(suit);
+    expect(question.waits).toEqual([1, 2, 4, 7]);
+    expect(question.remainingTiles).toEqual({ 1: 4, 2: 3, 4: 3, 7: 4 });
+    expect(evaluateSevenShapeAnswer(question.waits, [1, 2, 4, 7])).toBe(true);
+    expect(evaluateSevenShapeAnswer(question.waits, [1, 4, 7])).toBe(false);
+  });
+
   it("evaluates exact multi-wait answers and toggles selected ranks", () => {
     expect(evaluateSevenShapeAnswer([1, 4, 7], [7, 1, 4])).toBe(true);
     expect(evaluateSevenShapeAnswer([1, 4, 7], [1, 4])).toBe(false);

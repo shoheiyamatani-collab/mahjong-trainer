@@ -1712,7 +1712,8 @@ function ChinitsuMistakeReview({
 
 function SevenShapeTrainingMode() {
   const [trainingMode, setTrainingMode] = useState<SevenShapeMode>("basic");
-  const [question, setQuestion] = useState<SevenShapeQuestion>(() => generateSevenShapeQuestion("basic"));
+  // The static HTML and the first client render must grade the same hand.
+  const [question, setQuestion] = useState<SevenShapeQuestion>(() => buildSevenShapeQuestion(7, "m"));
   const [selected, setSelected] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);

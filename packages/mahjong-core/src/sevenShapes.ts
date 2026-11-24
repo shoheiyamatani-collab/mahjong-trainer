@@ -88,7 +88,7 @@ export const SEVEN_SHAPE_PATTERNS: SevenShapePattern[] = [
     waits: [1, 2, 4, 7],
     difficulty: "standard",
     hint: "333を暗刻として使う場合と、3を雀頭にする場合を両方確認。",
-    explanation: "2333456は333を面子に固定する見方と、3を雀頭候補にする見方が重なります。"
+    explanation: "2が来ると22を雀頭にして333と456が完成します。33を雀頭にする見方では、1なら123と456、4なら234と456、7なら234と567です。"
   },
   {
     id: 8,
