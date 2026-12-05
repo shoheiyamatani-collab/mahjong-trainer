@@ -1,5 +1,5 @@
 import { countsToTiles, GOOD_WAIT_THRESHOLD, SUPER_GOOD_WAIT_THRESHOLD, parseHand } from "@mahjong-trainer/mahjong-core";
-import { tileAssetName, type TileFigure } from "../../components/TileFigures";
+import { getTileName, tileAssetName, type TileFigure } from "../../components/TileFigures";
 import { CHECKER_SAMPLE_HAND } from "../../tools/toolLearningExamples";
 import { getCheckerLearningResults } from "../../tools/toolLearningResults";
 import { requestedLearningGuides } from "./requestedGuideData";
@@ -9,11 +9,15 @@ import { comboTheoryGuide } from "./comboTheoryGuide";
 import { scoreOrasuCaseStudy } from "./scoreOrasuCaseStudy";
 import { availablePracticalGuides } from "./practicalArticles";
 import type { StudyCase } from "./practicalArticles/types";
+import { checkerHref } from "./practicalArticles/studyAnalysis";
+import { checkerReplayHand, getCheckerReplayExample, getUkeireCountingExample } from "./ukeireWorkedExamples";
 
 export type LearningGuideSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  diagrams?: { label: string; tiles: string[] }[];
+  link?: { href: string; label: string };
   table?: { caption: string; headers: string[]; rows: string[][] };
   sources?: { label: string; href: string }[];
   caseStudies?: StudyCase[];
@@ -55,6 +59,11 @@ const goodShapeExample = getCheckerLearningResults()[0]!;
 const goodShapePercent = Math.round(goodShapeExample.goodShapeRate * 100);
 const superGoodShapePercent = Math.round(goodShapeExample.superGoodShapeRate * 100);
 const checkerExampleHref = `/analysis/mahjong-tool?hand=${encodeURIComponent(parseHand(CHECKER_SAMPLE_HAND).join(","))}#checker-workspace`;
+const countingExample = getUkeireCountingExample();
+const replay = getCheckerReplayExample();
+const [threePin, sevenPin] = replay.comparisons;
+const tileAssets = (counts: number[]) => countsToTiles(counts).map((tile) => tileAssetName(tile));
+const replayHref = checkerHref(checkerReplayHand);
 
 const foundationalLearningGuides: LearningGuide[] = [
   {
@@ -73,32 +82,35 @@ const foundationalLearningGuides: LearningGuide[] = [
         ]
       },
       {
-        heading: "受け入れは種類と枚数で見る",
+        heading: "両方の形に効く牌は一度だけ数える",
         paragraphs: [
-          "有効牌の種類は『何種類の牌で前進するか』、受け入れ枚数は『その牌が最大何枚残っているか』です。同じ牌を自分で使っていれば、その分だけ残り枚数は減ります。",
-          "たとえば4萬5萬は3萬と6萬の2種類を受けます。どちらも手牌や河に見えていなければ最大8枚ですが、3萬を2枚使っていれば最大6枚です。実戦では場に見えている牌も差し引きます。"
-        ]
+          "下の13枚は一向聴です。23萬は1・4萬、56萬は4・7萬で順子になります。4萬を引いたときはどちらの順子を残すか選べますが、引いた牌は1枚です。",
+          `この手の受け入れは1・4・7萬の3種。二つの両面を8枚ずつと足すのではなく、4萬を一度だけ数えるので理論${countingExample.theoretical.ukeireCount}枚です。場に4萬が2枚見えていれば、4萬の残りだけが2枚に減り、合計は${countingExample.unseen.ukeireCount}枚です。`
+        ],
+        diagrams: [
+          { label: "通常手・門前の13枚", tiles: tileAssets(countingExample.counts) },
+          { label: "手牌とは別に見えた牌", tiles: tileAssets(countingExample.visible) }
+        ],
+        table: {
+          caption: "場に4萬が2枚見えている場合の数え方",
+          headers: ["有効牌", "手牌だけ", "公開牌を反映"],
+          rows: countingExample.theoretical.ukeire.map(({ tile, remaining }) => [
+            getTileName(tileAssetName(tile)),
+            `${remaining}枚`,
+            `${countingExample.unseen.ukeire.find((item) => item.tile === tile)!.remaining}枚`
+          ])
+        }
       },
       {
-        heading: "牌効率から外れる判断もある",
+        heading: "別の手牌でも同じ順で数える",
         paragraphs: [
-          "受け入れ最大は有力な基準ですが、ドラを使い切る、役を残す、安全牌を持つ、放銃を避けるといった目的で別の候補を選ぶことがあります。",
-          "まず牌理上の基準を知り、その基準から外れる理由を説明できるようにすることが上達につながります。牌効率は答えを固定するものではなく、判断の出発点です。"
+          "候補を一つ切った後の手牌を作り、次に引いてシャンテン数が進む牌を重複なしで書き出します。四枚から手牌と河・副露・ドラ表示牌などにある同種牌を引き、残りを足します。鳴かれた牌を河と副露で二重に引かないことも大切です。",
+          "枚数を比べた後、一向聴なら次のツモでどんなテンパイが残るかも見てみましょう。"
         ],
-        bullets: ["序盤は速度と打点の伸びを比較する", "他家から攻撃が入ったら安全度も加える", "オーラスは必要な点数と着順を優先する"]
+        link: { href: "/learn/guides/one-shanten-ukeire", label: "一向聴からテンパイした後の待ちも比較する" }
       }
     ],
-    figures: [
-      {
-        title: "両面とペンチャンの受け入れを比べる",
-        description: "どちらもあと1枚で順子になりますが、有効牌の種類と最大枚数が違います。",
-        badges: ["受け入れ比較"],
-        rows: [
-          { label: "両面形", tiles: ["man4", "man5"], resultLabel: "有効牌", resultTiles: ["man3", "man6"], tone: "answer", note: "3萬・6萬の2種、見えていなければ最大8枚です。" },
-          { label: "ペンチャン", tiles: ["sou1", "sou2"], resultLabel: "有効牌", resultTiles: ["sou3"], note: "3索の1種、見えていなければ最大4枚です。" }
-        ]
-      }
-    ],
+    figures: [],
     toolLink: { href: "/analysis/mahjong-tool", label: "牌理チェッカーで受け入れを比較する", description: "14枚の手牌を入力し、打牌候補ごとの有効牌と残り枚数を確認できます。" },
     relatedSlugs: ["what-is-tile-efficiency", "good-shape-rate", "mahjong-checker-examples", "visible-tiles-and-ukeire"]
   },
@@ -224,47 +236,59 @@ const foundationalLearningGuides: LearningGuide[] = [
     title: "牌理チェッカーの活用例",
     seoTitle: "麻雀牌理チェッカーの使い方｜何切るを受け入れ・良形率で比較",
     description: "雀フォリオの牌理チェッカーを使い、何切るの候補を受け入れ枚数、良形率、有効牌から検証する方法を解説します。",
-    lead: "牌理チェッカーは正解だけを受け取る道具ではありません。自分の候補を決めてから数値を比較し、予想と違った理由を牌の形に戻して確認すると、次の対局でも使える学びになります。",
-    takeaways: ["先に自分の打牌候補と理由を決める", "シャンテン数・受け入れ・良形率の順に見る", "数値の差を牌姿に戻して説明する"],
+    lead: "3筒切りと7筒切り。手牌だけ見れば同じ受け入れでも、河に8筒が2枚見えるとどう変わるでしょうか。雀フォリオの牌理チェッカーに同じ14枚を入れ、場に見えている牌だけを変えて確かめます。",
+    takeaways: ["総枚数が同じでも、有効牌の中身は違う", "公開牌を入力したら「未見枚数」を見る", "牌理の比較と、打点・守備の判断を分ける"],
     sections: [
       {
-        heading: "1. 14枚の手牌を入力する",
+        heading: "1. 手牌だけで同率になる理由を探す",
         paragraphs: [
-          "対局で迷った牌姿や練習したい14枚を入力します。同じ牌は4枚までです。入力が14枚になると、切る牌ごとの比較結果が表示されます。",
-          "解析する前に、自分なら何を切るかを一つか二つ決めます。理由も『受け入れが広そう』『両面が残りそう』のように短く言葉にしておきます。"
-        ]
+          "門前・通常手の学習用牌姿です。まず公開牌を入れず、3筒切りと7筒切りの行を比べます。どちらも一向聴ですが、筒子でテンパイに進める牌が一部異なります。",
+          "3筒切り後の467筒は5筒で456・567のどちらかを作れ、8筒では678ができます。一方、7筒切り後の346筒は2筒で234、5筒で345または456ができます。重なる5筒と萬子の有効牌は共通で、違うのは8筒と2筒の部分です。"
+        ],
+        diagrams: [{ label: "比較する14枚", tiles: tileAssets(replay.counts) }],
+        link: { href: replayHref, label: "この14枚を牌理チェッカーに読み込む" }
       },
       {
-        heading: "2. 候補を順番に比較する",
+        heading: "2. 8筒を2枚入力して未見枚数を比べる",
         paragraphs: [
-          "最初に進行欄を見て、シャンテン数を悪化させる候補を分けます。次に牌種類と枚数で速度を比べ、差が小さければ良形率と超良形率を見ます。",
-          "有効牌の画像を開くと、どの部分が受け入れの差を作っているか確認できます。数字だけで終わらせず、両面、くっつき、複合形のどれが残ったのかを探します。"
-        ]
+          "チェッカーで「場に見えている牌を反映」を開き、8筒を2枚追加します。ほかの公開牌は入力しません。3筒切りだけが8筒を受けるため、3筒切りの未見枚数だけが2枚減ります。",
+          "☆は手牌だけで比較した目安です。公開牌を入れた後は☆だけを見て判断せず、結果の「未見枚数」欄を確認してください。"
+        ],
+        diagrams: [{ label: "追加する公開牌", tiles: tileAssets(replay.visible) }],
+        table: {
+          caption: "同じ一向聴の2候補を抜粋（8筒2枚は手牌とは別に公開）",
+          headers: ["打牌", "有効牌", "理論枚数", "未見枚数"],
+          rows: replay.comparisons.map((row) => [
+            getTileName(tileAssetName(row.discard)),
+            row.ukeire.map((tile) => getTileName(tileAssetName(tile))).join("・"),
+            `${row.ukeireTiles}枚`,
+            `${row.unseen}枚`
+          ])
+        }
       },
       {
-        heading: "3. 実戦条件を最後に足す",
+        heading: "3. 対局の判断に戻す",
         paragraphs: [
-          "チェッカーは手牌の形を比較する道具です。ドラ、河、他家の仕掛け、巡目、点棒状況によって実戦の選択は変わります。牌理上の候補を確認した後に、局面の条件を足してください。",
-          "復習では、最善候補を暗記するより『なぜ自分の候補は受け入れが減ったのか』を確認します。見落とした有効牌を一つ覚えるだけでも、次に似た形が出たときの判断が速くなります。"
-        ],
-        bullets: ["結果を見る前に候補を決める", "上位2候補の有効牌を見比べる", "差を作った形を一つ言葉にする", "局面条件で結論が変わるか考える"]
+          "テンパイへの受け入れだけなら、この2候補では7筒切りが広くなります。ただし、未見牌には他家が持っている牌も含まれます。実際の山の残り枚数や、引ける確率とは別です。",
+          "実戦では4筒切り・6筒切りなども表で確認します。たとえば7筒がドラなら、わずかな受け入れ差のためにドラを手放すかを別途考えます。リーチを受けているなら、安全度を先に確認します。"
+        ]
       }
     ],
-    figures: [
-      {
-        title: "解析前に形の強さを予想する",
-        description: "両面、カンチャン、孤立牌など、受け入れを作っている部分を先に探します。",
-        badges: ["活用手順"],
-        rows: [
-          { label: "比較したい形", tiles: ["man4", "man5", "pin3", "pin5", "sou2"], note: "4萬5萬の両面、3筒5筒のカンチャン、孤立2索がそれぞれどの変化を持つか予想します。" },
-          { label: "両面の有効牌", tiles: ["man4", "man5"], resultLabel: "有効牌", resultTiles: ["man3", "man6"], tone: "answer", note: "結果画面では、候補ごとにこの内訳を確認します。" }
-        ],
-        link: { href: "/analysis/mahjong-tool", label: "この考え方で牌理チェッカーを使う" }
-      }
-    ],
-    screenshot: { src: "/tool-screenshots/ukeire-checker-comparison.png", alt: "牌理チェッカーで打牌候補ごとの受け入れ枚数と良形率を比較している画面", caption: "打牌候補ごとに、進行、牌種類、枚数、良形率、有効牌を比較できます。" },
-    toolLink: { href: "/analysis/mahjong-tool", label: "牌理チェッカーを開く", description: "サンプル牌姿から試すことも、自分の14枚を入力して比較することもできます。" },
-    relatedSlugs: ["tile-efficiency-and-ukeire", "good-shape-rate", "visible-tiles-and-ukeire"]
+    figures: [],
+    practice: {
+      heading: "見えている牌を入れ替えてみる",
+      description: "手牌は変更しません。「公開牌をクリア」を押し、次の2枚だけを追加します。",
+      items: [{
+        prompt: "今度は3筒切りと7筒切りのどちらが広い？",
+        tiles: tileAssets(replay.practiceVisible),
+        conditions: "上と同じ14枚。場に見えている牌は2筒2枚だけ。",
+        answer: `3筒切りが${threePin!.practiceUnseen}枚、7筒切りが${sevenPin!.practiceUnseen}枚です。`,
+        explanation: "2筒が有効なのは7筒切りの側です。手牌は同じで理論枚数も変わりませんが、公開牌を8筒から2筒へ変えると、この2候補の未見枚数の大小は逆になります。"
+      }]
+    },
+    toolLink: { href: replayHref, label: "練習と同じ14枚を読み込む", description: "手牌14枚が入ります。公開牌は本文に合わせて手入力してください。" },
+    additionalTools: [{ href: "/trainer/ukeire-max", label: "受け入れ最大を見つける練習", description: "場況を足す前に、手牌だけで受け入れを比べる練習です。" }],
+    relatedSlugs: ["tile-efficiency-and-ukeire", "visible-tiles-and-ukeire", "equal-ukeire-tiebreakers"]
   }
 ];
 

@@ -1856,23 +1856,37 @@ function SevenShapeTrainingMode() {
         {checked ? <AnswerResult result={isCorrect ? "correct" : "wrong"} /> : null}
         {checked ? (
           <div className="answerDetail">
-            <div className="answerCompare">
-              <div>
-                <div className="smallLabel">正解の待ち牌</div>
-                <TileStrip tiles={question.waits.map((rank) => chinitsuTile(rank, question.suit))} />
-                <p>{question.waits.length}種 / {question.waits.reduce((sum, rank) => sum + (question.remainingTiles[rank] ?? 0), 0)}枚</p>
-              </div>
-              <div>
-                <div className="smallLabel">自分の選択</div>
-                <TileStrip tiles={selected.map((rank) => chinitsuTile(rank, question.suit))} emptyText="未選択" />
-              </div>
-            </div>
-            <div className="explanationBox">{question.explanation}</div>
+            <SevenShapeAnswerDetails question={question} selected={selected} />
           </div>
         ) : null}
       </section>
     </section>
   );
+}
+
+function SevenShapeAnswerDetails({ question, selected }: { question: SevenShapeQuestion; selected: number[] }) {
+  const suited = (ranks: number[]) => ranks.map((rank) => chinitsuTile(rank, question.suit));
+  const missing = question.waits.filter((rank) => !selected.includes(rank));
+  const extra = selected.filter((rank) => !question.waits.includes(rank));
+
+  return <>
+    <div className="answerCompare">
+      <div>
+        <div className="smallLabel">正解の待ち牌</div>
+        <TileStrip tiles={suited(question.waits)} />
+        <p>{question.waits.length}種 / {question.waits.reduce((sum, rank) => sum + (question.remainingTiles[rank] ?? 0), 0)}枚</p>
+      </div>
+      <div>
+        <div className="smallLabel">自分の選択</div>
+        <TileStrip tiles={suited(selected)} emptyText="未選択" />
+      </div>
+    </div>
+    {missing.length || extra.length ? <div className="answerDetail answerCompare">
+      {missing.length ? <div><div className="smallLabel">見落とした待ち</div><TileStrip tiles={suited(missing)} /></div> : null}
+      {extra.length ? <div><div className="smallLabel">待ちではない選択</div><TileStrip tiles={suited(extra)} /></div> : null}
+    </div> : null}
+    <div className="explanationBox">{question.explanation}</div>
+  </>;
 }
 
 function SevenShapeMistakeReview({
@@ -1900,16 +1914,8 @@ function SevenShapeMistakeReview({
       <div className="answerDetail compactAnswerDetail">
         <div className="smallLabel">問題</div>
         <TileStrip tiles={mistake.question.tiles.map((rank) => chinitsuTile(rank, mistake.question.suit))} />
-        <div className="smallLabel">選択した待ち牌</div>
-        <TileStrip tiles={mistake.selected.map((rank) => chinitsuTile(rank, mistake.question.suit))} emptyText="未選択" />
         <AnswerResult result="wrong" />
-        <div className="smallLabel">正解の待ち牌</div>
-        <TileStrip tiles={mistake.question.waits.map((rank) => chinitsuTile(rank, mistake.question.suit))} />
-        <p>
-          {mistake.question.waits.length}種 /{" "}
-          {mistake.question.waits.reduce((sum, rank) => sum + (mistake.question.remainingTiles[rank] ?? 0), 0)}枚
-        </p>
-        <div className="explanationBox">{mistake.question.explanation}</div>
+        <SevenShapeAnswerDetails question={mistake.question} selected={mistake.selected} />
       </div>
       <div className="actions">
         <button disabled={index === 0} onClick={onPrevious} type="button">前の問題</button>

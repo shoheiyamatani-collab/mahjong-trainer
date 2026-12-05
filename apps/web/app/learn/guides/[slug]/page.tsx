@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArticleTileFigures, getTileName } from "../../../components/TileFigures";
+import { ArticleTileFigures, getTileName, TileStrip } from "../../../components/TileFigures";
 import { JsonLd } from "../../../components/JsonLd";
 import { ArticleTakeaways, ArticleText } from "../../../components/ArticleHighlights";
 import { getSiteUrl } from "../../../seoConfig";
@@ -70,6 +70,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <section className="articleSection" id={`guide-section-${index + 1}`} key={section.heading}>
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => <p key={paragraph}><ArticleText text={paragraph} emphasis={guideArticleEmphasis[guide.slug]} /></p>)}
+            {section.diagrams?.map(({ label, tiles }) => <figure className="learningGuideInlineHand" key={label}><figcaption>{label}</figcaption><TileStrip tiles={tiles} /></figure>)}
+            {section.link ? <p><Link href={section.link.href}>{section.link.label}</Link></p> : null}
             {section.caseStudies ? <StudyCases cases={section.caseStudies} /> : null}
             {section.bullets ? <ul className="deepDiveList">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul> : null}
             {section.table ? <table className="learningGuideComparisonTable">

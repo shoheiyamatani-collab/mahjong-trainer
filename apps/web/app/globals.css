@@ -6298,12 +6298,6 @@ body .homeHeroBrandRow .homeHeroLogo {
   background: #f9fbf7;
 }
 
-.tileFigureLead {
-  color: #4f5f59;
-  font-weight: 800;
-  line-height: 1.8;
-}
-
 .tileFigureGrid {
   display: grid;
   gap: 14px;
@@ -13902,8 +13896,7 @@ body .roadmapBoardPage {
   margin: 0;
 }
 
-.scoreLearningExample .tileFigureSection > h2,
-.scoreLearningExample .tileFigureLead {
+.scoreLearningExample .tileFigureSection > h2 {
   display: none;
 }
 
@@ -14193,6 +14186,15 @@ body .roadmapBoardPage {
   margin: 0;
   font-size: 1.05rem;
   line-height: 1.9;
+}
+
+.learningGuideInlineHand {
+  margin: 16px 0;
+}
+
+.learningGuideInlineHand figcaption {
+  margin-bottom: 6px;
+  font-weight: 700;
 }
 
 .learningGuideComparisonTable {

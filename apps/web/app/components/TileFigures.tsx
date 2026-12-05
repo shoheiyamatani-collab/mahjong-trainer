@@ -73,7 +73,6 @@ export function ArticleTileFigures({ figures }: { figures?: TileFigure[] }) {
   return (
     <section className="articleSection tileFigureSection">
       <h2>牌で見る例</h2>
-      <p className="tileFigureLead">牌の形を目で見ると、ルールや役の条件がかなりつかみやすくなります。</p>
       <div className="tileFigureGrid">
         {figures.map((figure) => (
           <article className={`tileFigureCard${figure.variant ? ` variant-${figure.variant}` : ""}`} key={figure.title}>

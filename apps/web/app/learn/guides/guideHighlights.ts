@@ -10,8 +10,8 @@ export const guideArticleEmphasis: Record<string, ArticleEmphasis[]> = {
   ],
   "tile-efficiency-and-ukeire": [
     { text: "いきなり受け入れ枚数だけを見ないこと", tone: "caution" },
-    { text: "実戦では場に見えている牌も差し引きます", tone: "key" },
-    { text: "牌効率は答えを固定するものではなく、判断の出発点です", tone: "key" }
+    { text: "4萬を一度だけ数える", tone: "key" },
+    { text: "鳴かれた牌を河と副露で二重に引かない", tone: "caution" }
   ],
   "good-shape-rate": [
     { text: "次に受け入れ枚数で速度を比べ、差が小さいときに良形率を見る", tone: "key" },
@@ -22,9 +22,8 @@ export const guideArticleEmphasis: Record<string, ArticleEmphasis[]> = {
     { text: "一つの分け方だけで待ちを決めると、三面待ちやノベタンを見落とします", tone: "caution" }
   ],
   "mahjong-checker-examples": [
-    { text: "解析する前に、自分なら何を切るかを一つか二つ決めます", tone: "key" },
-    { text: "数字だけで終わらせず", tone: "caution" },
-    { text: "牌理上の候補を確認した後に、局面の条件を足してください", tone: "key" }
+    { text: "3筒切りの未見枚数だけが2枚減ります", tone: "key" },
+    { text: "実際の山の残り枚数や、引ける確率とは別です", tone: "caution" }
   ],
   "five-block-theory": [
     { text: "基本のアガリ形は4面子1雀頭です", tone: "key" },
@@ -60,12 +59,12 @@ export const guideArticleEmphasis: Record<string, ArticleEmphasis[]> = {
     { text: "本場、供託、積み棒はこの20問には含めません", tone: "caution" }
   ],
   "what-is-tile-efficiency": [
-    { text: "まずシャンテン数を悪化させない候補を残します", tone: "key" },
-    { text: "距離と幅を混ぜないこと", tone: "caution" }
+    { text: "同じ段階にいる候補同士で比べる", tone: "key" },
+    { text: "『いい形に変わった』と『テンパイに一歩近づいた』を区別", tone: "caution" }
   ],
   "one-shanten-ukeire": [
-    { text: "同じ牌が複数の部分に効いても1種類として数えます", tone: "caution" },
-    { text: "枚数差が小さいときは、両面以上でテンパイする割合を比べます", tone: "key" }
+    { text: "次に13枚全体で何を待つかまで追います", tone: "key" },
+    { text: "ツモ一つの結果をその打牌全体の評価にしない", tone: "caution" }
   ],
   "rule-differences-and-calling": [
     { text: "この局面で自分は何を達成したいか", tone: "key" },

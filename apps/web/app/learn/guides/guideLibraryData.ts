@@ -19,6 +19,7 @@ type PreviewSource = {
   arrowBefore?: boolean;
 } & (
   | { kind?: "figure"; row: number; figure?: number; result?: boolean; slice?: [number, number] }
+  | { kind: "diagram"; section: number; diagram: number; slice?: [number, number] }
   | { kind: "practice"; item: number }
 );
 type LibraryDefinition = { slug: string; category: GuideLibraryCategory; keywords: string; preview: PreviewSource[] };
@@ -60,13 +61,15 @@ const libraryDefinitions: LibraryDefinition[] = [
     { row: 0, label: "現物", tone: "green" }, { row: 1, result: true, label: "スジ", tone: "blue" }, { row: 2, label: "カベ" }
   ] },
   { slug: "tile-efficiency-and-ukeire", category: "decision", keywords: "受け入れ ウケイレ 有効牌 枚数 牌理 シャンテン", preview: [
-    { row: 0, label: "両面", tone: "blue" }, { row: 0, result: true, label: "最大8枚", tone: "green", arrowBefore: true }
+    { kind: "diagram", section: 1, diagram: 0, slice: [0, 4], label: "受け入れが重なる形", tone: "blue" },
+    { kind: "diagram", section: 1, diagram: 1, label: "場に見えた牌", tone: "green" }
   ] },
   { slug: "score-calculation-practice", category: "scoring", keywords: "符 翻 ハン ロン ツモ 点数 満貫 練習", preview: [
     { kind: "practice", item: 0, label: "点数計算の練習牌姿" }
   ] },
-  { slug: "mahjong-checker-examples", category: "decision", keywords: "牌理チェッカー 解析 ツール 受け入れ 良形率", preview: [
-    { row: 1, label: "入力する形", tone: "blue" }, { row: 1, result: true, label: "有効牌を比較", tone: "green", arrowBefore: true }
+  { slug: "mahjong-checker-examples", category: "decision", keywords: "牌理チェッカー 解析 ツール 受け入れ 公開牌 未見枚数", preview: [
+    { kind: "diagram", section: 0, diagram: 0, slice: [5, 9], label: "切り方を比べる形", tone: "blue" },
+    { kind: "diagram", section: 1, diagram: 0, label: "公開牌を反映", tone: "green" }
   ] },
   { slug: "rule-differences-and-calling", category: "judgment", keywords: "天鳳 雀魂 Mリーグ ラス回避 順位 ルール 鳴き", preview: [
     { row: 0, slice: [10, 12], label: "白の対子" }, { row: 1, result: true, label: "両面待ち", tone: "green", arrowBefore: true }
@@ -130,8 +133,13 @@ export function buildGuideLibrary(guides: readonly LearningGuide[]): GuideLibrar
       ...getGuideLearningMetadata(guide),
       keywords: `${definition.keywords} ${guide.takeaways.join(" ")}`,
       preview: definition.preview.map((source) => {
-        const row = source.kind !== "practice" ? guide.figures[source.figure ?? 0]?.rows[source.row] : undefined;
-        const originalTiles = source.kind === "practice" ? guide.practice?.items[source.item]?.tiles : source.result ? row?.resultTiles : row?.tiles;
+        let originalTiles: string[] | undefined;
+        if (source.kind === "practice") originalTiles = guide.practice?.items[source.item]?.tiles;
+        else if (source.kind === "diagram") originalTiles = guide.sections[source.section]?.diagrams?.[source.diagram]?.tiles;
+        else {
+          const row = guide.figures[source.figure ?? 0]?.rows[source.row];
+          originalTiles = source.result ? row?.resultTiles : row?.tiles;
+        }
         if (!originalTiles?.length) throw new Error(`Missing preview tiles: ${guide.slug}`);
         const tiles = source.kind !== "practice" && source.slice ? originalTiles.slice(...source.slice) : [...originalTiles];
         return { label: source.label, tiles, tone: source.tone ?? "neutral", arrowBefore: source.arrowBefore ?? false };
