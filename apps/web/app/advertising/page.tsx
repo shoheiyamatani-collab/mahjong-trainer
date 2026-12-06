@@ -4,7 +4,7 @@ import { LegalPage } from "../components/LegalPage";
 
 export const metadata: Metadata = {
   title: "広告・アフィリエイトについて",
-  description: "雀フォリオにおけるGoogle AdSense、Amazonアソシエイト、楽天アフィリエイト、PR記事等の表示方針です。",
+  description: "雀フォリオ本体におけるGoogle AdSense、アフィリエイト、PR記事の掲載状況と表示方針です。",
   alternates: { canonical: "/advertising" }
 };
 
@@ -28,7 +28,8 @@ export default function AdvertisingPage() {
       </section>
 
       <section>
-        <h2>Amazonアソシエイト</h2>
+        <h2>別サイトでのAmazonアソシエイトの開示</h2>
+        <p>以下の開示は、雀フォリオ本体ではなく、別ドメインで運営する動画紹介サイトの対象リンクに関するものです。</p>
         <p className="amazonAssociateStatement">Amazonのアソシエイトとして、雀フォリオは適格販売により収入を得ています。</p>
       </section>
 

@@ -249,7 +249,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     reading: "いーしゃんてん",
     category: "形・待ち",
     definition: "あと1回手が進めばテンパイになる状態。アガリまでは最短であと2枚です。",
-    aliases: ["一向聴"]
+    aliases: ["一向聴"],
+    related: { label: "一向聴からテンパイまでを牌姿で追う", href: "/learn/guides/one-shanten-ukeire" }
   },
   {
     slug: "tenpai",
@@ -282,7 +283,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "形・待ち",
     definition: "引くとシャンテン数が進む牌の種類や残り枚数。広いほど次に手が進みやすくなります。",
     aliases: ["有効牌"],
-    related: { label: "牌理チェッカーで比べる", href: "/analysis/mahjong-tool" }
+    related: { label: "重複や場に出た牌を考慮して受け入れを数える", href: "/learn/guides/tile-efficiency-and-ukeire" }
   },
   {
     slug: "furiten",
@@ -290,7 +291,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     reading: "ふりてん",
     category: "形・待ち",
     definition: "自分の待ち牌をすでに自分で捨てているなどの理由で、ロンできない状態。ツモならアガれます。",
-    beginnerNote: "複数待ちでは、待ちのうち1種類でも自分の河にあると全体がフリテンになります。"
+    beginnerNote: "複数待ちでは、待ちのうち1種類でも自分の河にあると全体がフリテンになります。",
+    related: { label: "フリテンになる3つの場合を確認する", href: "/learn/guides/furiten-basics" }
   },
   {
     slug: "ryoukei",
@@ -448,7 +450,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     reading: "ふ",
     category: "点数・ルール",
     definition: "面子の種類、待ち方、アガリ方などから計算する点数の単位。翻と組み合わせて点数を決めます。",
-    related: { label: "点数計算の基本を読む", href: "/rules/practical-score" }
+    related: { label: "符の足し方と切り上げを確認する", href: "/learn/guides/fu-calculation" }
   },
   {
     slug: "mangan",
@@ -616,7 +618,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     reading: "すじ",
     category: "実戦・戦術",
     definition: "両面待ちの関係を使って危険度を考える守備の手掛かり。1-4-7、2-5-8、3-6-9が組になります。",
-    beginnerNote: "現物とは違い、スジでも当たることはあります。"
+    beginnerNote: "現物とは違い、スジでも当たることはあります。",
+    related: { label: "スジが否定する待ちと、残る待ちを比べる", href: "/learn/guides/suji-defense" }
   },
   {
     slug: "kabe",
@@ -624,7 +627,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     reading: "かべ",
     category: "実戦・戦術",
     definition: "同じ牌が4枚すべて見えているなどの情報から、作れない順子を推測して安全度を考える方法です。",
-    aliases: ["ノーチャンス"]
+    aliases: ["ノーチャンス"],
+    related: { label: "カベを使って順子の候補を絞る", href: "/learn/guides/kabe-defense" }
   },
   {
     slug: "houchuu",

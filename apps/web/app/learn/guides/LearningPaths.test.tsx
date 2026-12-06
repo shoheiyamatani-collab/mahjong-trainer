@@ -13,8 +13,9 @@ describe("learning path progressive enhancement", () => {
       expect(html).toContain(`id="learning-path-${path.id}"`);
       for (const step of path.steps) expect(html).toContain(`href="${step.href}"`);
     }
-    expect(html.match(/<details\b/g)).toHaveLength(3);
-    expect(html.match(/<summary\b/g)).toHaveLength(3);
+    const total = buildLearningPaths(learningGuides).length;
+    expect(html.match(/<details\b/g)).toHaveLength(total);
+    expect(html.match(/<summary\b/g)).toHaveLength(total);
   });
 
   it("does not automatically expand every route on an ordinary visit", () => {

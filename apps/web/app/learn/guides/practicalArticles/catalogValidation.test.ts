@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { countsToTiles, parseHand } from "@mahjong-trainer/mahjong-core";
 import { learningGuides } from "../guideData";
+import { fieldGuides } from "../fieldGuides";
 import { buildGuideLibrary } from "../guideLibraryData";
 import { tileAssetName } from "../../../components/TileFigures";
 import { availablePracticalGuides, practicalArticleManifest, practicalArticleSpecs, practicalLearningGuides } from "./index";
@@ -40,7 +41,7 @@ describe("30 practical article catalog and release gating", () => {
 
   it("connects every complete article to the existing library and valid destinations", () => {
     const library = buildGuideLibrary(guides);
-    expect(library).toHaveLength(53);
+    expect(library).toHaveLength(53 + fieldGuides.length);
     for (const guide of practicalLearningGuides) {
       expect(library.some((item) => item.slug === guide.slug)).toBe(true);
       expect(guide.relatedSlugs.length).toBeGreaterThanOrEqual(2);

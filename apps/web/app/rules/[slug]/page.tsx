@@ -162,6 +162,7 @@ export default async function YakuArticlePage({ params }: YakuArticlePageProps) 
         <div className="linkCardGrid">
           <InternalLinkCard title="役一覧へ戻る" description="ほかの役も牌図つきで確認できます。" href="/rules/yaku" actionLabel="一覧を見る" />
           <InternalLinkCard title={article.relatedPractice.label} description="実戦形式の問題で、役や待ちを確認します。" href={article.relatedPractice.href} actionLabel="練習する" />
+          {article.relatedPractice.href !== "/training/yaku-quiz" ? <InternalLinkCard title="役判定クイズ" description="門前の条件や、牌姿から成立する役を見分けます。" href="/training/yaku-quiz" actionLabel="役を練習する" /> : null}
           <InternalLinkCard title={article.relatedTool.label} description="点数表や便利ツールで、覚えた役を復習します。" href={article.relatedTool.href} actionLabel="確認する" />
         </div>
       </section>

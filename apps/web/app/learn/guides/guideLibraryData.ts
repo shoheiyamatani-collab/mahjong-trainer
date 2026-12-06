@@ -120,8 +120,9 @@ export function getGuideLearningMetadata(guide: LearningGuide) {
 export function buildGuideLibrary(guides: readonly LearningGuide[]): GuideLibraryItem[] {
   const additionalItems: GuideLibraryItem[] = guides.filter((guide) => guide.library).map((guide) => {
     const hand = guide.sections.flatMap((section) => section.caseStudies ?? []).flatMap((example) => example.hands ?? [])[0];
-    if (!hand) throw new Error(`Missing practical article preview: ${guide.slug}`);
-    return { slug: guide.slug, title: guide.title, description: guide.description, ...getGuideLearningMetadata(guide), keywords: `${guide.library!.keywords} ${guide.takeaways.join(" ")}`, preview: [{ label: "記事の実例", tiles: countsToTiles(parseHand(hand.tiles)).slice(0, 9).map((tile) => tileAssetName(tile)), tone: "blue", arrowBefore: false }] };
+    const tiles = hand ? countsToTiles(parseHand(hand.tiles)).map((tile) => tileAssetName(tile)) : guide.sections.flatMap((section) => section.diagrams ?? [])[0]?.tiles;
+    if (!tiles?.length) throw new Error(`Missing practical article preview: ${guide.slug}`);
+    return { slug: guide.slug, title: guide.title, description: guide.description, ...getGuideLearningMetadata(guide), keywords: `${guide.library!.keywords} ${guide.takeaways.join(" ")}`, preview: [{ label: "記事の実例", tiles: tiles.slice(0, 9), tone: "blue", arrowBefore: false }] };
   });
   return [...libraryDefinitions.map((definition) => {
     const guide = guides.find((item) => item.slug === definition.slug);

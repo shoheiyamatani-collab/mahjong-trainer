@@ -6,7 +6,7 @@ type LearningStep = { slug: string } | { tool: string };
 export const learningPathDefinitions: { id: string; title: string; tone: string; steps: LearningStep[] }[] = [
   { id: "efficiency", title: "何切るを強くする", tone: "efficiency", steps: [
     { slug: "five-block-theory" }, { slug: "tile-efficiency-and-ukeire" }, { slug: "equal-ukeire-tiebreakers" },
-    { slug: "dora-versus-speed" }, { slug: "take-tenpai-or-improve" }, { tool: "checker" },
+    { slug: "dora-versus-speed" }, { slug: "take-tenpai-or-improve" }, { slug: "discard-review-method" }, { tool: "checker" },
   ] },
   { id: "defense", title: "守備と捨て牌読みを学ぶ", tone: "decisions", steps: [
     { slug: "genbutsu-suji-kabe" }, { slug: "riichi-tile-wait-candidates" }, { slug: "tedashi-tsumogiri-information" },
@@ -15,6 +15,12 @@ export const learningPathDefinitions: { id: string; title: string; tone: string;
   { id: "placement", title: "点棒状況から判断する", tone: "scoring", steps: [
     { slug: "fu-calculation" }, { slug: "dealer-push-fold" }, { slug: "placement-points-and-riichi" },
     { slug: "orasu-score-conditions" }, { slug: "dama-value-situations" }, { tool: "orasu" },
+  ] },
+  { id: "first-table", title: "初めての卓と点数申告", tone: "scoring", steps: [
+    { slug: "first-parlor-manners" }, { slug: "beginner-table-troubles" }, { slug: "score-announcement-mistakes" }, { tool: "calculator" },
+  ] },
+  { id: "sanma", title: "三人麻雀を学ぶ", tone: "efficiency", steps: [
+    { slug: "three-player-mahjong-basics" }, { slug: "three-player-tile-efficiency" },
   ] },
 ];
 

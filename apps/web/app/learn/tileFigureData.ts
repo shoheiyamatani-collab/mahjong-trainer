@@ -1,7 +1,29 @@
 import { countsToTiles, parseHand } from "@mahjong-trainer/mahjong-core";
 import { tileAssetName, type TileFigure } from "../components/TileFigures";
+import { basicWaits, handAssets, meldExamples, waitExample } from "./editorialHands";
 
 const firstDiscardHand = parseHand("23455m34678p678s西");
+
+export const refreshedLessonFigures: Record<string, TileFigure> = {
+  "meld-and-pair": {
+    title: "手牌全体から面子と雀頭を探す",
+    description: "牌をグループに分けたら、どの分け方でも同じ牌を二度使っていないかを確かめます。",
+    rows: [
+      { label: "14枚：雀頭を一つ残す", tiles: handAssets(meldExamples[0]!), note: "123萬、456筒、789索、中の刻子。筒子に5が3枚ありますが、1枚は456筒、残る2枚は雀頭です。" },
+      { label: "14枚：同じ牌に二つの分け方", tiles: handAssets(meldExamples[1]!), note: "萬子は111・222・333の三組にも、123の三組にも分けられます。両方を同時に数えません。789筒と白白は共通です。" },
+      { label: "13枚：雀頭があと1枚", tiles: handAssets(meldExamples[2]!), resultLabel: "アガリ形になる牌", resultTiles: waitExample(meldExamples[2]!).waits, note: "123萬・456筒・789索・白の刻子を外すと、5筒が1枚残り、同じ牌を待つ単騎です。" }
+    ]
+  },
+  "tenpai-and-wait": {
+    title: "同じ三面子から、残る待ちだけを変える",
+    description: "どの手にも123筒、789筒、456索があります。共通部分をいったん外すと、残る形の違いが見えます。",
+    rows: basicWaits.map(({ label, hand }) => {
+      const example = waitExample(hand);
+      return { label: `13枚：${label}`, tiles: example.tiles, resultLabel: "アガリ形になる牌", resultTiles: example.waits,
+        note: `手牌だけで数える理論枚数は${example.result.ukeireCount}枚。実戦では場に見えた牌を差し引き、役とフリテンも確認します。` };
+    })
+  }
+};
 
 export const learnTileFiguresBySlug: Record<string, TileFigure[]> = {
   "what-is-mahjong": [

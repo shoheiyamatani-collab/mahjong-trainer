@@ -39,13 +39,19 @@ export const guideArticleEmphasis: Record<string, ArticleEmphasis[]> = {
     { text: "リーチを受けた後まで受け入れ枚数だけで切ると、放銃の危険が高まります", tone: "caution" }
   ],
   "suji-defense": [
-    { text: "スジが否定するのは主に両面待ちです", tone: "key" },
-    { text: "安全と断定せず、他の候補との比較に使います", tone: "caution" }
+    { text: "相手の河に1萬だけあっても、後者は残ります", tone: "caution" },
+    { text: "二人からリーチを受けたら、それぞれの河で別々に考えます", tone: "key" }
   ],
   "kabe-defense": [
-    { text: "単騎、シャンポン、七対子などは別に残ります", tone: "caution" },
+    { text: "4萬がすべて見えていても、相手は2・3萬を持てます", tone: "caution" },
     { text: "自分の手牌に見えている牌も数えます", tone: "key" }
   ],
+  "first-parlor-manners": [{ text: "店ごとにルールが違うため、事前確認が必要です", tone: "caution" }],
+  "beginner-table-troubles": [{ text: "自分の河に6萬があれば、場に3萬が出てもロンできません", tone: "caution" }],
+  "three-player-mahjong-basics": [{ text: "雀フォリオの点数計算は四人打ち用です", tone: "caution" }],
+  "three-player-tile-efficiency": [{ text: "使わない萬子は枚数に入れず", tone: "key" }],
+  "discard-review-method": [{ text: "他家の待ちや放銃率は分かりません", tone: "caution" }],
+  "score-announcement-mistakes": [{ text: "七対子は25符固定です", tone: "key" }],
   "genbutsu-suji-kabe": [
     { text: "現物は全員に安全とは限りません", tone: "caution" },
     { text: "相手ごとに安全牌を確認します", tone: "key" }

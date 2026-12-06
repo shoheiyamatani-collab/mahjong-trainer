@@ -11,6 +11,8 @@ import { availablePracticalGuides } from "./practicalArticles";
 import type { StudyCase } from "./practicalArticles/types";
 import { checkerHref } from "./practicalArticles/studyAnalysis";
 import { checkerReplayHand, getCheckerReplayExample, getUkeireCountingExample } from "./ukeireWorkedExamples";
+import type { EditorialDates } from "../editorial";
+import { fieldGuides } from "./fieldGuides";
 
 export type LearningGuideSection = {
   heading: string;
@@ -51,8 +53,8 @@ export type LearningGuide = {
   screenshot?: { src: string; alt: string; caption: string };
   practice?: LearningGuidePractice;
   additionalTools?: { href: string; label: string; description: string }[];
-  editorial?: { createdAt: string; updatedAt: string; publishedAt?: string };
-  library?: { category: "decision" | "defense" | "judgment" | "scoring"; keywords: string; level: "初級" | "中級" | "上級"; themes: string[] };
+  editorial?: EditorialDates;
+  library?: { category: "foundation" | "decision" | "defense" | "judgment" | "scoring"; keywords: string; level: "初級" | "中級" | "上級"; themes: string[] };
 };
 
 const goodShapeExample = getCheckerLearningResults()[0]!;
@@ -299,7 +301,8 @@ export const learningGuides: LearningGuide[] = [
   ...practicalLearningGuides,
   comboTheoryGuide,
   scoreOrasuCaseStudy,
-  ...availablePracticalGuides()
+  ...availablePracticalGuides(),
+  ...fieldGuides
 ];
 
 export function getLearningGuide(slug: string) {

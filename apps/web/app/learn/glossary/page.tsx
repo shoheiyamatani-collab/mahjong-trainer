@@ -35,7 +35,7 @@ export default function MahjongGlossaryPage() {
       <PageHero
         eyebrow="Mahjong Dictionary"
         title="麻雀用語辞典"
-        description={`初心者が麻雀を学ぶときに出会う${glossaryTerms.length}語を、短く分かりやすくまとめました。分からない言葉を検索して、その場で意味を確認できます。`}
+        description={`分からない言葉が出てきたら、漢字でも読み方でも検索できます。${glossaryTerms.length}語から意味を確認し、使う場面が分からなければ用語の下の解説へ進んでください。`}
         primaryLink={{ label: "初心者ロードマップへ戻る", href: "/learn/roadmap" }}
         secondaryLink={{ label: "麻雀役一覧を見る", href: "/rules/yaku" }}
       />

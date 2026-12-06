@@ -5,8 +5,10 @@ import { InternalLinkCard, SectionTitle } from "../../components/SiteSections";
 import { ArticleTileFigures } from "../../components/TileFigures";
 import { getAdjacentLearnArticles, getLearnArticle, learnArticles, type LinkTarget } from "../../siteData";
 import { learnDeepDiveBySlug } from "../deepDiveData";
-import { learnTileFiguresBySlug } from "../tileFigureData";
+import { learnTileFiguresBySlug, refreshedLessonFigures } from "../tileFigureData";
 import { ArticleQuiz } from "./ArticleQuiz";
+import { EditorialByline, EditorialReferences } from "../editorial";
+import { getLessonReferences, lessonRelated, refreshedLessonDates } from "../lessonEditorial";
 
 type LearnArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -34,7 +36,8 @@ export default async function LearnArticlePage({ params }: LearnArticlePageProps
   if (!article) notFound();
 
   const { previous, next } = getAdjacentLearnArticles(article.slug);
-  const tileFigures = learnTileFiguresBySlug[article.slug];
+  const workedFigure = refreshedLessonFigures[article.slug];
+  const tileFigures = workedFigure ? [workedFigure] : learnTileFiguresBySlug[article.slug];
   const deepDiveSections = learnDeepDiveBySlug[article.slug] ?? [];
   const totalSteps = learnArticles.length;
 
@@ -68,6 +71,7 @@ export default async function LearnArticlePage({ params }: LearnArticlePageProps
             <p className="learningLessonEyebrow">BEGINNER LESSON</p>
             <h1>{article.title}</h1>
             <p>{article.description}</p>
+            <EditorialByline dates={{ updatedAt: refreshedLessonDates[article.slug] }} />
           </header>
 
           <article className="articleLayout">
@@ -142,6 +146,11 @@ export default async function LearnArticlePage({ params }: LearnArticlePageProps
           ) : null}
 
           <div id="lesson-quiz"><ArticleQuiz quiz={article.quiz} /></div>
+          <EditorialReferences sources={getLessonReferences(article.slug)} />
+          <section className="articleSection">
+            <h2>関連する解説</h2>
+            <ul>{lessonRelated[article.slug]?.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </section>
             </div>
           </article>
 

@@ -8,6 +8,7 @@ import { advancedStrategyChannel, proStrategyChannel, videoChannels } from "./vi
 import { learningGuides } from "./learn/guides/guideData";
 import { isVideoArticleIndexable } from "./videos/strategy/videoSeoPolicy";
 import { standaloneTrainerDefinitions, trainerDefinitions } from "./trainer/trainerCatalog";
+import { refreshedLessonDates } from "./learn/lessonEditorial";
 
 export const dynamic = "force-static";
 
@@ -69,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((date): date is string => Boolean(date)).sort().pop()!;
     return [[`/learn/guides/${guide.slug}`, lastModified] as const];
   }));
+  for (const [slug, updatedAt] of Object.entries(refreshedLessonDates)) authoredDates.set(`/learn/${slug}`, updatedAt);
   const videoArticlePaths = isVideoSeparate && !isVideoStandaloneBuild ? [] : [
     ...videoChannels.strategy.guides,
     ...(siteConfig.features.showMLeagueLinks ? videoChannels["mleague-clips"].guides : []),

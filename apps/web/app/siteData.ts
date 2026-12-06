@@ -156,7 +156,8 @@ export const learnArticles: LearnArticle[] = [
     body: [
       "面子には、同じ種類で数字が連続する順子、同じ牌3枚の刻子、カンで同じ牌4枚をそろえた槓子があります。",
       "雀頭は同じ牌2枚の組み合わせです。頭とも呼ばれます。",
-      "アガリ形を考えるときは、手牌を3枚組と2枚組に分けて見られるようになると楽になります。"
+      "通常のアガリ形を確認するときは、まず雀頭の候補を一つ仮置きし、残った牌を面子に分けます。途中で余りが出たら、同じ牌を二つの組で使うのではなく、雀頭の場所を変えて最初から分け直します。",
+      "対子が二組ある状態は、どちらも雀頭にしてよいという意味ではありません。一方を雀頭にし、もう一方を刻子にできるか、あるいは順子に組み込めるかを考えます。下の三つの牌姿で、牌をどこに置けば余らないかを確かめましょう。"
     ],
     example: "2・3・4萬は順子、東・東・東は刻子、白・白は雀頭です。",
     misconceptions: ["違う種類の2・3・4でも順子になる", "同じ牌2枚は面子である", "字牌でも順子が作れる"],
@@ -166,8 +167,8 @@ export const learnArticles: LearnArticle[] = [
       answer: "同じ牌2枚",
       explanation: "雀頭はアガリ形に1組必要な、同じ牌2枚の組み合わせです。"
     },
-    relatedPractice: { label: "7枚形 多面待ちを練習する", href: trainerHref },
-    relatedTool: { label: "麻雀トレーニングで待ちを練習する", href: trainerHref, status: "available" }
+    relatedPractice: { label: "7枚形で雀頭と面子を分ける練習", href: "/trainer/seven-tile" },
+    relatedTool: { label: "牌理チェッカーで通常手の進み方を見る", href: "/analysis/mahjong-tool", status: "available" }
   },
   {
     slug: "winning-shape",
@@ -270,7 +271,8 @@ export const learnArticles: LearnArticle[] = [
     body: [
       "テンパイは、あと1枚でアガリ形が完成する状態です。役が付くかどうかとは別に考えます。",
       "そのあと1枚にあたる牌を、待ちと呼びます。",
-      "待ちが分かると、相手の捨て牌でロンできるか、自分で引いたときにツモできるかが判断しやすくなります。"
+      "待ちを探すときは、まず崩す必要のなさそうな面子を脇に置き、残った形に1枚足します。候補を引いたと仮定し、最後にその1枚を加えた14枚全体が重複なく4面子1雀頭に分かれるか確認します。",
+      "相手が待ち牌を出しても、手役がない場合やフリテンならロンできません。特に複数待ちのときは、出た牌だけでなく待ち全体を自分の捨て牌と照合します。まず形、次に役、最後にロンの可否の順で分けて考えます。"
     ],
     example: "2萬と3萬を持っていると、1萬か4萬が来れば順子になります。このように複数の待ちがあることもあります。",
     misconceptions: ["テンパイはすでにアガっている状態", "待ちは必ず1種類だけ", "待ちがあれば役なしでもアガれる"],
@@ -280,7 +282,7 @@ export const learnArticles: LearnArticle[] = [
       answer: "あと1枚でアガリ形が完成する状態",
       explanation: "テンパイになったら、どの牌でアガれるかを考えます。"
     },
-    relatedPractice: { label: "待ち当て問題を解く", href: trainerHref },
+    relatedPractice: { label: "7枚形で待ちをすべて選ぶ練習", href: "/trainer/seven-tile" },
     relatedTool: { label: "両面・カンチャンなど待ちの種類を読む", href: "/learn/guides/wait-types" }
   },
   {

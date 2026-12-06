@@ -29,6 +29,14 @@ export function RoadmapSyllabus() {
           </section>
         ))}
       </div>
+      <nav aria-label="基礎の次に読む教材" className="articleContents">
+        <strong>基礎の次に読む</strong>
+        <ul>
+          <li><Link href="/learn/guides#learning-path-first-table">初めての卓と点数申告</Link></li>
+          <li><Link href="/learn/guides#learning-path-sanma">三人麻雀を学ぶ</Link></li>
+          <li><Link href="/learn/guides/discard-review-method">対局後に何切るを振り返る手順</Link></li>
+        </ul>
+      </nav>
     </section>
   );
 }

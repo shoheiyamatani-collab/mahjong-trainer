@@ -1,4 +1,6 @@
 import type { LearningGuide } from "./guideData";
+import { efficiencyBranches, handAssets, kabeExamples, sujiExamples, waitExample } from "../editorialHands";
+import { competitionRules } from "../editorial";
 
 export const requestedLearningGuides: LearningGuide[] = [
   {
@@ -155,7 +157,8 @@ export const requestedLearningGuides: LearningGuide[] = [
     seoTitle: "麻雀のスジとは？安全牌として使える場面と危険な場面を牌図で解説",
     description: "麻雀のスジの基本、1・4・7などの組み合わせ、リーチに対して安全度が上がる理由と過信できない場面を解説します。",
     lead: "スジは、相手の河から両面待ちに当たりにくい牌を探す考え方です。現物のような完全な安全牌ではなく、両面以外の待ちには当たることを前提に使います。",
-    takeaways: ["スジは両面待ちの可能性を下げる材料", "現物ではないため放銃することがある", "序盤の外スジやひっかけに注意する"],
+    editorial: { updatedAt: "2026-12-06" },
+    takeaways: ["河の牌から否定できる両面だけを消す", "真ん中の4・5・6は両側を別々に確認する", "現物がないときの比較に使う"],
     sections: [
       {
         heading: "スジは両面待ちとフリテンから考える",
@@ -163,11 +166,13 @@ export const requestedLearningGuides: LearningGuide[] = [
       },
       {
         heading: "カンチャン・シャンポン・単騎には当たる",
-        paragraphs: ["スジが否定するのは主に両面待ちです。1萬は1萬単騎、1萬のシャンポン、2萬3萬以外の複合形などで当たることがあります。", "特に宣言牌の近くを利用したスジひっかけや、終盤まで切られていない牌は注意が必要です。安全と断定せず、他の候補との比較に使います。"]
+        paragraphs: ["1萬を切る場合、両面で1萬を待つ形は2・3萬からの1・4萬です。4萬を切る場合に否定したい両面は、2・3萬からの1・4萬と、5・6萬からの4・7萬の二つ。相手の河に1萬だけあっても、後者は残ります。", "両側の両面を否定できても、3・5萬で待つ4萬のカンチャン、4萬単騎、4萬が対子に入ったシャンポンは別に残ります。下の牌図は切る前に相手の手を断定するためではなく、どの形を否定できるかを確かめる教材です。"]
       },
       {
         heading: "現物がないときの順番を作る",
-        paragraphs: ["まず現物を探し、なければ字牌の見え方、スジ、カベ、相手の手出しなどを組み合わせます。ひとつの情報だけで安全度を決めません。", "同じスジでも場に多く見えている牌や端牌は比較的選びやすく、ドラ周辺や無筋の中央牌は危険になりやすい傾向があります。"]
+        paragraphs: ["オリを選ぶときは、先に攻撃者の現物を探します。なければ候補を一つずつ取り出し、その牌に当たる両面を書き出します。候補の両面に含まれるもう一方の牌が、今見ている相手の河にあるか照合します。", "同じスジでも、カベや字牌の見え方など別の根拠を足せる牌と、スジだけが根拠の牌は分けます。二人からリーチを受けたら、それぞれの河で別々に考えます。片方の現物でも、もう片方に対するロンは防げません。"],
+        bullets: ["現物を先に探す", "切る牌に対応する両面を列挙する", "残る待ちと、もう一人の攻撃も確認する"],
+        sources: [{ ...competitionRules, label: "最高位戦競技規定：フリテンと和了の条件（スジは本記事の守備解説）" }]
       }
     ],
     figures: [
@@ -181,9 +186,16 @@ export const requestedLearningGuides: LearningGuide[] = [
           { label: "6索が河", tiles: ["sou6"], resultLabel: "スジ", resultTiles: ["sou3", "sou9"], tone: "answer", note: "3・6・9の組み合わせです。" },
           { label: "スジでも当たる例", tiles: ["man1"], resultLabel: "相手の形", resultTiles: ["man1", "man1"], tone: "warning", note: "シャンポンや単騎待ちなら放銃します。" }
         ]
+      }, {
+        title: "同じ河でも何が否定されるかを検証",
+        description: "下は説明用に相手の手牌を開示した、別々の門前13枚です。実戦では、この手牌そのものは見えていません。",
+        rows: sujiExamples.map(({ label, hand, river, note }) => {
+          const example = waitExample(hand, river);
+          return { label: `13枚：${label}（自分の河に${river === "4m" ? "4萬" : "1萬"}）`, tiles: example.tiles, resultLabel: "形の上での待ち", resultTiles: example.waits, note };
+        })
       }
     ],
-    toolLink: { href: "/trainer", label: "守備も麻雀トレーニングで確認する", description: "攻める場面と安全牌を選ぶ場面を、実際の牌を使って練習できます。" },
+    toolLink: { href: "/trainer/push-or-fold", label: "押し引きで守備の根拠を見分ける", description: "相手ごとに河を見て、現物とスジを混同せずに候補を絞ります。" },
     relatedSlugs: ["kabe-defense", "genbutsu-suji-kabe", "combo-theory"]
   },
   {
@@ -192,11 +204,12 @@ export const requestedLearningGuides: LearningGuide[] = [
     seoTitle: "麻雀のカベとは？ノーチャンスとワンチャンスを牌図で覚える",
     description: "麻雀のカベを、見えている牌の枚数、ノーチャンス、ワンチャンス、外側の牌の安全度から牌図で解説します。",
     lead: "カベは、自分の手牌と河に見えている4枚の牌を使って、相手が作れる順子の形を絞る守備の考え方です。スジと同じく絶対安全ではありません。",
+    editorial: { updatedAt: "2026-12-06" },
     takeaways: ["同じ牌が4枚見えればノーチャンス", "3枚見えはワンチャンス", "外側の牌でも単騎・シャンポンには当たる"],
     sections: [
       {
         heading: "4枚見えで順子の経路を減らす",
-        paragraphs: ["同じ数字牌が4枚すべて見えていると、相手はその牌を手の中で使えません。その牌を必要とする両面やカンチャンの形が作りにくくなり、外側の牌の安全度を比べる材料になります。", "これをノーチャンスと呼びます。ただし、待ちの可能性が完全になくなるとは限りません。単騎、シャンポン、七対子などは別に残ります。"]
+        paragraphs: ["同じ数字牌が4枚見えているとき、相手の伏せた手牌には、その数字牌を必要とするターツが作れません。例えば3萬がすべて見えていれば、2・3萬からの1・4萬の両面は否定できます。", "逆に4萬がすべて見えていても、相手は2・3萬を持てます。1萬を含む順子を想像し、その両面を作るための2萬か3萬が壁かどうかを確認してください。壁の数字に近いというだけで安全にしないのがポイントです。"]
       },
       {
         heading: "3枚見えはワンチャンス",
@@ -204,7 +217,7 @@ export const requestedLearningGuides: LearningGuide[] = [
       },
       {
         heading: "スジや現物と組み合わせる",
-        paragraphs: ["カベだけで切る牌を決めるより、スジにもなっているか、他家に通っているか、ドラ周辺ではないかを重ねて判断します。", "守備では安全度の高い順に候補を並べる習慣が大切です。現物があれば、通常はカベだけを根拠にした牌より先に検討します。"]
+        paragraphs: ["4枚見えなら、候補の当たり形に壁の牌が必要かを検討します。相手がその牌を使っていない単騎・シャンポン・七対子は別に残ります。3枚見えなら、壁を使う形も消さず、下の6筒の例のように1枚が相手にある場合を考えます。", "覚え方は、外側の牌に印を付けるのではなく『相手がこの牌に当たるなら、手の中に何を持っているか』を先に言うことです。相手の現物がある場合は、壁だけを根拠にした候補と区別します。"]
       }
     ],
     figures: [
@@ -213,13 +226,20 @@ export const requestedLearningGuides: LearningGuide[] = [
         description: "4枚見えと3枚見えの違いを確認します。",
         badges: ["ノーチャンス", "ワンチャンス"],
         rows: [
-          { label: "4枚見え", tiles: ["man4", "man4", "man4", "man4"], resultLabel: "外側", resultTiles: ["man1", "man2"], tone: "answer", note: "4萬を使う順子の経路がなくなり、外側を比較しやすくなります。" },
+          { label: "3萬が4枚見え", tiles: ["man3", "man3", "man3", "man3"], resultLabel: "否定できるターツ", resultTiles: ["man2", "man3"], tone: "answer", note: "1萬に当たる2・3萬の両面は作れません。1萬単騎は別です。" },
           { label: "3枚見え", tiles: ["pin7", "pin7", "pin7"], resultLabel: "外側", resultTiles: ["pin8", "pin9"], note: "残り1枚が相手の手にある可能性を残します。" },
           { label: "カベでも残る待ち", tiles: ["sou2"], resultLabel: "例", resultTiles: ["sou2", "sou2"], tone: "warning", note: "単騎やシャンポンには当たるため、絶対安全ではありません。" }
         ]
+      }, {
+        title: "壁があっても残る待ちを13枚で確かめる",
+        description: "公開された牌と相手の手牌を混ぜず、順子に必要な牌を確認します。各局面は別々の教材です。",
+        rows: kabeExamples.map(({ label, hand, visible, note }) => {
+          const example = waitExample(hand, visible);
+          return { label: `13枚：${label}`, tiles: example.tiles, resultLabel: "見えていない待ち牌", resultTiles: example.unseen, note };
+        })
       }
     ],
-    toolLink: { href: "/trainer", label: "麻雀トレーニングで守備を練習する", description: "場に見えている牌を数えながら、安全度の違いを確かめます。" },
+    toolLink: { href: "/trainer/push-or-fold", label: "守備の根拠を比べて押し引きする", description: "河や手牌から、壁で消せる待ちと、現物で安全な相手を切り分けます。" },
     relatedSlugs: ["suji-defense", "genbutsu-suji-kabe", "combo-theory"]
   },
   {
@@ -364,6 +384,7 @@ export const requestedLearningGuides: LearningGuide[] = [
     seoTitle: "麻雀の牌効率とは？初心者向けに意味と考え方をやさしく解説",
     description: "麻雀の牌効率とは何かを、シャンテン数、有効牌、ブロックという基本用語から初心者向けに解説します。",
     lead: "牌効率は、アガリに近づきやすい牌を残すための考え方です。この入門記事では、計算へ進む前に知っておきたい意味と基本用語を整理します。具体的な受け入れ枚数の数え方は、実践編の「牌効率と受け入れの基本」で確認できます。",
+    editorial: { updatedAt: "2026-12-06" },
     takeaways: ["シャンテン数はテンパイまでの距離", "有効牌は手牌を一段階進める牌", "つながりができることと、シャンテン数が進むことは別"],
     sections: [
       {
@@ -373,6 +394,19 @@ export const requestedLearningGuides: LearningGuide[] = [
       {
         heading: "有効牌と受け入れを知る",
         paragraphs: ["有効牌は、引くとテンパイへ一段階近づく牌です。たとえば孤立した5萬に6萬がついても、すでに別の場所に必要な候補がそろっていれば、5・6萬が両面になっただけではシャンテン数が進まないことがあります。", "『いい形に変わった』と『テンパイに一歩近づいた』を区別してから、手牌全体で有効牌を探してください。"]
+      },
+      {
+        heading: "同じ13枚から、前進と形変化を比べる",
+        paragraphs: [
+          "最初の13枚は一向聴です。筒子に1・2・3筒と4・6筒があり、萬子に5・6萬の両面、索子に2索の対子があります。",
+          "5筒を引いて4索を切れば、4・5・6筒が面子になり、4・7萬待ちのテンパイです。別の巡に5索を引いて4筒を切ると、4・5索の両面ができますが、筒子の4・6筒がなくなるので一向聴のままです。",
+          "この例で5筒は手を一段進める有効牌です。5索側は、待ちに近づいたのではなく形が変わっただけ。形を変える選択が有力かは別に考え、シャンテン数を悪化させずにどんな選択肢が残るかを比べます。"
+        ],
+        diagrams: [
+          { label: "出発点：一向聴の13枚", tiles: handAssets(efficiencyBranches.start) },
+          { label: "5筒をツモ・打4索：テンパイ", tiles: handAssets(efficiencyBranches.advance) },
+          { label: "5索をツモ・打4筒：一向聴のまま", tiles: handAssets(efficiencyBranches.reshape) }
+        ]
       },
       {
         heading: "打牌を振り返るときの最初の二問",

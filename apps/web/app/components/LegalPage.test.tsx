@@ -31,7 +31,8 @@ describe("legal policy dates and storage transparency", () => {
   it("describes the main site's advertising without promoting migrated content", () => {
     const html = renderToStaticMarkup(<AdvertisingPage />);
     expect(html).toContain("AdSenseの広告は表示していません");
-    expect(html).toContain("Amazonのアソシエイトとして、雀フォリオは適格販売により収入を得ています。");
+    expect(html).toContain("雀フォリオ本体では商品紹介のためのアフィリエイトリンクを掲載していません");
+    expect(html).toMatch(/別ドメインで運営する動画紹介サイトの対象リンク[^<]*<\/p><p class="amazonAssociateStatement">Amazonのアソシエイトとして、雀フォリオは適格販売により収入を得ています。/);
     expect(html).toContain("リンクの近くに広告であることを明示");
     expect(html).toContain('href="/privacy"');
     expect(html).not.toMatch(/<h2>(?:書籍紹介について|YouTube動画とアフィリエイト)<\/h2>/);
@@ -40,6 +41,8 @@ describe("legal policy dates and storage transparency", () => {
   it("distinguishes source attribution from the services on separate sites", () => {
     const html = renderToStaticMarkup(<AboutPage />);
     expect(html).toContain("雀フォリオ運営");
+    expect(html).toContain('id="operator"');
+    expect(html).toContain("運営者は麻雀プロです");
     expect(html).toContain("公式情報や外部資料を参照する際");
     expect(html).toContain("Mリーグ情報とYouTube動画の紹介は、雀フォリオ本体とは別のサイトで提供しています");
   });

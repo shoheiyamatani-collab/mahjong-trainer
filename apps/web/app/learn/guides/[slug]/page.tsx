@@ -12,6 +12,7 @@ import practicalStyles from "../practicalArticles/studyCases.module.css";
 import { getGuideLearningMetadata, guideLibraryCategories } from "../guideLibraryData";
 import { GuideLearningRoute } from "../LearningPaths";
 import libraryStyles from "../guideLibrary.module.css";
+import { EditorialByline, EditorialReferences, tenhouRules, competitionRules } from "../../editorial";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
 
@@ -38,9 +39,11 @@ export default async function GuidePage({ params }: GuidePageProps) {
   if (!guide) notFound();
   const siteUrl = getSiteUrl();
   const applicationGuides = learningGuides.filter((item) => item.library && item.slug !== guide.slug && item.relatedSlugs.includes(guide.slug)).slice(0, 4);
-  const related = [...new Map([...guide.relatedSlugs.map(getLearningGuide).filter((item) => item !== undefined), ...applicationGuides].map((item) => [item.slug, item])).values()];
+  const related = [...new Map([...guide.relatedSlugs.map(getLearningGuide).filter((item) => item !== undefined), ...applicationGuides].map((item) => [item.slug, item])).values()].slice(0, 4);
   const articleUrl = `${siteUrl}/learn/guides/${guide.slug}`;
   const learning = getGuideLearningMetadata(guide);
+  const ruleReference = !guide.sections.some((section) => section.sources?.length)
+    && !["mahjong-checker-examples", "good-shape-rate", "tile-efficiency-and-ukeire", "what-is-tile-efficiency", "one-shanten-ukeire", "five-block-theory", "beginner-nanikiru-mistakes", "combo-theory"].includes(guide.slug);
 
   return (
     <main className="siteMain articleMain learningGuidePage">
@@ -59,7 +62,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <div className={libraryStyles.cardMeta}><span className={`${libraryStyles.badge} ${libraryStyles[learning.category]}`}>{guideLibraryCategories.find((category) => category.id === learning.category)!.label}</span><span className={libraryStyles.level}>{learning.level}</span></div>
           <h1>{guide.title}</h1>
           <p>{guide.lead}</p>
-          {guide.editorial ? <p>雀フォリオ運営 ／ 作成 <time dateTime={guide.editorial.createdAt}>{guide.editorial.createdAt}</time> ／ 更新 <time dateTime={guide.editorial.updatedAt}>{guide.editorial.updatedAt}</time></p> : null}
+          <EditorialByline dates={guide.editorial} />
         </header>
 
         <ArticleTakeaways items={guide.takeaways} />
@@ -84,6 +87,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         ))}
 
         <ArticleTileFigures figures={guide.figures} />
+        {ruleReference ? <EditorialReferences sources={[learning.category === "scoring" || learning.category === "foundation" ? tenhouRules : competitionRules]} /> : null}
 
         {guide.practice ? (
           <section className="articleSection learningGuidePractice">

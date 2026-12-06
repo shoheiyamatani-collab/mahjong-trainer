@@ -7,6 +7,7 @@ import { practicalArticleApprovals } from "./practicalArticles/reviewState";
 import { buildLearningPaths } from "./learningPathData";
 import { relatedPracticeArticles } from "./learningConnections";
 import { getToolCatalog } from "../../toolbox/toolCatalog";
+import { fieldGuides } from "./fieldGuides";
 
 const practicalSlugs = new Set(practicalLearningGuides.map((guide) => guide.slug));
 const base = learningGuides.filter((guide) => !practicalSlugs.has(guide.slug));
@@ -14,12 +15,12 @@ const all = [...base, ...practicalLearningGuides];
 const tools = getToolCatalog();
 
 describe("practical learning integration and publication boundaries", () => {
-  it("classifies all 53 existing and practical guides into five categories with levels and themes", () => {
-    expect(base).toHaveLength(23);
+  it("classifies existing, practical, and new guides into the five categories", () => {
+    expect(base).toHaveLength(23 + fieldGuides.length);
     expect(guideLibraryCategories).toHaveLength(5);
     expect(Object.keys(practicalCurriculum)).toHaveLength(30);
     const library = buildGuideLibrary(all);
-    expect(library).toHaveLength(53);
+    expect(library).toHaveLength(53 + fieldGuides.length);
     for (const item of library) {
       expect(["初級", "中級", "上級"]).toContain(item.level);
       expect(item.themes.length).toBeGreaterThanOrEqual(2);
@@ -44,13 +45,12 @@ describe("practical learning integration and publication boundaries", () => {
     }
   });
 
-  it("builds three six-step paths from available articles and real tools", () => {
+  it("connects the original paths and new table and sanma routes to available destinations", () => {
     const paths = buildLearningPaths(all);
-    expect(paths).toHaveLength(3);
+    expect(paths).toHaveLength(5);
     for (const path of paths) {
-      expect(path.steps).toHaveLength(6);
-      expect(new Set(path.steps.map((step) => step.href)).size).toBe(6);
-      expect(path.steps.at(-1)!.kind).toBe("tool");
+      expect(new Set(path.steps.map((step) => step.href)).size).toBe(path.steps.length);
+      expect(path.steps.at(-1)!.kind).toBe(path.id === "sanma" ? "article" : "tool");
       for (const step of path.steps) expect(step.kind === "tool" ? tools.some((tool) => tool.href === step.href) : all.some((guide) => `/learn/guides/${guide.slug}` === step.href)).toBe(true);
     }
   });
@@ -59,8 +59,10 @@ describe("practical learning integration and publication boundaries", () => {
     const published = [...base, ...availablePracticalGuides(false)];
     const allowed = new Set(published.map((guide) => `/learn/guides/${guide.slug}`));
     for (const path of buildLearningPaths(published)) for (const step of path.steps) if (step.kind === "article") expect(allowed.has(step.href)).toBe(true);
-    for (const tool of tools) for (const guide of relatedPracticeArticles(published, tool.href)) expect(practicalArticleApprovals[guide.slug]).toBeDefined();
-    expect(buildGuideLibrary(published)).toHaveLength(23 + Object.keys(practicalArticleApprovals).length);
+    for (const tool of tools) for (const guide of relatedPracticeArticles(published, tool.href)) {
+      if (practicalSlugs.has(guide.slug)) expect(practicalArticleApprovals[guide.slug]).toBeDefined();
+    }
+    expect(buildGuideLibrary(published)).toHaveLength(base.length + Object.keys(practicalArticleApprovals).length);
   });
 
   it("makes tool backlinks reciprocal rather than linking unrelated pages", () => {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { yakuTileExamples } from "./yakuExampleData";
+import { yakuArticles } from "../yakuArticleData";
 import { InternalLinkCard, PageHero, SectionTitle } from "../../components/SiteSections";
 
 export const metadata: Metadata = {
@@ -44,13 +46,13 @@ const firstYaku: YakuItem[] = [
     name: "タンヤオ",
     kana: "断么九",
     han: "1翻",
-    openNote: "鳴いても可",
+    openNote: "副露は喰いタンありに限定",
     beginnerPriority: "まず覚える",
     summary: "2から8の数牌だけで作る役です。1・9・字牌を使わないので、見た目で判断しやすい役です。",
     tiles: ["man2", "man3", "man4", "pin3", "pin4", "pin5", "sou6", "sou7", "sou8"],
     tileLabel: "2〜8だけで作る",
     point: "手牌に1・9・字牌が入っていないかを見ます。",
-    caution: "※喰いタンなしのルールも存在します。競技麻雀や雀荘などではほとんどの場合で喰いタン（鳴いてのタンヤオ）は認められています。",
+    caution: "喰いタンなしのルールでは、鳴いたタンヤオは成立しません。",
     href: "/learn/yaku-required"
   },
   {
@@ -567,7 +569,7 @@ export default function YakuPage() {
         title="麻雀 役一覧"
         description="初心者が先に覚えたい役から、慣れたら覚える役、役満まで牌の形で確認できます。最初はリーチ・タンヤオ・役牌・ツモから覚えれば大丈夫です。"
         primaryLink={{ label: "初心者ロードマップへ戻る", href: "/learn/roadmap" }}
-        secondaryLink={{ label: "役を練習する", href: "/trainer" }}
+        secondaryLink={{ label: "役判定クイズ", href: "/training/yaku-quiz" }}
       />
 
       <section className="yakuIntro">
@@ -579,7 +581,7 @@ export default function YakuPage() {
           </article>
           <article>
             <h2>鳴ける役かを見る</h2>
-            <p>リーチや平和は鳴くと使えません。役牌やタンヤオは鳴いても使えることが多いので、初心者向きです。</p>
+            <p>リーチや平和は鳴くと使えません。役牌は鳴いても成立しますが、鳴いたタンヤオは喰いタンありのルールが前提です。各役の門前・副露の表示を確認してください。</p>
           </article>
           <article>
             <h2>牌の形で覚える</h2>
@@ -604,7 +606,7 @@ export default function YakuPage() {
         <div className="linkCardGrid">
           <InternalLinkCard title="麻雀用語辞典" description="翻・符・門前・テンパイなど、役の説明に出てくる言葉を確認します。" href="/learn/glossary" actionLabel="用語を調べる" />
           <InternalLinkCard title="あがるための役について知ろう" description="アガリに必要な役の考え方をロードマップ記事で確認します。" href="/learn/yaku-required" />
-          <InternalLinkCard title="実戦問題で練習する" description="何切るや待ち当てで、役が見える手を増やしていきます。" href="/trainer" />
+          <InternalLinkCard title="役判定クイズで練習する" description="牌姿を見て、どの役が成立しているかを選びます。" href="/training/yaku-quiz" />
           <InternalLinkCard title="点数表を見る" description="平和や七対子の点数は、早見表で確認できます。" href="/tools/score-table" />
         </div>
       </section>
@@ -613,6 +615,7 @@ export default function YakuPage() {
 }
 
 function YakuCard({ item }: { item: YakuItem }) {
+  const detail = yakuArticles.find((article) => article.name === item.name);
   const openClass = item.openNote.includes("不可") ? "open-ng" : item.openNote.includes("下がる") ? "open-down" : item.openNote.includes("限定") ? "open-special" : "open-ok";
   const tileExample = yakuTileExamples[item.name];
   const compactTiles = tileExample
@@ -643,6 +646,7 @@ function YakuCard({ item }: { item: YakuItem }) {
         </div>
         <figcaption>{tileExample?.condition ?? item.tileLabel}</figcaption>
       </figure>
+      {detail ? <Link className="textLink" href={`/rules/${detail.slug}`}>{item.name}の成立条件を見る</Link> : null}
     </article>
   );
 }
