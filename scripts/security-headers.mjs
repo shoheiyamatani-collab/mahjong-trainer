@@ -39,6 +39,9 @@ export function renderCloudflareHeaders() {
     // or opt into the preload list.
     "https://jongfolio.com/*",
     "  Strict-Transport-Security: max-age=15552000",
+    // Keep the public mailto links usable without Cloudflare's decoding script.
+    "https://jongfolio.com/contact",
+    "  Cache-Control: public, max-age=0, must-revalidate, no-transform",
     ""
   ].join("\n");
 }

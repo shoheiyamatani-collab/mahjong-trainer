@@ -57,3 +57,8 @@ test("HSTS is production-only, without preload or subdomain lock-in", () => {
   assert.ok(headers.includes("https://jongfolio.com/*\n  Strict-Transport-Security: max-age=15552000"));
   assert.doesNotMatch(headers, /includeSubDomains|preload|localhost|127\.0\.0\.1/);
 });
+
+test("prevents email rewriting only on the public contact route", () => {
+  const routesWithNoTransform = [...renderCloudflareHeaders().matchAll(/^([^ \n]+)\n  Cache-Control:[^\n]*\bno-transform\b/gm)];
+  assert.deepEqual(routesWithNoTransform.map(([, route]) => route), ["https://jongfolio.com/contact"]);
+});

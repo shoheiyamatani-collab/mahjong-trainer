@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ArticleUpdateDate } from "../../learn/editorial";
+import { verifiedArticleUpdates } from "../../learn/verifiedArticleUpdates";
 import Link from "next/link";
 import { InternalLinkCard, PageHero, SectionTitle } from "../../components/SiteSections";
 
@@ -324,6 +326,7 @@ export default function FrequentYakuPage() {
       />
 
       <section className="yakuIntro">
+        <ArticleUpdateDate date={verifiedArticleUpdates["/rules/frequent-yaku"]} />
         <SectionTitle
           title="頻出役だけに絞る理由"
           description="門前の手、鳴いた手、順子中心の手など、手作りの基本と結びつけて役を確認します。ここでの掲載順は雀フォリオの学習上の順番であり、統計上の出現率順位ではありません。"

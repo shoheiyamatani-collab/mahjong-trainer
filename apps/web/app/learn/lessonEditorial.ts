@@ -19,8 +19,3 @@ export const lessonRelated: Record<string, { href: string; label: string }[]> = 
 export function getLessonReferences(slug: string) {
   return [slug === "score-later" || slug === "yaku-required" ? tenhouRules : competitionRules];
 }
-
-export const refreshedLessonDates: Record<string, string> = {
-  "meld-and-pair": "2026-12-06",
-  "tenpai-and-wait": "2026-12-06",
-};

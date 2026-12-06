@@ -6,7 +6,8 @@ import sitemap from "../../sitemap";
 import { learnArticles } from "../../siteData";
 import { EditorialByline } from "../editorial";
 import { basicWaits, efficiencyBranches, kabeExamples, meldExamples, sujiExamples, waitExample } from "../editorialHands";
-import { getLessonReferences, lessonRelated, refreshedLessonDates } from "../lessonEditorial";
+import { getLessonReferences, lessonRelated } from "../lessonEditorial";
+import { verifiedArticleUpdates } from "../verifiedArticleUpdates";
 import { fieldGuides } from "./fieldGuides";
 import { getLearningGuide, learningGuides } from "./guideData";
 import { buildGuideLibrary } from "./guideLibraryData";
@@ -26,9 +27,11 @@ describe("editorial worksheets and new guides", () => {
       expect(lessonRelated[lesson.slug]?.length).toBeGreaterThanOrEqual(2);
       expect(getLessonReferences(lesson.slug)).toHaveLength(1);
     }
-    for (const [slug, updated] of Object.entries(refreshedLessonDates)) {
-      expect(sitemap().find((entry) => entry.url.endsWith(`/learn/${slug}`))?.lastModified).toBe(updated);
+    const entries = new Map(sitemap().map((entry) => [new URL(entry.url).pathname, entry]));
+    for (const [path, updated] of Object.entries(verifiedArticleUpdates)) {
+      expect(entries.get(path)?.lastModified, path).toBe(updated);
     }
+    expect(verifiedArticleUpdates["/learn/what-is-mahjong"]).toBe("2026-07-05");
   });
 
   it("validates the complete hands and both decompositions of the same 14 tiles", () => {
@@ -102,7 +105,7 @@ describe("editorial worksheets and new guides", () => {
       expect(pathLinks.has(path)).toBe(true);
       expect(sitemap().filter((entry) => new URL(entry.url).pathname === path)).toHaveLength(1);
       expect(library.find(({ slug }) => slug === guide.slug)?.preview[0]?.tiles.length).toBeGreaterThan(0);
-      expect(guide.editorial?.publishedAt).toBeUndefined();
+      expect(guide.editorial?.publishedAt).toBe("2026-12-06");
       expect(guide.editorial?.updatedAt).toBeUndefined();
       expect(guide.sections.some(({ sources }) => sources?.length)).toBe(true);
       expect(guide.relatedSlugs.every(getLearningGuide)).toBe(true);

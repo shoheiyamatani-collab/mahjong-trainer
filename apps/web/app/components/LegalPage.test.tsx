@@ -43,6 +43,7 @@ describe("legal policy dates and storage transparency", () => {
     expect(html).toContain("雀フォリオ運営");
     expect(html).toContain('id="operator"');
     expect(html).toContain("運営者は麻雀プロです");
+    expect(html).toContain("牌画像には、クレジット表記不要のフリー素材を使用しています。");
     expect(html).toContain("公式情報や外部資料を参照する際");
     expect(html).toContain("Mリーグ情報とYouTube動画の紹介は、雀フォリオ本体とは別のサイトで提供しています");
   });

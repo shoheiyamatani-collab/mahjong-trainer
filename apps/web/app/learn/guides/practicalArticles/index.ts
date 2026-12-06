@@ -19,7 +19,7 @@ export const practicalArticleManifest = practicalArticleSpecs.map((article) => (
   calculation: "calculation-verified" as const,
   tacticalReview: practicalArticleApprovals[article.slug] ? "reviewed" : "editorial-review-needed",
   release: practicalArticleApprovals[article.slug] ? "ready" : "local-preview",
-  createdAt: "2026-10-25", updatedAt: "2026-10-26"
+  createdAt: "2026-10-25", reviewedAt: practicalArticleApprovals[article.slug]?.reviewedAt
 }));
 
 export const practicalLearningGuides: LearningGuide[] = practicalArticleSpecs.map((article) => {
@@ -39,7 +39,7 @@ export const practicalLearningGuides: LearningGuide[] = practicalArticleSpecs.ma
     { heading: "前提と判断の限界", paragraphs: [article.limit], sources: [{ label: "Mリーグ公式戦ルール（成立条件・点数の確認）", href: "https://m-league.jp/about/" }, { label: "天鳳公式マニュアル（ルール差の確認）", href: "https://tenhou.net/man/" }] }
   ],
   figures: [], toolLink: tools[0]!, additionalTools: tools.slice(1), relatedSlugs: article.related,
-  editorial: { createdAt: "2026-10-25", updatedAt: "2026-10-26", publishedAt: practicalArticleApprovals[article.slug]?.publishedAt },
+  editorial: { createdAt: "2026-10-25", publishedAt: practicalArticleApprovals[article.slug]?.publishedAt },
   library: { category: curriculum.category ?? article.category, keywords: article.keywords, level: curriculum.level, themes: curriculum.themes }
 }; });
 

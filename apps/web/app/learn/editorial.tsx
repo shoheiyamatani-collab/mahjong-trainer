@@ -10,13 +10,21 @@ export const sanmaRules = [
   { label: "セガNET麻雀 MJ ARCADE：三人打ちのルール", href: "https://www.sega-mj.com/arcade/howto/play/rule/three.html" }
 ];
 
+function EditorialDate({ label, date }: { label: string; date: string }) {
+  return <span>{label} <time dateTime={date}>{date}</time></span>;
+}
+
 export function EditorialByline({ dates }: { dates?: EditorialDates }) {
   return <p className="editorialByline">
     <Link href="/about#operator">雀フォリオ運営（麻雀プロ）</Link>
-    {dates?.createdAt ? <> ／ 作成 <time dateTime={dates.createdAt}>{dates.createdAt}</time></> : null}
-    {dates?.publishedAt ? <> ／ 公開 <time dateTime={dates.publishedAt}>{dates.publishedAt}</time></> : null}
-    {dates?.updatedAt ? <> ／ 更新 <time dateTime={dates.updatedAt}>{dates.updatedAt}</time></> : null}
+    {dates?.createdAt ? <> ／ <EditorialDate label="作成" date={dates.createdAt} /></> : null}
+    {dates?.publishedAt ? <> ／ <EditorialDate label="公開" date={dates.publishedAt} /></> : null}
+    {dates?.updatedAt ? <> ／ <EditorialDate label="更新" date={dates.updatedAt} /></> : null}
   </p>;
+}
+
+export function ArticleUpdateDate({ date }: { date?: string }) {
+  return date ? <p className="editorialByline"><EditorialDate label="更新" date={date} /></p> : null;
 }
 
 export function EditorialReferences({ sources }: { sources: readonly Reference[] }) {

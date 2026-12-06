@@ -126,10 +126,23 @@ try {
 
   if (process.env.CF_PAGES === "1") {
     const redirects = await readFile(path.join(outputRoot, "_redirects"), "utf8");
+    const publishedRules = new Set(redirects.split(/\r?\n/).map((rule) => rule.trim()));
     const expectedCanonicalRedirects = canonicalRouteRedirects(sitemapUrls, siteOrigin);
     for (const rule of expectedCanonicalRedirects.split("\n").filter(Boolean)) {
-      if (!redirects.split(/\r?\n/).includes(rule)) {
+      if (!publishedRules.has(rule)) {
         errors.push(`canonicalの末尾スラッシュを統一する転送がありません: ${rule}`);
+      }
+    }
+    const manualRules = await readFile(path.join(outputRoot, "..", "public", "_redirects"), "utf8");
+    const canonicalPaths = new Set(sitemapUrls.map((value) => new URL(value).pathname.replace(/\/$/, "") || "/"));
+    for (const line of manualRules.split(/\r?\n/)) {
+      const rule = line.trim();
+      if (!rule || rule.startsWith("#")) continue;
+      const [source, target] = rule.split(/\s+/);
+      if (!publishedRules.has(rule)) errors.push(`手動リダイレクトが静的出力にありません: ${rule}`);
+      if (canonicalPaths.has(source.replace(/\/$/, "") || "/")) errors.push(`手動リダイレクト元がサイトマップに含まれています: ${source}`);
+      if (target?.startsWith("/") && !target.includes(":") && !htmlPathForUrl(new URL(target, siteOrigin).pathname)) {
+        errors.push(`手動リダイレクト先の静的HTMLがありません: ${rule}`);
       }
     }
   }

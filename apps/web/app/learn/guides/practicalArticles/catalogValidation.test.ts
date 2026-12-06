@@ -9,6 +9,7 @@ import { availablePracticalGuides, practicalArticleManifest, practicalArticleSpe
 import { parseSharedOrasuCondition } from "../../../analysis/orasu-condition/sharedCondition";
 import { practicalArticleApprovals } from "./reviewState";
 import { trainerDefinitions } from "../../../trainer/trainerCatalog";
+import { getGuideEditorialDates } from "../../verifiedArticleUpdates";
 
 const guides = [...new Map([...learningGuides, ...practicalLearningGuides].map((guide) => [guide.slug, guide])).values()];
 
@@ -27,7 +28,22 @@ describe("30 practical article catalog and release gating", () => {
   it("keeps articles awaiting editorial approval out of normal builds", () => {
     expect(availablePracticalGuides(false).map((guide) => guide.slug).sort()).toEqual(Object.keys(practicalArticleApprovals).sort());
     expect(availablePracticalGuides(true)).toHaveLength(30);
-    for (const guide of practicalLearningGuides) expect(guide.editorial?.publishedAt).toBe(practicalArticleApprovals[guide.slug]?.publishedAt);
+    for (const guide of practicalLearningGuides) {
+      expect(guide.editorial?.publishedAt).toBe(practicalArticleApprovals[guide.slug]?.publishedAt);
+      expect(guide.editorial?.updatedAt).toBeUndefined();
+    }
+  });
+
+  it("does not present editorial review as an update and keeps guide dates chronological", () => {
+    for (const guide of learningGuides) {
+      const dates = getGuideEditorialDates(guide);
+      if (!dates) continue;
+      const displayOrder = [dates.createdAt, dates.publishedAt, dates.updatedAt].filter((date): date is string => Boolean(date));
+      expect(displayOrder, guide.slug).toEqual([...displayOrder].sort());
+    }
+    for (const entry of practicalArticleManifest) {
+      expect(entry.reviewedAt, entry.slug).toBe(practicalArticleApprovals[entry.slug]?.reviewedAt);
+    }
   });
 
   it("records only known articles with valid review and publication dates", () => {

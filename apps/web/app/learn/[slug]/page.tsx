@@ -8,7 +8,8 @@ import { learnDeepDiveBySlug } from "../deepDiveData";
 import { learnTileFiguresBySlug, refreshedLessonFigures } from "../tileFigureData";
 import { ArticleQuiz } from "./ArticleQuiz";
 import { EditorialByline, EditorialReferences } from "../editorial";
-import { getLessonReferences, lessonRelated, refreshedLessonDates } from "../lessonEditorial";
+import { getLessonReferences, lessonRelated } from "../lessonEditorial";
+import { verifiedArticleUpdates } from "../verifiedArticleUpdates";
 
 type LearnArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -71,7 +72,7 @@ export default async function LearnArticlePage({ params }: LearnArticlePageProps
             <p className="learningLessonEyebrow">BEGINNER LESSON</p>
             <h1>{article.title}</h1>
             <p>{article.description}</p>
-            <EditorialByline dates={{ updatedAt: refreshedLessonDates[article.slug] }} />
+            <EditorialByline dates={{ updatedAt: verifiedArticleUpdates[`/learn/${article.slug}`] }} />
           </header>
 
           <article className="articleLayout">

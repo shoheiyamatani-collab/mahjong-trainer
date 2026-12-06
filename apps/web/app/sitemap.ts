@@ -8,7 +8,7 @@ import { advancedStrategyChannel, proStrategyChannel, videoChannels } from "./vi
 import { learningGuides } from "./learn/guides/guideData";
 import { isVideoArticleIndexable } from "./videos/strategy/videoSeoPolicy";
 import { standaloneTrainerDefinitions, trainerDefinitions } from "./trainer/trainerCatalog";
-import { refreshedLessonDates } from "./learn/lessonEditorial";
+import { getGuideEditorialDates, verifiedArticleUpdates } from "./learn/verifiedArticleUpdates";
 
 export const dynamic = "force-static";
 
@@ -63,14 +63,14 @@ const staticPaths = isVideoStandaloneBuild
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const authoredDates = new Map<string, string>(learningGuides.flatMap((guide) => {
-    if (!guide.editorial) return [];
-    // Publication can follow the editorial update; neither date is build time.
-    const lastModified = [guide.editorial.createdAt, guide.editorial.updatedAt, guide.editorial.publishedAt]
-      .filter((date): date is string => Boolean(date)).sort().pop()!;
-    return [[`/learn/guides/${guide.slug}`, lastModified] as const];
-  }));
-  for (const [slug, updatedAt] of Object.entries(refreshedLessonDates)) authoredDates.set(`/learn/${slug}`, updatedAt);
+  const authoredDates = new Map(Object.entries(verifiedArticleUpdates).flatMap(([path, date]) => date ? [[path, date] as const] : []));
+  for (const guide of learningGuides) {
+    const dates = getGuideEditorialDates(guide);
+    if (!dates) continue;
+    const lastModified = [dates.createdAt, dates.updatedAt, dates.publishedAt]
+      .filter((date): date is string => Boolean(date)).sort().pop();
+    if (lastModified) authoredDates.set(`/learn/guides/${guide.slug}`, lastModified);
+  }
   const videoArticlePaths = isVideoSeparate && !isVideoStandaloneBuild ? [] : [
     ...videoChannels.strategy.guides,
     ...(siteConfig.features.showMLeagueLinks ? videoChannels["mleague-clips"].guides : []),

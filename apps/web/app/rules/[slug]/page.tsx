@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleTileFigures } from "../../components/TileFigures";
 import { InternalLinkCard, PageHero, SectionTitle } from "../../components/SiteSections";
+import { ArticleUpdateDate } from "../../learn/editorial";
+import { verifiedArticleUpdates } from "../../learn/verifiedArticleUpdates";
 import { getYakuArticle, yakuArticles } from "../yakuArticleData";
 
 type YakuArticlePageProps = {
@@ -48,6 +50,7 @@ export default async function YakuArticlePage({ params }: YakuArticlePageProps) 
         </aside>
 
         <div className="articleContent">
+          <ArticleUpdateDate date={verifiedArticleUpdates[`/rules/${article.slug}`]} />
           <section className="articleSection">
             <h2>{article.name}とは</h2>
             <p>{article.summary}</p>

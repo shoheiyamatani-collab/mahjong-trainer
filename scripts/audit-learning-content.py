@@ -18,6 +18,16 @@ def is_route(href, prefixes):
     return any(href == prefix or href.startswith(prefix + "/") for prefix in prefixes)
 
 
+def preceding_date_label(node):
+    text = ""
+    for sibling in node.parent.children:
+        if sibling is node:
+            break
+        text = text + sibling if isinstance(sibling, str) else ""
+    match = re.search(r"(作成|公開|更新)\s*$", text)
+    return match[1] if match else ""
+
+
 def inspect(route, path, indexed):
     nodes = list(TREE(path.read_text(encoding="utf-8")).root.walk())
     main = next((node for node in nodes if node.tag == "main"), None)
@@ -28,9 +38,11 @@ def inspect(route, path, indexed):
              if node.tag == "a" and node.attrs.get("href", "").startswith("/")}
     author = any(re.search(r"雀フォリオ運営(?:（麻雀プロ）|\s*／\s*作成)", node.text())
                  for node in body if node.tag == "p" or node.tag == "a")
-    dates = {node.attrs.get("datetime", "") for node in body if node.tag == "time"}
-    published = any("公開" in node.parent.text() for node in body if node.tag == "time")
-    updated = any("更新" in node.parent.text() for node in body if node.tag == "time")
+    labeled_dates = {preceding_date_label(node): node.attrs["datetime"]
+                     for node in body if node.tag == "time" and node.attrs.get("datetime")}
+    dates = set(labeled_dates.values())
+    published = labeled_dates.get("公開", "")
+    updated = labeled_dates.get("更新", "")
     sources = any(node.tag == "a" and urlsplit(node.attrs.get("href", "")).hostname
                   in {"tenhou.net", "m-league.jp", "saikouisen.com", "www.nihon-majan.org", "www.sega-mj.com"}
                   for node in body)
@@ -57,20 +69,23 @@ def inspect(route, path, indexed):
             flags.append("牌図2例以下")
         if not author:
             flags.append("著者なし")
-        if not (published and updated):
-            flags.append("公開日または更新日なし")
+        if not dates:
+            flags.append("日付表示なし")
+        if published and updated and updated < published:
+            flags.append("更新日が公開日より前")
         if not sources:
             flags.append("公式出典なし")
     robots = next((n.attrs.get("content", "") for n in nodes if n.tag == "meta" and n.attrs.get("name") == "robots"), "")
     return [SITE + route, "掲載" if indexed else "対象外", robots,
             "学習記事" if lesson else "参照" if reference else "ルール記事" if article else "その他",
-            chars, "有" if author else "", "有" if published else "", "有" if updated else "", " ".join(sorted(dates)),
+            chars, "有" if author else "", published, updated, " ".join(sorted(dates)),
             "有" if sources else "", examples, "有" if related else "", "有" if trainer else "", "有" if tool else "", "・".join(flags)]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--check-dates", action="store_true", help="Fail if a displayed update predates publication.")
     args = parser.parse_args()
     sitemap = ET.parse(OUT / "sitemap.xml")
     urls = [entry.text for entry in sitemap.findall(".//{*}loc")]
@@ -87,6 +102,10 @@ def main():
     print(f"HTML routes: {len(rows)}, sitemap: {len(included)}, flags: {sum(bool(row[-1]) for row in rows)}")
     print(Counter(row[3] for row in rows))
     print(Counter(flag for row in rows for flag in row[-1].split("・") if flag))
+    if args.check_dates:
+        contradictions = [row[0] for row in rows if "更新日が公開日より前" in row[-1]]
+        if contradictions:
+            parser.exit(1, "Updates preceding publication:\n" + "\n".join(contradictions) + "\n")
 
 
 if __name__ == "__main__":

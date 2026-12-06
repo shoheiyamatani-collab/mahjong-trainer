@@ -7,8 +7,9 @@ import { checkerHref, shantenWords } from "./practicalArticles/studyAnalysis";
 const guideLink = (slug: string, label: string) => ({ href: `/learn/guides/${slug}`, label });
 const diagram = (label: string, hand: string) => ({ label, tiles: handAssets(hand) });
 const createdAt = "2026-12-06";
+const publishedAt = "2026-12-06"; // Cloudflare production deployment of bd2f255.
 type FieldGuide = Omit<LearningGuide, "seoTitle" | "figures" | "editorial" | "library"> & { library: NonNullable<LearningGuide["library"]> };
-const finish = (guide: FieldGuide): LearningGuide => ({ ...guide, seoTitle: guide.title, figures: [], editorial: { createdAt } });
+const finish = (guide: FieldGuide): LearningGuide => ({ ...guide, seoTitle: guide.title, figures: [], editorial: { createdAt, publishedAt } });
 
 const sanmaChoices = sanmaDiscards(sanmaHands.compare, ["1m", "白", "7p"]);
 const beforePon = sanmaProgress(sanmaHands.beforePon);

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ArticleUpdateDate } from "../../learn/editorial";
+import { verifiedArticleUpdates } from "../../learn/verifiedArticleUpdates";
 import { countsToTiles, parseHand } from "@mahjong-trainer/mahjong-core";
 import { InternalLinkCard, PageHero, SectionTitle } from "../../components/SiteSections";
 import { tileAssetName } from "../../components/TileFigures";
@@ -160,6 +162,7 @@ export default function PracticalScorePage() {
         primaryLink={{ label: "初心者向け点数早見表を見る", href: "/tools/score-table" }}
         secondaryLink={{ label: "点数計算ツール", href: "/tools" }}
       />
+      <ArticleUpdateDate date={verifiedArticleUpdates["/rules/practical-score"]} />
 
       <section>
         <SectionTitle

@@ -13,6 +13,7 @@ import { getGuideLearningMetadata, guideLibraryCategories } from "../guideLibrar
 import { GuideLearningRoute } from "../LearningPaths";
 import libraryStyles from "../guideLibrary.module.css";
 import { EditorialByline, EditorialReferences, tenhouRules, competitionRules } from "../../editorial";
+import { getGuideEditorialDates } from "../../verifiedArticleUpdates";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
 
@@ -26,11 +27,12 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   const guide = getLearningGuide((await params).slug);
   if (!guide) return {};
   const canonical = `/learn/guides/${guide.slug}`;
+  const dates = getGuideEditorialDates(guide);
   return {
     title: guide.seoTitle,
     description: guide.description,
     alternates: { canonical },
-    openGraph: { type: "article", url: canonical, title: guide.seoTitle, description: guide.description, ...(guide.editorial ? { modifiedTime: guide.editorial.updatedAt, ...(guide.editorial.publishedAt ? { publishedTime: guide.editorial.publishedAt } : {}) } : {}) }
+    openGraph: { type: "article", url: canonical, title: guide.seoTitle, description: guide.description, modifiedTime: dates?.updatedAt, publishedTime: dates?.publishedAt }
   };
 }
 
@@ -41,6 +43,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const applicationGuides = learningGuides.filter((item) => item.library && item.slug !== guide.slug && item.relatedSlugs.includes(guide.slug)).slice(0, 4);
   const related = [...new Map([...guide.relatedSlugs.map(getLearningGuide).filter((item) => item !== undefined), ...applicationGuides].map((item) => [item.slug, item])).values()].slice(0, 4);
   const articleUrl = `${siteUrl}/learn/guides/${guide.slug}`;
+  const dates = getGuideEditorialDates(guide);
   const learning = getGuideLearningMetadata(guide);
   const ruleReference = !guide.sections.some((section) => section.sources?.length)
     && !["mahjong-checker-examples", "good-shape-rate", "tile-efficiency-and-ukeire", "what-is-tile-efficiency", "one-shanten-ukeire", "five-block-theory", "beginner-nanikiru-mistakes", "combo-theory"].includes(guide.slug);
@@ -48,7 +51,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   return (
     <main className="siteMain articleMain learningGuidePage">
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, inLanguage: "ja-JP", mainEntityOfPage: articleUrl, author: { "@id": `${siteUrl}/#organization` }, publisher: { "@id": `${siteUrl}/#organization` }, ...(guide.editorial ? { dateCreated: guide.editorial.createdAt, dateModified: guide.editorial.updatedAt, ...(guide.editorial.publishedAt ? { datePublished: guide.editorial.publishedAt } : {}) } : {}) },
+        { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, inLanguage: "ja-JP", mainEntityOfPage: articleUrl, author: { "@id": `${siteUrl}/#organization` }, publisher: { "@id": `${siteUrl}/#organization` }, dateCreated: dates?.createdAt, dateModified: dates?.updatedAt, datePublished: dates?.publishedAt },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "トップ", item: siteUrl },
           { "@type": "ListItem", position: 2, name: "麻雀を学ぶ", item: `${siteUrl}/learn/guides` },
@@ -62,7 +65,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <div className={libraryStyles.cardMeta}><span className={`${libraryStyles.badge} ${libraryStyles[learning.category]}`}>{guideLibraryCategories.find((category) => category.id === learning.category)!.label}</span><span className={libraryStyles.level}>{learning.level}</span></div>
           <h1>{guide.title}</h1>
           <p>{guide.lead}</p>
-          <EditorialByline dates={guide.editorial} />
+          <EditorialByline dates={dates} />
         </header>
 
         <ArticleTakeaways items={guide.takeaways} />
