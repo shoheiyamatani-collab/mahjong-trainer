@@ -63,7 +63,8 @@ describe("public sitemap", () => {
       expect(entry.lastModified, guide.slug).toBe(dates.sort().pop());
     }
     expect(entries.get("/learn/what-is-mahjong")!.lastModified).toBe("2026-07-05");
-    expect(entries.get("/learn/draw-and-discard")!.lastModified).toBeUndefined();
+    expect(entries.get("/learn/draw-and-discard")!.lastModified).toBe("2026-07-03");
+    expect(entries.get("/learn/guides/five-block-theory")!.lastModified).toBeUndefined();
     expect(entries.get("/analysis/mahjong-tool")!.lastModified).toBeUndefined();
   });
 

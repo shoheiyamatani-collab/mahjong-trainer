@@ -2,6 +2,8 @@ import type { EditorialDates } from "./editorial";
 
 // Content revisions verified in Git. A commit is not evidence of the first public release.
 export const verifiedArticleUpdates: Partial<Record<string, string>> = {
+  // a504efd: added a detailed article section to the lesson already present at 26175dd.
+  "/learn/draw-and-discard": "2026-07-03",
   // 6cbadca and 04865f4: beginner explanations and figures.
   "/learn/what-is-mahjong": "2026-07-05",
   "/learn/tiles": "2026-07-05",

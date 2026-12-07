@@ -24,7 +24,7 @@ def preceding_date_label(node):
         if sibling is node:
             break
         text = text + sibling if isinstance(sibling, str) else ""
-    match = re.search(r"(作成|公開|更新)\s*$", text)
+    match = re.search(r"(作成|公開|更新)日?\s*$", text)
     return match[1] if match else ""
 
 

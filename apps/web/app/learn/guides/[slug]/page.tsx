@@ -12,8 +12,9 @@ import practicalStyles from "../practicalArticles/studyCases.module.css";
 import { getGuideLearningMetadata, guideLibraryCategories } from "../guideLibraryData";
 import { GuideLearningRoute } from "../LearningPaths";
 import libraryStyles from "../guideLibrary.module.css";
-import { EditorialByline, EditorialReferences, tenhouRules, competitionRules } from "../../editorial";
+import { EditorialByline, EditorialReferences } from "../../editorial";
 import { getGuideEditorialDates } from "../../verifiedArticleUpdates";
+import { getGuideReferences } from "../guideReferences";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
 
@@ -45,8 +46,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const articleUrl = `${siteUrl}/learn/guides/${guide.slug}`;
   const dates = getGuideEditorialDates(guide);
   const learning = getGuideLearningMetadata(guide);
-  const ruleReference = !guide.sections.some((section) => section.sources?.length)
-    && !["mahjong-checker-examples", "good-shape-rate", "tile-efficiency-and-ukeire", "what-is-tile-efficiency", "one-shanten-ukeire", "five-block-theory", "beginner-nanikiru-mistakes", "combo-theory"].includes(guide.slug);
+  const references = getGuideReferences(guide);
 
   return (
     <main className="siteMain articleMain learningGuidePage">
@@ -85,12 +85,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
               <thead><tr>{section.table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead>
               <tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
             </table> : null}
-            {section.sources ? <p className="learningGuideSources">出典：{section.sources.map((source, index) => <span key={source.href}>{index ? " ／ " : ""}<a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}</p> : null}
           </section>
         ))}
 
         <ArticleTileFigures figures={guide.figures} />
-        {ruleReference ? <EditorialReferences sources={[learning.category === "scoring" || learning.category === "foundation" ? tenhouRules : competitionRules]} /> : null}
 
         {guide.practice ? (
           <section className="articleSection learningGuidePractice">
@@ -133,6 +131,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           {guide.additionalTools?.map((tool) => <div key={tool.href}><p>{tool.description}</p><Link href={tool.href}>{tool.label}</Link></div>)}
         </section>
 
+        <EditorialReferences {...references} />
         <GuideLearningRoute guides={learningGuides} slug={guide.slug} />
 
         <section className="learningGuideRelated">

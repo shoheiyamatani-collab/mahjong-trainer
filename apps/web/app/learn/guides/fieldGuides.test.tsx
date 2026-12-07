@@ -4,12 +4,13 @@ import { addTile, analyzeHandProgress, countsToTiles, parseHand, removeTile, sta
 import { describe, expect, it } from "vitest";
 import sitemap from "../../sitemap";
 import { learnArticles } from "../../siteData";
-import { EditorialByline } from "../editorial";
+import { EditorialByline, EditorialReferences } from "../editorial";
 import { basicWaits, efficiencyBranches, kabeExamples, meldExamples, sujiExamples, waitExample } from "../editorialHands";
 import { getLessonReferences, lessonRelated } from "../lessonEditorial";
 import { verifiedArticleUpdates } from "../verifiedArticleUpdates";
 import { fieldGuides } from "./fieldGuides";
 import { getLearningGuide, learningGuides } from "./guideData";
+import { getGuideReferences } from "./guideReferences";
 import { buildGuideLibrary } from "./guideLibraryData";
 import { buildLearningPaths } from "./learningPathData";
 import { sanmaDiscards, sanmaHands, sanmaProgress, scoreCallCases, scoreCallResult } from "./fieldExamples";
@@ -17,12 +18,13 @@ import { knownCounts, studyDiscardRows } from "./practicalArticles/studyAnalysis
 
 describe("editorial worksheets and new guides", () => {
   it("uses a shared linked byline and does not invent a publication date", () => {
-    const html = renderToStaticMarkup(<EditorialByline />);
+    const html = renderToStaticMarkup(<EditorialByline dates={{ createdAt: "2026-10-25" }} />);
     expect(html).toContain('<a href="/about#operator">雀フォリオ運営（麻雀プロ）</a>');
     expect(html).not.toContain("<time");
-    const dates = renderToStaticMarkup(<EditorialByline dates={{ publishedAt: "2026-10-27", updatedAt: "2026-12-06" }} />);
-    expect(dates).toContain('公開 <time dateTime="2026-10-27">');
-    expect(dates).toContain('更新 <time dateTime="2026-12-06">');
+    const dates = renderToStaticMarkup(<EditorialByline dates={{ createdAt: "2026-10-25", publishedAt: "2026-10-27", updatedAt: "2026-12-06" }} />);
+    expect(dates).toContain('公開日 <time dateTime="2026-10-27">');
+    expect(dates).toContain('更新日 <time dateTime="2026-12-06">');
+    expect(dates).not.toContain("2026-10-25");
     for (const lesson of learnArticles) {
       expect(lessonRelated[lesson.slug]?.length).toBeGreaterThanOrEqual(2);
       expect(getLessonReferences(lesson.slug)).toHaveLength(1);
@@ -32,6 +34,24 @@ describe("editorial worksheets and new guides", () => {
       expect(entries.get(path)?.lastModified, path).toBe(updated);
     }
     expect(verifiedArticleUpdates["/learn/what-is-mahjong"]).toBe("2026-07-05");
+  });
+
+  it("preserves cited URLs and documents the basis for original guides", () => {
+    for (const guide of learningGuides) {
+      const references = getGuideReferences(guide);
+      const actualUrls = references.sources.map(({ href }) => href);
+      const citedUrls = guide.sections.flatMap(({ sources }) => sources?.map(({ href }) => href) ?? []);
+      expect(actualUrls, guide.slug).toEqual([...new Set(actualUrls)]);
+      expect(actualUrls, guide.slug).toEqual(expect.arrayContaining([...new Set(citedUrls)]));
+      expect(actualUrls.length > 0 || Boolean(references.basis), guide.slug).toBe(true);
+      const html = renderToStaticMarkup(<EditorialReferences {...references} />);
+      expect(html).toContain("<h2>出典・参考情報</h2>");
+      if (!actualUrls.length) expect(html).not.toMatch(/href=|<ul>/);
+    }
+    const fiveBlocks = getGuideReferences(getLearningGuide("five-block-theory")!);
+    expect(fiveBlocks.sources).toHaveLength(0);
+    expect(fiveBlocks.basis).toContain("教材用の牌図");
+    expect(fiveBlocks.basis).not.toMatch(/検証|実測/);
   });
 
   it("validates the complete hands and both decompositions of the same 14 tiles", () => {
