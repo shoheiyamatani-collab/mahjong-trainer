@@ -5,6 +5,7 @@ import { legalConfig } from "../legalConfig";
 import AboutPage from "../about/page";
 import AdvertisingPage from "../advertising/page";
 import PrivacyPage from "../privacy/page";
+import TermsPage from "../terms/page";
 
 describe("legal policy dates and storage transparency", () => {
   it("keeps existing dates unless a page explicitly provides its own update date", () => {
@@ -23,9 +24,25 @@ describe("legal policy dates and storage transparency", () => {
     expect(html).toContain("AdSenseの広告は表示していません");
     expect(html).toContain("Cloudflare Web Analytics");
     expect(html).toContain("https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/");
-    expect(html).toContain("2026年11月20日");
+    expect(html).toContain("2026年12月7日");
     expect(html).toContain("移動先の利用条件とプライバシーポリシー");
     expect(html).not.toContain("adsbygoogle");
+  });
+
+  it("links to both ad opt-outs and distinguishes current and future affiliate use", () => {
+    const html = renderToStaticMarkup(<PrivacyPage />);
+    expect(html).toContain('ユーザーは、<a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Googleの広告設定</a>からパーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info" target="_blank" rel="noreferrer">www.aboutads.info</a>から第三者配信事業者のCookieを無効化できます。');
+    expect(html).toContain("当サイトでは現在、アフィリエイトリンクを掲載していません。");
+    expect(html).toContain("将来アフィリエイトを利用する場合は、広告であることが分かる形で表示し、本ポリシーにも反映します。");
+    expect(html).toContain('href="/advertising"');
+    expect(html).not.toContain("Amazonアソシエイト、楽天アフィリエイト");
+  });
+
+  it("keeps the external-link disclaimer without sales boilerplate", () => {
+    const html = renderToStaticMarkup(<TermsPage />);
+    expect(html).toContain("公式情報や参照資料など、外部サイトへのリンクが含まれる場合があります。");
+    expect(html).toContain("当サイトがその内容を保証するものではありません。");
+    expect(html).not.toMatch(/商品の価格|在庫、送料|購入前/);
   });
 
   it("describes the main site's advertising without promoting migrated content", () => {

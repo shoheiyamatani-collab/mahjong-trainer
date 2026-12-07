@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       title="プライバシーポリシー"
       description="雀フォリオにおける利用者情報の取り扱いについてご案内します。"
       showDates
-      updatedDate="2026年11月20日"
+      updatedDate="2026年12月7日"
     >
       <section>
         <h2>1. 個人情報の取得について</h2>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         <p>現在はサイトの所有権確認用タグを設置していますが、AdSenseの広告は表示していません。広告配信を開始する際は、利用する仕組みや対象地域に応じた同意取得を確認し、本ポリシーを更新します。</p>
         <p>当サイトでは、Google AdSenseによる広告を掲載する場合があります。広告が配信される際、Googleなどの第三者配信事業者はCookieを利用し、利用者による当サイトや他のウェブサイトへの過去のアクセス情報に基づいて広告を配信することがあります。</p>
         <p>広告配信に伴い、第三者が利用者のブラウザへCookieを配置・読み取るほか、ウェブビーコン、IPアドレス、その他の識別子を使用して情報を収集する場合があります。</p>
-        <p>利用者は、Googleの広告設定からパーソナライズ広告を無効にできます。</p>
+        <p>ユーザーは、<a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Googleの広告設定</a>からパーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info" target="_blank" rel="noreferrer">www.aboutads.info</a>から第三者配信事業者のCookieを無効化できます。</p>
         <div className="legalLinkList">
           <a href={legalConfig.externalLinks.googlePartnerSites} target="_blank" rel="noreferrer">Googleがパートナーのサイトやアプリを使用する際の情報利用</a>
           <a href={legalConfig.externalLinks.googlePrivacyPolicy} target="_blank" rel="noreferrer">Google プライバシーポリシー</a>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>4. アフィリエイトについて</h2>
-        <p>当サイトでは、Amazonアソシエイト、楽天アフィリエイト、その他将来追加するアフィリエイトサービスを利用する場合があります。リンク先の事業者が、Cookie等を利用してアクセス情報を取得することがあります。</p>
+        <p>当サイトでは現在、アフィリエイトリンクを掲載していません。将来アフィリエイトを利用する場合は、広告であることが分かる形で表示し、本ポリシーにも反映します。その際、リンク先の事業者がCookie等を利用してアクセス情報を取得することがあります。</p>
         <p>広告およびアフィリエイトの表示方針は、<Link href="/advertising">広告・アフィリエイトについて</Link>をご確認ください。</p>
       </section>
 
