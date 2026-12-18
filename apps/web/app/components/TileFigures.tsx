@@ -60,7 +60,7 @@ const tileNames: Record<string, string> = {
   ji5: "發",
   ji6: "白",
   ji7: "中",
-  aka1: "赤五萬", aka2: "赤五筒", aka3: "赤五索"
+  aka1: "赤五筒", aka2: "赤五索", aka3: "赤五萬"
 };
 
 export function getTileName(tile: string) {
@@ -135,7 +135,7 @@ export function ArticleTileFigures({ figures }: { figures?: TileFigure[] }) {
 export function tileAssetName(tile: string, red = false): string {
   if (/^[1-9][mps]$/.test(tile)) {
     const suit = tile[1] as "m" | "p" | "s";
-    if (red && tile[0] === "5") return `aka${{ m: 1, p: 2, s: 3 }[suit]}`;
+    if (red && tile[0] === "5") return `aka${{ m: 3, p: 1, s: 2 }[suit]}`;
     return `${{ m: "man", p: "pin", s: "sou" }[suit]}${tile[0]}`;
   }
   return ({ 東: "ji1", 南: "ji2", 西: "ji3", 北: "ji4", 發: "ji5", 白: "ji6", 中: "ji7" } as Record<string, string>)[tile] ?? tile;

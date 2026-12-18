@@ -151,7 +151,7 @@ export default function CheckerBeta() {
     <header className={styles.hero}>
       <div><p className={styles.eyebrow}>四人麻雀・門前</p><h1>牌理チェッカー改（β）</h1>
         <p>受け入れと赤あり・赤なしの打点を、牌で見比べる。</p></div>
-      <div className={styles.heroArt} aria-hidden="true"><TileStrip tiles={["man4", "aka1", "man6"]} /></div>
+      <div className={styles.heroArt} aria-hidden="true"><TileStrip tiles={["man4", tileAssetName("5m", true), "man6"]} /></div>
     </header>
     <RedTilePicker fields={fields} onChange={update} />
     <details className={styles.advanced}><summary>詳しい条件・文字入力</summary>
