@@ -29,6 +29,7 @@ const primaryStaticPaths = [
   "/advertising",
   "/analysis/mahjong-tool",
   "/analysis/mahjong-tool/help",
+  "/analysis/mahjong-tool/beta",
   "/analysis/orasu-condition",
   "/analysis/starting-hand",
   "/analysis/starting-hand/help",

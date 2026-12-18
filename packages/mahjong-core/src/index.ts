@@ -1,6 +1,7 @@
 export * from "./tiles";
 export * from "./shanten";
 export * from "./handProgress";
+export * from "./checkerBeta";
 export * from "./analyzer";
 export * from "./ukeireMax";
 export * from "./chinitsu";

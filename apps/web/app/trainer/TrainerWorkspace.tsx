@@ -1032,6 +1032,12 @@ function TrainerModeLink({ active, mode, children }: { active: boolean; mode: Tr
 
 function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dispatch<Action> }) {
   const [visibleCounts, setVisibleCounts] = useState<Counts34>(() => emptyCounts());
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("visible");
+    if (!value) return;
+    const counts = value.split(",").map(Number);
+    if (counts.length === 34 && counts.every(n => Number.isInteger(n) && n >= 0 && n <= 4)) setVisibleCounts(counts);
+  }, []);
   const [guessMode, setGuessMode] = useState(false);
   const [guessedDiscard, setGuessedDiscard] = useState<Tile | null>(null);
   const [guessRevealed, setGuessRevealed] = useState(false);
@@ -1073,6 +1079,11 @@ function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dis
 
   return (
     <section className="modeGrid">
+      <div className="panel">
+        <Link className="textLink" href={`/analysis/mahjong-tool/beta?hand=${encodeURIComponent(handKey)}&visible=${encodeURIComponent(availableVisibleCounts.join(","))}`}>
+          牌理チェッカー改（β）で赤あり・赤なしの平均打点も比較する
+        </Link>
+      </div>
       <section className="panel handPanel">
         <div className="panelHeader">
           <h2>手牌</h2>
