@@ -25,7 +25,7 @@ export interface BetaMetric {
 }
 export interface BetaNextTenpai {
   discard: Tile; discardRed: boolean;
-  waits: Array<{ tile: Tile; remaining: number; averagePoints: number }>;
+  waits: Array<{ tile: Tile; remaining: number; averagePoints: number; variants: Array<{ red: boolean; remaining: number; points: number }> }>;
   waitCount: number; averagePoints: number | null;
 }
 export interface BetaNextDraw {
@@ -214,9 +214,11 @@ function oneShantenOutcomes(
           const index = tileIndex(w.tile);
           const redWin = redRule && FIVE_INDICES.includes(index) && !knownRed![index] && !(drawRed && i === index) ? 1 : 0;
           const ordinary = w.remaining - redWin;
-          const averagePoints = ((ordinary ? ordinary * points(option.after, w.tile, retained) : 0)
-            + (redWin ? points(option.after, w.tile, retained + 1) : 0)) / w.remaining;
-          return { ...w, averagePoints };
+          const variants: BetaNextTenpai["waits"][number]["variants"] = [];
+          if (ordinary) variants.push({ red: false, remaining: ordinary, points: points(option.after, w.tile, retained) });
+          if (redWin) variants.push({ red: true, remaining: redWin, points: points(option.after, w.tile, retained + 1) });
+          const averagePoints = variants.reduce((sum, v) => sum + v.remaining * v.points, 0) / w.remaining;
+          return { ...w, averagePoints, variants };
         });
         const averagePoints = bestHits ? waits.reduce((n, w) => n + w.averagePoints * w.remaining, 0) / bestHits : null;
         if (!best || (averagePoints ?? -1) > (best.averagePoints ?? -1)) {

@@ -71,6 +71,12 @@ describe("checker beta", () => {
     expect(draw).toBeDefined();
     expect(draw.withRed!.map(v => [v.red, v.remaining])).toEqual([[false, draw.remaining - 1], [true, 1]]);
     const withRed = next.draws.flatMap(d => d.withRed!).filter(v => v.tenpai?.averagePoints != null);
+    const waits = withRed.flatMap(v => v.tenpai!.waits);
+    expect(waits.some(w => w.variants.length === 2 && w.variants[1]!.red)).toBe(true);
+    for (const wait of waits) {
+      expect(wait.variants.reduce((n, v) => n + v.remaining, 0)).toBe(wait.remaining);
+      expect(wait.variants.reduce((n, v) => n + v.remaining * v.points, 0) / wait.remaining).toBeCloseTo(wait.averagePoints);
+    }
     expect(next.withRedSamples).toBe(withRed.reduce((n, d) => n + d.remaining, 0));
     expect(next.withRedAverage).toBeCloseTo(withRed.reduce((n, d) => n + d.remaining * d.tenpai!.averagePoints!, 0) / next.withRedSamples);
     expect(analyzeCheckerBeta({ ...data, draws: 0 }).find(c => c.discard === "1p")!.oneShanten).toEqual(next);

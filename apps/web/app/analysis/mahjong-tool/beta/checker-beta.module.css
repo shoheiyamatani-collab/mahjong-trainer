@@ -32,6 +32,10 @@
 .rowDetails { grid-area: extra; min-width: 0; display: flex; gap: 8px 14px; align-items: baseline; flex-wrap: wrap; }
 .rowDetails details[open], .rowDetails .warning { flex-basis: 100%; }
 .branches[open] { min-width: 0; }
+.branchTotals { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 8px; border-radius: 6px; background: #e8f6ee; }
+.branchTotals strong { font-variant-numeric: tabular-nums; }
+.branchTenpai { min-width: 0; }
+.branchRow { font-variant-numeric: tabular-nums; }
 .branchGrid { display: grid; gap: 5px; }
 .branchRow { display: grid; grid-template-columns: 56px repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; background: #f0f5f2; border-radius: 6px; align-items: start; }
 .branchDraw, .branchRule { display: grid; gap: 4px; justify-items: start; min-width: 0; }

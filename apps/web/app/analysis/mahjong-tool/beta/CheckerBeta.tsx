@@ -72,7 +72,7 @@ function ScoreLine({ score }: { score: HandScoreResult | null }) {
     {s.payments.length > 1 || s.payments[0]?.label === "子全員" ? `（${s.payments.map(p => `${p.label} ${number(p.points)}`).join("、")}）` : ""}</span>;
 }
 function WaitDetails({ waits }: { waits: BetaWait[] }) {
-  return <details className={styles.details}><summary>待ち別の役・点数を見る</summary>
+  return <details className={styles.details}><summary>平均打点の内訳を見る（待ち別）</summary>
     {waits.map(w => <section className={styles.wait} key={w.tile}>
       <div className={styles.waitTitle}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><strong>{w.remaining}枚</strong>
         {w.remaining === 0 && <span>残り0枚</span>}{w.furiten && <span>フリテン</span>}</div>
@@ -97,8 +97,10 @@ function NextTenpai({ tenpai }: { tenpai: BetaNextTenpai | null }) {
   if (!tenpai || tenpai.averagePoints == null) return <span className={styles.hint}>残りの和了牌なし</span>;
   const asset = tileAssetName(tenpai.discard, tenpai.discardRed);
   return <div className={styles.branchTenpai}>
-    <div><strong>{avg(tenpai.averagePoints)}</strong><span>{getTileName(asset)}切り / 待ち{tenpai.waitCount}枚</span></div>
-    <ul>{tenpai.waits.map(w => <li key={w.tile}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><span>{w.remaining}枚</span><small>{avg(w.averagePoints)}</small></li>)}</ul>
+    <div><strong>平均 {avg(tenpai.averagePoints)}</strong><span>{getTileName(asset)}切り / 待ち{tenpai.waitCount}枚</span></div>
+    <ul aria-label="和了牌別の点数">{tenpai.waits.flatMap(w => w.variants.map(v => <li key={w.tile + String(v.red)}>
+      <TileStrip compact tiles={[tileAssetName(w.tile, v.red)]} /><small>{v.remaining}枚 × {avg(v.points)}</small>
+    </li>))}</ul>
   </div>;
 }
 
@@ -106,9 +108,13 @@ function OneShantenDetails({ data }: { data: BetaOneShanten }) {
   if (!data.draws.length) return null;
   const total = data.draws.reduce((sum, d) => sum + d.remaining, 0);
   return <details className={`${styles.details} ${styles.branches}`}>
-    <summary>有効牌ごとのテンパイと打点（{data.draws.length}種）</summary>
-    <p className={styles.hint}>引いた後は和了牌が最も多い打牌を採用。同じ枚数なら平均打点を優先し、有効牌の残り枚数で平均します。
-      {data.noRedSamples < total ? "和了牌が残っていないテンパイは平均から除きます。" : ""}</p>
+    <summary>平均打点の内訳を見る（有効牌 {data.draws.length}種）</summary>
+    <div className={styles.branchTotals}>
+      <span>赤なし <strong>{avg(data.noRedAverage)}</strong>（{data.noRedSamples}枚分）</span>
+      {data.draws.some(d => d.withRed) && <span>赤あり <strong>{avg(data.withRedAverage)}</strong>（{data.withRedSamples}枚分）</span>}
+    </div>
+    <p className={styles.hint}>有効牌を引いた後の平均打点を、引ける枚数で重み付け。各行はリーチ・ツモの点数です。
+      {data.noRedSamples < total || (data.draws.some(d => d.withRed) && data.withRedSamples < total) ? "和了牌が残っていないテンパイは平均から除きます。" : ""}</p>
     <div className={styles.branchGrid}>{data.draws.map(d => <article className={styles.branchRow} key={d.tile}>
       <div className={styles.branchDraw}><TileStrip compact tiles={[tileAssetName(d.tile)]} /><strong>{d.remaining}枚</strong></div>
       <div className={styles.branchRule}><span>赤なし</span><NextTenpai tenpai={d.noRed} /></div>
@@ -117,6 +123,7 @@ function OneShantenDetails({ data }: { data: BetaOneShanten }) {
         <NextTenpai tenpai={v.tenpai} />
       </div>)}</div> : null}
     </article>)}</div>
+    <p className={styles.hint}>引いた後は待ちの残り枚数が最多の打牌を表示。同数なら平均打点を優先します。</p>
   </details>;
 }
 
