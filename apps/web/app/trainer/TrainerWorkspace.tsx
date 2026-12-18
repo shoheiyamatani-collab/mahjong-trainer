@@ -1079,11 +1079,6 @@ function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dis
 
   return (
     <section className="modeGrid">
-      <div className="panel">
-        <Link className="textLink" href={`/analysis/mahjong-tool/beta?hand=${encodeURIComponent(handKey)}&visible=${encodeURIComponent(availableVisibleCounts.join(","))}`}>
-          牌理チェッカー改（β）で赤あり・赤なしの平均打点も比較する
-        </Link>
-      </div>
       <section className="panel handPanel">
         <div className="panelHeader">
           <h2>手牌</h2>
@@ -1099,6 +1094,9 @@ function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dis
           <button type="button" onClick={() => dispatch({ type: "undo" })}>一枚戻す</button>
           <button type="button" onClick={() => dispatch({ type: "clear" })}>クリア</button>
           <button type="button" onClick={() => dispatch({ type: "sample" })}>サンプル</button>
+          <Link className="textLink checkerBetaLink" href={`/analysis/mahjong-tool/beta?hand=${encodeURIComponent(handKey)}&visible=${encodeURIComponent(availableVisibleCounts.join(","))}`}>
+            牌理チェッカー改（β）
+          </Link>
         </div>
         {state.error ? <p className="error">{state.error}</p> : null}
       </section>

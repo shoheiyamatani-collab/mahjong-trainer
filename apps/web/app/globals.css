@@ -2585,6 +2585,12 @@ body .homeHeroBrandRow .homeHeroLogo {
   min-height: 38px;
 }
 
+.textLink.checkerBetaLink {
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .analysisWorkspacePage .paletteRows {
   gap: 8px;
   padding: 16px 18px 20px;
