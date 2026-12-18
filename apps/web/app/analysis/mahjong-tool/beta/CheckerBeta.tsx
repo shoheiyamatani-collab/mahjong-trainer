@@ -166,7 +166,7 @@ export default function CheckerBeta() {
     </details>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {busy && <p role="status" className={styles.hint}>解析中…</p>}
-    {results && submitted && <section className={styles.panel} aria-labelledby="beta-results"><h2 id="beta-results">打牌候補の比較</h2>
+    {results && submitted && <section className={`${styles.panel} ${styles.resultPanel}`} aria-labelledby="beta-results"><header className={styles.cardHeader}><h2 id="beta-results">打牌候補の比較</h2></header>
       <p className={styles.hint}>平均打点はリーチ・ツモで和了した場合。</p>
       <div className={styles.sorts} role="group" aria-label="比較基準">{SORTS.map(([key, label]) => <button type="button" key={key} aria-pressed={sort === key} onClick={() => setSort(key)}>{label}</button>)}</div>
       {compare.length > 0 && <section className={styles.compare}><h3>選択した候補</h3><div className={styles.compareGrid}>{compare.map(c => <div key={candidateKey(c)}><strong>{candidateLabel(c)}</strong><p>受け入れ {c.ukeireCount}枚</p><p>赤なし {c.redAverages ? avg(c.redAverages.noRed.tsumoRiichi) : "未推定"}</p><p>赤あり {c.redAverages ? avg(c.redAverages.withRed.tsumoRiichi) : "未推定"}</p></div>)}</div>
@@ -179,7 +179,7 @@ export default function CheckerBeta() {
       <div className={styles.cards}>{sorted.map(c => {
         const key = candidateKey(c);
         const discardAsset = c.discard ? tileAssetName(c.discard, c.discardRed) : null;
-        return <article className={styles.candidate} key={key}>
+        return <article className={styles.candidate} key={key} data-selected={selected.includes(key)}>
           <div className={styles.candidateHead}>
             {discardAsset && <TileStrip compact tiles={[discardAsset]} />}
             <h3>{discardAsset ? `${getTileName(discardAsset)}切り` : "現在の手牌"}</h3><span>{shantenLabel(c.shanten)}</span>
@@ -188,17 +188,19 @@ export default function CheckerBeta() {
             <div><small>赤なし・平均打点</small><strong>{c.redAverages ? avg(c.redAverages.noRed.tsumoRiichi) : "未推定"}</strong></div>
             <div><small>赤あり・平均打点</small><strong>{c.redAverages ? avg(c.redAverages.withRed.tsumoRiichi) : "未推定"}</strong></div>
             <div><small>赤あり − 赤なし</small><strong>{c.redAverages?.noRed.tsumoRiichi != null && c.redAverages.withRed.tsumoRiichi != null ? `${number(c.redAverages.withRed.tsumoRiichi - c.redAverages.noRed.tsumoRiichi)}点` : "未推定"}</strong></div></div>
-          {c.redAverages && <details className={styles.details}><summary>ロン・ダマを含む平均と差の理由</summary>
-            <dl>{AVERAGE_ROWS.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>赤なし {avg(c.redAverages!.noRed[k])} / 赤あり {avg(c.redAverages!.withRed[k])}</dd></div>)}</dl>
-            <p>赤5を持つ場合と、未確認の赤5を引く場合に赤ドラが加わります。満貫などの上限で点数が変わらないこともあります。</p></details>}
-          {c.furiten && <p className={styles.warning}>フリテン：全待ちでロン不可。ツモは可能です。</p>}
           <div className={styles.ukeire}>
             <h4>{c.shanten === 0 ? "待ち牌" : "有効牌"}</h4>
             {c.ukeire.length > 0 ? <ul>{c.ukeire.map(w => <li key={w.tile}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><span>{w.remaining}枚</span></li>)}</ul> : <p className={styles.hint}>なし</p>}
           </div>
+          <div className={styles.rowDetails}>
+          {c.redAverages && <details className={styles.details}><summary>ロン・ダマを含む平均と差の理由</summary>
+            <dl>{AVERAGE_ROWS.map(([k, label]) => <div key={k}><dt>{label}</dt><dd>赤なし {avg(c.redAverages!.noRed[k])} / 赤あり {avg(c.redAverages!.withRed[k])}</dd></div>)}</dl>
+            <p>赤5を持つ場合と、未確認の赤5を引く場合に赤ドラが加わります。満貫などの上限で点数が変わらないこともあります。</p></details>}
+          {c.furiten && <p className={styles.warning}>フリテン：全待ちでロン不可。ツモは可能です。</p>}
           {c.waits.length > 0 && <WaitDetails waits={c.waits} />}
           <label className={styles.select}><input type="checkbox" checked={selected.includes(key)} disabled={!selected.includes(key) && (selected.length >= 2 || (comparisonGroup != null && (c.shanten !== comparisonGroup.shanten || c.metric?.horizon !== comparisonGroup.metric?.horizon)))}
             onChange={e => setSelected(s => e.target.checked ? [...s, key] : s.filter(k => k !== key))} /> 2候補比較に追加</label>
+          </div>
         </article>;
       })}</div>
       <Link href={oldHref}>同じ牌姿を既存チェッカーで見る</Link>
