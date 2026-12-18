@@ -43,6 +43,38 @@ describe("checker beta", () => {
     expect(analyzeCheckerBeta(data)).toEqual(first);
     expect(first.every(c => !c.metric || c.metric.winProbability >= 0 && c.metric.winProbability <= 1)).toBe(true);
   });
+  it("enumerates each effective draw and weights the resulting tenpai by first-draw copies", () => {
+    const data = input("345688m1234p3456s");
+    data.visible = parseHand("22m");
+    const candidate = analyzeCheckerBeta(data).find(c => c.discard === "1p")!;
+    expect(candidate.shanten).toBe(1);
+    const next = candidate.oneShanten!;
+    expect(next.draws.length).toBeGreaterThanOrEqual(15);
+    expect(next.draws.map(d => ({ tile: d.tile, remaining: d.remaining }))).toEqual(candidate.ukeire);
+    const effective = next.draws.filter(d => d.noRed?.averagePoints != null);
+    expect(next.noRedSamples).toBe(effective.reduce((n, d) => n + d.remaining, 0));
+    expect(next.noRedAverage).toBeCloseTo(effective.reduce((n, d) => n + d.remaining * d.noRed!.averagePoints!, 0) / next.noRedSamples);
+    const draw = effective[0]!;
+    const later = { ...data, hand: data.hand.slice(), river: data.river.slice() };
+    later.hand[tileIndex("1p")]!--; later.river[tileIndex("1p")]!++;
+    later.hand[tileIndex(draw.tile)]!++;
+    const independent = analyzeCheckerBeta(later).find(c => c.discard === draw.noRed!.discard)!;
+    expect(independent.shanten).toBe(0);
+    expect(draw.noRed!.averagePoints).toBeCloseTo(independent.metric!.averageWinPoints!);
+    expect(draw.noRed!.waitCount).toBe(Math.max(...analyzeCheckerBeta(later).filter(c => c.shanten === 0).map(c => c.ukeireCount)));
+  });
+  it("splits an effective five into ordinary and red draws without counting it twice", () => {
+    const data = input("345688m1234p3456s");
+    data.redFives = { hand: emptyCounts(), visible: emptyCounts(), river: emptyCounts(), indicators: emptyCounts() };
+    const next = analyzeCheckerBeta(data).find(c => c.discard === "1p")!.oneShanten!;
+    const draw = next.draws.find(d => d.withRed?.length === 2)!;
+    expect(draw).toBeDefined();
+    expect(draw.withRed!.map(v => [v.red, v.remaining])).toEqual([[false, draw.remaining - 1], [true, 1]]);
+    const withRed = next.draws.flatMap(d => d.withRed!).filter(v => v.tenpai?.averagePoints != null);
+    expect(next.withRedSamples).toBe(withRed.reduce((n, d) => n + d.remaining, 0));
+    expect(next.withRedAverage).toBeCloseTo(withRed.reduce((n, d) => n + d.remaining * d.tenpai!.averagePoints!, 0) / next.withRedSamples);
+    expect(analyzeCheckerBeta({ ...data, draws: 0 }).find(c => c.discard === "1p")!.oneShanten).toEqual(next);
+  });
   it("shows different leaders for width and winning value", () => {
     const data = input("23444567m345p123s"); data.indicators = parseHand("4p");
     const tenpai = analyzeCheckerBeta(data).filter(c => c.shanten === 0);

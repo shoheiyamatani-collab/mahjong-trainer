@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   countsToTiles, emptyCheckerBetaInput, parseRedHand, sumCounts, tileIndex, validateCounts,
-  type BetaAverages, type BetaCandidate, type BetaWait, type BetaWinScore, type CheckerBetaInput, type HandScoreResult, type Tile
+  type BetaAverages, type BetaCandidate, type BetaNextTenpai, type BetaOneShanten, type BetaWait, type BetaWinScore, type CheckerBetaInput, type HandScoreResult, type Tile
 } from "@mahjong-trainer/mahjong-core";
 import { getTileName, TileStrip, tileAssetName } from "../../../components/TileFigures";
 import { RedTilePicker } from "./RedTilePicker";
@@ -32,8 +32,19 @@ function textForRed(counts: number[], red: number[]): string {
   return [...countsToTiles(normal), ...countsToTiles(red).map(t => `0${t[1]}`)].join(" ");
 }
 const candidateKey = (c: BetaCandidate) => c.discard ? `${c.discard}${c.discardRed ? "-red" : ""}` : "現在の手牌";
-const candidateLabel = (c: BetaCandidate) => c.discard ? `${c.discardRed ? `赤${c.discard}` : c.discard} 切り` : "現在の手牌";
+const candidateLabel = (c: BetaCandidate) => c.discard ? `${getTileName(tileAssetName(c.discard, c.discardRed))}切り` : "現在の手牌";
 const avg = (n: number | null | undefined) => n == null ? "対象なし" : `${number(n)}点`;
+function candidatePoints(candidate: BetaCandidate, red: boolean) {
+  return red
+    ? candidate.redAverages?.withRed.tsumoRiichi ?? candidate.oneShanten?.withRedAverage
+    : candidate.redAverages?.noRed.tsumoRiichi ?? candidate.oneShanten?.noRedAverage;
+}
+function compareRedPoints(a: BetaCandidate, b: BetaCandidate) {
+  const x = candidatePoints(a, true), y = candidatePoints(b, true);
+  if (x == null || y == null) return "";
+  if (Math.round(x) === Math.round(y)) return " 赤あり平均打点は同じです。";
+  return ` 赤あり平均打点は${candidateLabel(x > y ? a : b)}が高めです。`;
+}
 const AVERAGE_ROWS: Array<[keyof BetaAverages, string]> = [["ronDama", "ダマ・ロン"], ["ronRiichi", "リーチ・ロン"], ["tsumoDama", "ダマ・ツモ"], ["tsumoRiichi", "リーチ・ツモ"]];
 function makeInput(fields: Fields, roundWind: Tile, seatWind: Tile, draws: number): CheckerBetaInput {
   const parts = { hand: parseRedHand(fields.hand), visible: parseRedHand(fields.visible), river: parseRedHand(fields.river), indicators: parseRedHand(fields.indicators) };
@@ -79,6 +90,33 @@ function WaitDetails({ waits }: { waits: BetaWait[] }) {
           <dt>リーチ・ツモ</dt><dd><ScoreLine score={v.tsumo.riichi} /></dd></dl>
       </div>)}
     </section>)}
+  </details>;
+}
+
+function NextTenpai({ tenpai }: { tenpai: BetaNextTenpai | null }) {
+  if (!tenpai || tenpai.averagePoints == null) return <span className={styles.hint}>残りの和了牌なし</span>;
+  const asset = tileAssetName(tenpai.discard, tenpai.discardRed);
+  return <div className={styles.branchTenpai}>
+    <div><strong>{avg(tenpai.averagePoints)}</strong><span>{getTileName(asset)}切り / 待ち{tenpai.waitCount}枚</span></div>
+    <ul>{tenpai.waits.map(w => <li key={w.tile}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><span>{w.remaining}枚</span><small>{avg(w.averagePoints)}</small></li>)}</ul>
+  </div>;
+}
+
+function OneShantenDetails({ data }: { data: BetaOneShanten }) {
+  if (!data.draws.length) return null;
+  const total = data.draws.reduce((sum, d) => sum + d.remaining, 0);
+  return <details className={`${styles.details} ${styles.branches}`}>
+    <summary>有効牌ごとのテンパイと打点（{data.draws.length}種）</summary>
+    <p className={styles.hint}>引いた後は和了牌が最も多い打牌を採用。同じ枚数なら平均打点を優先し、有効牌の残り枚数で平均します。
+      {data.noRedSamples < total ? "和了牌が残っていないテンパイは平均から除きます。" : ""}</p>
+    <div className={styles.branchGrid}>{data.draws.map(d => <article className={styles.branchRow} key={d.tile}>
+      <div className={styles.branchDraw}><TileStrip compact tiles={[tileAssetName(d.tile)]} /><strong>{d.remaining}枚</strong></div>
+      <div className={styles.branchRule}><span>赤なし</span><NextTenpai tenpai={d.noRed} /></div>
+      {d.withRed?.length ? <div className={styles.branchRule}><span>赤あり</span>{d.withRed.map(v => <div key={String(v.red)}>
+        {d.withRed!.length > 1 || v.red ? <small>{v.red ? "赤5" : "通常5"}を引く · {v.remaining}枚</small> : null}
+        <NextTenpai tenpai={v.tenpai} />
+      </div>)}</div> : null}
+    </article>)}</div>
   </details>;
 }
 
@@ -138,8 +176,7 @@ export default function CheckerBeta() {
   const update = (key: "hand" | "visible" | "river" | "indicators", value: string) => setFields(f => ({ ...f, [key]: value }));
   const sorted = [...(results ?? [])].sort((a, b) => a.shanten - b.shanten ||
     (sort === "ukeire" ? b.ukeireCount - a.ukeireCount :
-      ((sort === "average" ? b.redAverages?.noRed.tsumoRiichi : b.redAverages?.withRed.tsumoRiichi) ?? -1) -
-      ((sort === "average" ? a.redAverages?.noRed.tsumoRiichi : a.redAverages?.withRed.tsumoRiichi) ?? -1)));
+      (candidatePoints(b, sort === "redAverage") ?? -1) - (candidatePoints(a, sort === "redAverage") ?? -1)));
   const compare = sorted.filter(c => selected.includes(candidateKey(c)));
   const comparisonGroup = compare[0];
   const oldHref = submitted && sumCounts(submitted.hand) === 14
@@ -167,27 +204,28 @@ export default function CheckerBeta() {
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {busy && <p role="status" className={styles.hint}>解析中…</p>}
     {results && submitted && <section className={`${styles.panel} ${styles.resultPanel}`} aria-labelledby="beta-results"><header className={styles.cardHeader}><h2 id="beta-results">打牌候補の比較</h2></header>
-      <p className={styles.hint}>平均打点はリーチ・ツモで和了した場合。</p>
+      <p className={styles.hint}>平均打点はリーチ・ツモで和了した場合。イーシャンテンは有効牌を引いてテンパイした先の平均です。</p>
       <div className={styles.sorts} role="group" aria-label="比較基準">{SORTS.map(([key, label]) => <button type="button" key={key} aria-pressed={sort === key} onClick={() => setSort(key)}>{label}</button>)}</div>
-      {compare.length > 0 && <section className={styles.compare}><h3>選択した候補</h3><div className={styles.compareGrid}>{compare.map(c => <div key={candidateKey(c)}><strong>{candidateLabel(c)}</strong><p>受け入れ {c.ukeireCount}枚</p><p>赤なし {c.redAverages ? avg(c.redAverages.noRed.tsumoRiichi) : "未推定"}</p><p>赤あり {c.redAverages ? avg(c.redAverages.withRed.tsumoRiichi) : "未推定"}</p></div>)}</div>
+      {compare.length > 0 && <section className={styles.compare}><h3>選択した候補</h3><div className={styles.compareGrid}>{compare.map(c => <div key={candidateKey(c)}><strong>{candidateLabel(c)}</strong><p>受け入れ {c.ukeireCount}枚</p><p>赤なし {c.shanten <= 1 ? avg(candidatePoints(c, false)) : "未推定"}</p><p>赤あり {c.shanten <= 1 ? avg(candidatePoints(c, true)) : "未推定"}</p></div>)}</div>
         {compare.length === 2 && compare[0] && compare[1] && <p className={styles.hint}>
-          {compare[0].ukeireCount === compare[1].ukeireCount ? "受け入れ枚数は同じです。" : `${compare[0].ukeireCount > compare[1].ukeireCount ? compare[0].discard : compare[1].discard}切りは受け入れが${Math.abs(compare[0].ukeireCount - compare[1].ukeireCount)}枚多い候補です。`}
-          {compare[0].redAverages?.withRed.tsumoRiichi != null && compare[1].redAverages?.withRed.tsumoRiichi != null && (compare[0].redAverages.withRed.tsumoRiichi === compare[1].redAverages.withRed.tsumoRiichi ? " 赤あり平均は同じです。" : ` ${candidateLabel(compare[0].redAverages.withRed.tsumoRiichi > compare[1].redAverages.withRed.tsumoRiichi ? compare[0] : compare[1])}は赤あり平均が高い候補です。`)}
+          {compare[0].ukeireCount === compare[1].ukeireCount ? "受け入れ枚数は同じです。" : `${candidateLabel(compare[0].ukeireCount > compare[1].ukeireCount ? compare[0] : compare[1])}は受け入れが${Math.abs(compare[0].ukeireCount - compare[1].ukeireCount)}枚多い候補です。`}
+          {compareRedPoints(compare[0], compare[1])}
           {compare[0].furiten || compare[1].furiten ? " フリテンの候補は実戦でロンできません。" : ""}
         </p>}
       </section>}
       <div className={styles.cards}>{sorted.map(c => {
         const key = candidateKey(c);
         const discardAsset = c.discard ? tileAssetName(c.discard, c.discardRed) : null;
+        const red = candidatePoints(c, true), plain = candidatePoints(c, false);
         return <article className={styles.candidate} key={key} data-selected={selected.includes(key)}>
           <div className={styles.candidateHead}>
             {discardAsset && <TileStrip compact tiles={[discardAsset]} />}
             <h3>{discardAsset ? `${getTileName(discardAsset)}切り` : "現在の手牌"}</h3><span>{shantenLabel(c.shanten)}</span>
           </div>
           <div className={styles.metrics}><div><small>受け入れ</small><strong>{c.ukeireCount}枚</strong></div>
-            <div><small>赤なし・平均打点</small><strong>{c.redAverages ? avg(c.redAverages.noRed.tsumoRiichi) : "未推定"}</strong></div>
-            <div><small>赤あり・平均打点</small><strong>{c.redAverages ? avg(c.redAverages.withRed.tsumoRiichi) : "未推定"}</strong></div>
-            <div><small>赤あり − 赤なし</small><strong>{c.redAverages?.noRed.tsumoRiichi != null && c.redAverages.withRed.tsumoRiichi != null ? `${number(c.redAverages.withRed.tsumoRiichi - c.redAverages.noRed.tsumoRiichi)}点` : "未推定"}</strong></div></div>
+            <div><small>赤なし・平均打点</small><strong>{c.shanten <= 1 ? avg(plain) : "未推定"}</strong></div>
+            <div><small>赤あり・平均打点</small><strong>{c.shanten <= 1 ? avg(red) : "未推定"}</strong></div>
+            <div><small>赤あり − 赤なし</small><strong>{red != null && plain != null ? `${number(red - plain)}点` : "—"}</strong></div></div>
           <div className={styles.ukeire}>
             <h4>{c.shanten === 0 ? "待ち牌" : "有効牌"}</h4>
             {c.ukeire.length > 0 ? <ul>{c.ukeire.map(w => <li key={w.tile}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><span>{w.remaining}枚</span></li>)}</ul> : <p className={styles.hint}>なし</p>}
@@ -198,6 +236,7 @@ export default function CheckerBeta() {
             <p>赤5を持つ場合と、未確認の赤5を引く場合に赤ドラが加わります。満貫などの上限で点数が変わらないこともあります。</p></details>}
           {c.furiten && <p className={styles.warning}>フリテン：全待ちでロン不可。ツモは可能です。</p>}
           {c.waits.length > 0 && <WaitDetails waits={c.waits} />}
+          {c.oneShanten && <OneShantenDetails data={c.oneShanten} />}
           <label className={styles.select}><input type="checkbox" checked={selected.includes(key)} disabled={!selected.includes(key) && (selected.length >= 2 || (comparisonGroup != null && (c.shanten !== comparisonGroup.shanten || c.metric?.horizon !== comparisonGroup.metric?.horizon)))}
             onChange={e => setSelected(s => e.target.checked ? [...s, key] : s.filter(k => k !== key))} /> 2候補比較に追加</label>
           </div>
@@ -208,7 +247,7 @@ export default function CheckerBeta() {
     <details className={styles.advanced}><summary>数値の前提と限界</summary>
       <p>赤ありは萬・筒・索に赤5を各1枚、通常5を各3枚とします。赤なしは赤5を通常5に置換します。特定の競技団体のルールを表すものではありません。</p>
       <p>未確認の赤5は未確認牌の中に1枚あると仮定し、通常5と赤5を残り枚数で加重します。受け入れは両者を合わせた枚数です。和了時平均は待ちを固定し、和了可能な牌の枚数で重み付けします。役なし・フリテンのロンは平均から除きます。</p>
-      <p>赤あり・赤なしの平均はテンパイのみ対応。一向聴以上は未推定です。本場・供託・一発・裏ドラは両条件とも含めず、表示牌による通常ドラは反映します。</p>
+      <p>平均打点はテンパイとイーシャンテンに対応します。イーシャンテンは有効牌を1枚引いた場合の条件付き平均で、和了率や局収支ではありません。本場・供託・一発・裏ドラは含めず、表示牌による通常ドラは反映します。</p>
       <p>フリテンは入力した自分の河と打牌を基準に全待ちへ適用します。同巡内・リーチ後の見逃しは入力できません。副露・槓・特殊ルールは対象外です。</p>
       <Link href="/analysis/mahjong-tool">既存の牌理チェッカーへ</Link>
     </details>

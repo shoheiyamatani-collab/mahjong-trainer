@@ -23,10 +23,25 @@ export interface BetaMetric {
   horizon: number; winProbability: number; averageWinPoints: number | null;
   expectedWinPoints: number;
 }
+export interface BetaNextTenpai {
+  discard: Tile; discardRed: boolean;
+  waits: Array<{ tile: Tile; remaining: number; averagePoints: number }>;
+  waitCount: number; averagePoints: number | null;
+}
+export interface BetaNextDraw {
+  tile: Tile; remaining: number; noRed: BetaNextTenpai | null;
+  withRed?: Array<{ red: boolean; remaining: number; tenpai: BetaNextTenpai | null }>;
+}
+export interface BetaOneShanten {
+  draws: BetaNextDraw[];
+  noRedAverage: number | null; withRedAverage: number | null;
+  noRedSamples: number; withRedSamples: number;
+}
 export interface BetaCandidate {
   discard: Tile | null; shanten: number; ukeire: Array<{ tile: Tile; remaining: number }>;
   ukeireCount: number; waits: BetaWait[]; furiten: boolean; metric: BetaMetric | null;
   discardRed?: boolean; redAverages?: { noRed: BetaAverages; withRed: BetaAverages };
+  oneShanten?: BetaOneShanten;
 }
 
 const WINDS = ["東", "南", "西", "北"] as const;
@@ -149,42 +164,102 @@ function averages(waits: BetaWait[], red: boolean): BetaAverages {
   return result;
 }
 
-// Enumerate the first draw. On reaching tenpai, discard for the most remaining
-// winning tiles; ties use tile order. The second draw is evaluated exactly.
-function oneShantenMetric(hand: Counts34, known: Counts34, input: CheckerBetaInput): BetaMetric {
+// Choose the widest tenpai; ties prefer higher conditional riichi-tsumo points,
+// then the original tile order. Weight the resulting tenpai by FIRST-draw copies.
+function oneShantenOutcomes(
+  hand: Counts34, known: Counts34, input: CheckerBetaInput, handRed: Counts34 | undefined,
+  ukeire: BetaCandidate["ukeire"], scoreCache: Map<string, number>
+): { metric: BetaMetric; oneShanten: BetaOneShanten } {
   const total = 136 - sumCounts(known);
   const horizon = Math.min(2, input.draws, total);
   let winProbability = 0, expectedWinPoints = 0;
-  if (horizon === 2) for (let i = 0; i < 34; i++) {
-    const remaining = 4 - known[i]!;
-    if (!remaining) continue;
+  let noRedSum = 0, noRedSamples = 0, withRedSum = 0, withRedSamples = 0;
+  const branches: BetaNextDraw[] = [];
+  const knownRed = input.redFives ? Object.values(input.redFives).reduce((sum, part) =>
+    sum.map((n, i) => n + part[i]!), emptyCounts()) : undefined;
+  const heldRed = handRed ? sumCounts(handRed) : 0;
+  function points(after: Counts34, win: Tile, red: number) {
+    const key = `${after.join("")}:${win}:${red}`;
+    let score = scoreCache.get(key);
+    if (score === undefined) {
+      score = scoreWait(after, win, input, true, "tsumo", red)!.score.totalPoints;
+      scoreCache.set(key, score);
+    }
+    return score;
+  }
+  for (const { tile, remaining } of ukeire) {
+    const i = tileIndex(tile);
     const drawn = hand.slice(); drawn[i]!++;
-    if (handProgressShanten(drawn) > 0) continue;
     const nextKnown = known.slice(); nextKnown[i]!++;
-    let best: Counts34 | null = null, bestHits = -1;
+    const widest: Array<{ after: Counts34; discard: Tile; index: number; waits: ReturnType<typeof waitsFor> }> = [];
+    let bestHits = 0;
     for (let j = 0; j < 34; j++) {
       if (!drawn[j]) continue;
       const after = drawn.slice(); after[j]!--;
       if (handProgressShanten(after) !== 0) continue;
-      const hits = waitsFor(after, nextKnown).reduce((n, w) => n + w.remaining, 0);
-      if (hits > bestHits) { best = after; bestHits = hits; }
+      const waits = waitsFor(after, nextKnown).filter(w => w.remaining > 0);
+      const hits = waits.reduce((n, w) => n + w.remaining, 0);
+      if (hits < bestHits) continue;
+      if (hits > bestHits) { widest.length = 0; bestHits = hits; }
+      widest.push({ after, discard: tileName(j), index: j, waits });
     }
-    if (!best) continue;
-    const waits = waitsFor(best, nextKnown);
-    for (const wait of waits) {
-      if (!wait.remaining) continue;
-      const probability = remaining / total * wait.remaining / (total - 1);
-      const score = scoreWait(best, wait.tile, input, true, "tsumo")!;
-      winProbability += probability;
-      expectedWinPoints += probability * score.score.totalPoints;
+    function choose(redRule: boolean, drawRed: boolean): BetaNextTenpai | null {
+      let best: BetaNextTenpai | null = null;
+      for (const option of widest) {
+        const redsOfDiscardKind = redRule ? handRed![option.index]! + Number(drawRed && i === option.index) : 0;
+        // For the same discard kind, keeping a red tile cannot lower the score.
+        const discardRed = redsOfDiscardKind > 0 && drawn[option.index] === redsOfDiscardKind;
+        const retained = redRule ? heldRed + Number(drawRed) - Number(discardRed) : 0;
+        const waits = option.waits.map(w => {
+          const index = tileIndex(w.tile);
+          const redWin = redRule && FIVE_INDICES.includes(index) && !knownRed![index] && !(drawRed && i === index) ? 1 : 0;
+          const ordinary = w.remaining - redWin;
+          const averagePoints = ((ordinary ? ordinary * points(option.after, w.tile, retained) : 0)
+            + (redWin ? points(option.after, w.tile, retained + 1) : 0)) / w.remaining;
+          return { ...w, averagePoints };
+        });
+        const averagePoints = bestHits ? waits.reduce((n, w) => n + w.averagePoints * w.remaining, 0) / bestHits : null;
+        if (!best || (averagePoints ?? -1) > (best.averagePoints ?? -1)) {
+          best = { discard: option.discard, discardRed, waits, waitCount: bestHits, averagePoints };
+        }
+      }
+      return best;
     }
+    const noRed = choose(false, false);
+    const withRed: BetaNextDraw["withRed"] = knownRed ? [] : undefined;
+    if (noRed?.averagePoints != null) {
+      noRedSamples += remaining;
+      noRedSum += remaining * noRed.averagePoints;
+      if (horizon === 2) {
+        const probability = remaining / total * noRed.waitCount / (total - 1);
+        winProbability += probability;
+        expectedWinPoints += probability * noRed.averagePoints;
+      }
+    }
+    if (withRed) {
+      const redCopies = FIVE_INDICES.includes(i) && !knownRed![i] ? 1 : 0;
+      for (const [red, copies] of [[false, remaining - redCopies], [true, redCopies]] as const) {
+        if (!copies) continue;
+        const tenpai = choose(true, red);
+        withRed.push({ red, remaining: copies, tenpai });
+        if (tenpai?.averagePoints == null) continue;
+        withRedSamples += copies;
+        withRedSum += copies * tenpai.averagePoints;
+      }
+    }
+    branches.push({ tile, remaining, noRed, withRed });
   }
-  return { horizon, winProbability, expectedWinPoints,
-    averageWinPoints: winProbability ? expectedWinPoints / winProbability : null };
+  return {
+    metric: { horizon, winProbability, expectedWinPoints, averageWinPoints: winProbability ? expectedWinPoints / winProbability : null },
+    oneShanten: { draws: branches, noRedSamples, withRedSamples,
+      noRedAverage: noRedSamples ? noRedSum / noRedSamples : null,
+      withRedAverage: withRedSamples ? withRedSum / withRedSamples : null }
+  };
 }
 
 export function analyzeCheckerBeta(input: CheckerBetaInput): BetaCandidate[] {
   const known = validate(input);
+  const scoreCache = new Map<string, number>();
   const discards: Array<{ tile: Tile | null; red: boolean }> = sumCounts(input.hand) === 13 ? [{ tile: null, red: false }]
     : input.hand.flatMap((n, i) => {
       const red = input.redFives?.hand[i] ?? 0;
@@ -198,10 +273,11 @@ export function analyzeCheckerBeta(input: CheckerBetaInput): BetaCandidate[] {
     const handRed = input.redFives?.hand.slice();
     if (handRed && discard && discardRed) handRed[tileIndex(discard)]!--;
     const waits = shanten === 0 ? tenpaiWaits(hand, known, river, input, handRed) : [];
+    const next = shanten === 1 ? oneShantenOutcomes(hand, known, input, handRed, progress.ukeire, scoreCache) : undefined;
     const metric = shanten === 0 ? metricFor(waits, 136 - sumCounts(known), input.draws)
-      : shanten === 1 ? oneShantenMetric(hand, known, input) : null;
+      : next?.metric ?? null;
     return { discard, shanten, ukeire: progress.ukeire, ukeireCount: progress.ukeireCount,
-      waits, furiten: waits.some(w => w.furiten), metric,
+      waits, furiten: waits.some(w => w.furiten), metric, ...(next ? { oneShanten: next.oneShanten } : {}),
       ...(input.redFives ? { discardRed, ...(shanten === 0 ? { redAverages: { noRed: averages(waits, false), withRed: averages(waits, true) } } : {}) } : {}) };
   });
 }
