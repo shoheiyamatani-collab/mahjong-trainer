@@ -7,15 +7,16 @@ import {
   type BetaAverages, type BetaCandidate, type BetaNextTenpai, type BetaOneShanten, type BetaUraOutcome, type BetaWait, type BetaWinScore, type CheckerBetaInput, type HandScoreResult, type Tile
 } from "@mahjong-trainer/mahjong-core";
 import { getTileName, TileStrip, tileAssetName } from "../../../components/TileFigures";
+import { CHECKER_SAMPLE_HAND } from "../../../tools/toolLearningExamples";
 import { RedTilePicker } from "./RedTilePicker";
-import { goodShapePercent, rankWithinShanten } from "./candidateRanks";
+import { goodShapePercent, rankWithinShanten, recommendedDiscards, sortByShantenRank } from "./candidateRanks";
 import styles from "./checker-beta.module.css";
 
 const WINDS = ["東", "南", "西", "北"] as const;
-const DEFAULT_FIELDS = { hand: "34445067m345p123s", visible: "", river: "", indicators: "" };
+const DEFAULT_FIELDS = { hand: CHECKER_SAMPLE_HAND, visible: "", river: "", indicators: "" };
 type Fields = typeof DEFAULT_FIELDS;
-type SortKey = "ukeire" | "average";
-const SORTS: Array<[SortKey, string]> = [["ukeire", "受け入れ順"], ["average", "平均打点順"]];
+type SortKey = "ukeire" | "average" | "shape";
+const SORTS: Array<[SortKey, string]> = [["ukeire", "受け入れ順"], ["average", "平均打点順"], ["shape", "良形率順"]];
 const SCORE_MODES = [["red", "赤あり"], ["plain", "赤なし"]] as const;
 type ScoreMode = typeof SCORE_MODES[number][0];
 const STRATEGIES = [["riichi", "リーチ"], ["dama", "ダマ"]] as const;
@@ -64,6 +65,9 @@ function metricValue(c: BetaCandidate, key: Metric["key"], strategy: Strategy) {
 function metricNumber(value: number | null | undefined, unit: string) {
   return value == null ? <span className={styles.noMetric}>—</span> : <>{number(value)}<small className={styles.metricUnit}>{unit}</small></>;
 }
+function UkeireNumber({ candidate }: { candidate: BetaCandidate }) {
+  return <>{number(candidate.ukeire.length)}<small className={styles.metricUnit}>種</small>{" "}{metricNumber(candidate.ukeireCount, "枚")}</>;
+}
 function Comparison({ candidates, metrics, strategy, onRemove, onClear }: { candidates: BetaCandidate[]; metrics: Metric[]; strategy: Strategy; onRemove: (key: string) => void; onClear: () => void }) {
   return <section id="beta-comparison" className={styles.compare} aria-labelledby="beta-comparison-title" tabIndex={-1}>
     <header className={styles.compareHeader}><div><h3 id="beta-comparison-title">最大{MAX_COMPARISON}候補を比較</h3>
@@ -88,7 +92,7 @@ function Comparison({ candidates, metrics, strategy, onRemove, onClear }: { cand
           const gap = best != null && second != null ? best - second : 0;
           return <tr key={metric.key} data-metric={metric.key}><th scope="row">{metric.label}</th>{values.map((value, i) => {
             const ahead = !allEqual && comparable.length > 1 && value != null && Math.round(value) === best;
-            return <td key={candidateKey(candidates[i]!)} data-ahead={ahead}><strong>{metricNumber(value, metric.unit)}</strong>
+            return <td key={candidateKey(candidates[i]!)} data-ahead={ahead}><strong>{metric.key === "ukeire" ? <UkeireNumber candidate={candidates[i]!} /> : metricNumber(value, metric.unit)}</strong>
               {ahead && <span className={styles.lead}>{gap > 0 ? <>{metric.focus} · ＋{number(gap)}{metric.unit}</> : "同率トップ"}</span>}
               {allEqual && value != null && <span className={styles.tied}>同じ</span>}</td>;
           })}</tr>;
@@ -247,13 +251,13 @@ export default function CheckerBeta() {
   }, [ready, fields, roundWind, seatWind, draws]);
   const update = (key: "hand" | "visible" | "river" | "indicators", value: string) => setFields(f => ({ ...f, [key]: value }));
   const metrics = visibleMetrics(scoreMode);
-  const sorted = [...(results ?? [])].sort((a, b) => a.shanten - b.shanten ||
-    (sort === "ukeire" ? b.ukeireCount - a.ukeireCount :
-      (metricValue(b, scoreMode, strategy) ?? -1) - (metricValue(a, scoreMode, strategy) ?? -1)));
+  const candidates = results ?? [];
+  const recommended = recommendedDiscards(candidates, c => candidatePoints(c, scoreMode, strategy));
+  const ranks = new Map(metrics.map(metric => [metric.key, rankWithinShanten(candidates, c => metricValue(c, metric.key, strategy))]));
+  const sorted = sortByShantenRank(candidates, ranks.get(sort === "average" ? scoreMode : sort)!);
   // Keep the compared sides stable when the candidate list is re-sorted.
   const compare = selected.flatMap(key => { const c = results?.find(candidate => candidateKey(candidate) === key); return c ? [c] : []; });
   const comparisonGroup = compare[0];
-  const ranks = new Map(metrics.map(metric => [metric.key, rankWithinShanten(sorted, c => metricValue(c, metric.key, strategy))]));
   const groups = new Map<number, BetaCandidate[]>();
   for (const c of sorted) {
     const group = groups.get(c.shanten) ?? [];
@@ -298,23 +302,24 @@ export default function CheckerBeta() {
         <div className={styles.sorts} role="group" aria-label="並び替え">{SORTS.map(([key, label]) => <button type="button" key={key} aria-pressed={sort === key} onClick={() => setSort(key)}>{label}</button>)}</div>
       </div>
       <Comparison candidates={compare} strategy={strategy} metrics={metrics.filter(metric => metric.key !== "shape")} onRemove={removeCandidate} onClear={() => setSelected([])} />
-      <p className={styles.hint}>順位は同じシャンテン数の中だけで比較。「—」は順位の対象外です。</p>
+      <p className={styles.hint}>☆は最小シャンテン・受け入れ最多の候補。同数なら平均打点と良形率を比べ、打点と良形のトップが違えば両方に付きます。</p>
       <div className={styles.cards}>{[...groups].map(([shanten, candidates]) => <section key={shanten} className={styles.rankGroup} aria-labelledby={`beta-shanten-${shanten}`}>
         <h3 id={`beta-shanten-${shanten}`} className={styles.rankGroupTitle}>{shantenLabel(shanten)} <small>{candidates.length}候補</small></h3>
         {candidates.map(c => {
         const key = candidateKey(c);
         const discardAsset = c.discard ? tileAssetName(c.discard, c.discardRed) : null;
         const picked = selected.includes(key);
+        const isRecommended = recommended.has(c);
         const compatible = comparisonGroup == null || (c.shanten === comparisonGroup.shanten && c.metric?.horizon === comparisonGroup.metric?.horizon);
-        return <article className={styles.candidate} key={key} data-selected={picked}>
+        return <article className={styles.candidate} key={key} data-selected={picked} data-recommended={isRecommended}>
           <div className={styles.candidateHead}>
             {discardAsset && <TileStrip compact tiles={[discardAsset]} />}
-            <h3>{discardAsset ? `${getTileName(discardAsset)}切り` : "現在の手牌"}</h3><span>{shantenLabel(c.shanten)}</span>
+            <h3>{isRecommended && <span className={styles.recommendedStar} aria-label="推奨打牌" role="img">☆</span>}{discardAsset ? `${getTileName(discardAsset)}切り` : "現在の手牌"}</h3><span>{shantenLabel(c.shanten)}</span>
           </div>
           <dl className={styles.metrics}>{metrics.map(metric => {
             const rank = ranks.get(metric.key)?.get(c);
             return <div key={metric.key} data-metric={metric.key} data-leading={rank?.leader ?? false}>
-              <dt>{metric.label}</dt><dd>{metricNumber(metricValue(c, metric.key, strategy), metric.unit)}</dd>
+              <dt>{metric.label}</dt><dd>{metric.key === "ukeire" ? <UkeireNumber candidate={c} /> : metricNumber(metricValue(c, metric.key, strategy), metric.unit)}</dd>
               {rank && <span className={styles.metricRank}>
                 <span className={styles.rankBadge} data-place={rank.place <= 3 ? rank.place : "other"}>{rank.tied ? "同率" : ""}{rank.place}位</span>
                 {rank.leader && <span className={styles.metricLead}>{metric.focus}</span>}

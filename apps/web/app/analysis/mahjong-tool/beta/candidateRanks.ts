@@ -1,10 +1,10 @@
-import type { BetaNextDraw } from "@mahjong-trainer/mahjong-core";
+import type { BetaCandidate, BetaNextDraw } from "@mahjong-trainer/mahjong-core";
 
 /** Percent of effective draws which leave at least five winning tiles, weighted by copies. */
 export function goodShapePercent(draws: Pick<BetaNextDraw, "remaining" | "noRed">[]): number | null {
   const total = draws.reduce((sum, draw) => sum + draw.remaining, 0);
   if (!total) return null;
-  const good = draws.reduce((sum, draw) => sum + ((draw.noRed?.waitCount ?? 0) >= 5 ? draw.remaining : 0), 0);
+  const good = goodShapeCopies(draws);
   // Red affects points, not the maximum number of winning tiles.
   return Math.round(good * 100 / total);
 }
@@ -29,4 +29,39 @@ export function rankWithinShanten<T extends { shanten: number }>(candidates: T[]
     }
   }
   return ranks;
+}
+
+export function sortByShantenRank<T extends { shanten: number; ukeireCount: number }>(
+  candidates: T[], ranks: ReadonlyMap<T, { place: number }>
+): T[] {
+  // Unranked candidates stay last in their own group; ties fall back to ukeire.
+  const place = (candidate: T) => ranks.get(candidate)?.place ?? Number.MAX_SAFE_INTEGER;
+  return [...candidates].sort((a, b) => a.shanten - b.shanten || place(a) - place(b) || b.ukeireCount - a.ukeireCount);
+}
+
+function goodShapeCopies(draws: Pick<BetaNextDraw, "remaining" | "noRed">[]) {
+  return draws.reduce((sum, draw) => sum + ((draw.noRed?.waitCount ?? 0) >= 5 ? draw.remaining : 0), 0);
+}
+
+/** Minimum shanten and widest ukeire first; keep the best score and best shape if they differ. */
+export function recommendedDiscards<T extends Pick<BetaCandidate, "discard" | "shanten" | "ukeireCount" | "oneShanten">>(
+  rows: T[], scoreOf: (candidate: T) => number | null | undefined = () => null
+): Set<T> {
+  const candidates = rows.filter(c => c.discard != null);
+  if (!candidates.length) return new Set();
+  const shanten = Math.min(...candidates.map(c => c.shanten));
+  const closest = candidates.filter(c => c.shanten === shanten);
+  const ukeire = Math.max(...closest.map(c => c.ukeireCount));
+  if (!ukeire) return new Set();
+  const widest = closest.filter(c => c.ukeireCount === ukeire).map(c => {
+    const score = scoreOf(c);
+    return { c, score: score == null ? -1 : Math.round(score), shape: c.oneShanten ? goodShapePercent(c.oneShanten.draws) ?? -1 : -1 };
+  });
+  const prefer = (first: "score" | "shape", second: "score" | "shape") => {
+    const primary = Math.max(...widest.map(row => row[first]));
+    const matching = widest.filter(row => row[first] === primary);
+    const secondary = Math.max(...matching.map(row => row[second]));
+    return matching.filter(row => row[second] === secondary).map(row => row.c);
+  };
+  return new Set([...prefer("score", "shape"), ...prefer("shape", "score")]);
 }
