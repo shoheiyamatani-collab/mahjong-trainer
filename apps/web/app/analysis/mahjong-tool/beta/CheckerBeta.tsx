@@ -86,15 +86,12 @@ function Comparison({ candidates, metrics, strategy, onRemove, onClear }: { cand
         })}</tr></thead>
         <tbody>{metrics.map(metric => {
           const values = candidates.map(c => metricValue(c, metric.key, strategy));
-          const comparable = values.flatMap(value => value == null ? [] : [Math.round(value)]).sort((a, b) => b - a);
-          const [best, second] = comparable;
-          const allEqual = comparable.length > 1 && best === comparable.at(-1);
-          const gap = best != null && second != null ? best - second : 0;
+          const comparable = values.flatMap(value => value == null ? [] : [Math.round(value)]);
+          const best = Math.max(...comparable);
+          const hasDifference = comparable.some(value => value !== best);
           return <tr key={metric.key} data-metric={metric.key}><th scope="row">{metric.label}</th>{values.map((value, i) => {
-            const ahead = !allEqual && comparable.length > 1 && value != null && Math.round(value) === best;
-            return <td key={candidateKey(candidates[i]!)} data-ahead={ahead}><strong>{metric.key === "ukeire" ? <UkeireNumber candidate={candidates[i]!} /> : metricNumber(value, metric.unit)}</strong>
-              {ahead && <span className={styles.lead}>{gap > 0 ? <>{metric.focus} · ＋{number(gap)}{metric.unit}</> : "同率トップ"}</span>}
-              {allEqual && value != null && <span className={styles.tied}>同じ</span>}</td>;
+            const ahead = hasDifference && value != null && Math.round(value) === best;
+            return <td key={candidateKey(candidates[i]!)} data-ahead={ahead}><strong>{metric.key === "ukeire" ? <UkeireNumber candidate={candidates[i]!} /> : metricNumber(value, metric.unit)}</strong></td>;
           })}</tr>;
         })}</tbody>
       </table></div>}

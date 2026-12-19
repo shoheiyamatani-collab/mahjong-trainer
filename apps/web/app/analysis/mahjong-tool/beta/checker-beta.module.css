@@ -163,8 +163,6 @@
 .compareHand :global(.articleTileStrip) { padding: 0; }
 .compareHand :global(.articleTileStrip) img { width: 24px; height: auto; }
 .page .compareHand button, .page .clearCompare { min-height: 36px; padding: 3px 8px; font-size: .75rem; }
-.lead, .tied { display: block; margin-top: 4px; font-size: .7rem; line-height: 1.25; font-weight: 750; }
-.tied { color: #505c6d; }
 .compareActions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .compareActions a { font-size: .8rem; color: #075e3c; font-weight: 750; }
 .page .compareToggle { min-height: 38px; padding: 4px 9px; font-size: .8rem; }
