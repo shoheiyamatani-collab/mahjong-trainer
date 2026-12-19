@@ -81,6 +81,11 @@
 .page .pickerTiles button { display: grid; place-items: center; padding: 2px; min-height: 38px; min-width: 0; }
 .pickerTiles img { display: block; width: 28px; max-width: 100%; height: auto; }
 .handContent .pickerTiles { display: grid; grid-template-columns: repeat(14, minmax(0, 36px)); }
+/* Preserve a tall hit area without drawing a frame taller than the tile art. */
+.page .handContent .pickerTiles button { border: 0; background: transparent; min-height: 44px; padding: 0 1px; touch-action: manipulation; }
+.page .handContent .pickerTiles button:focus-visible { outline: none; }
+.page .handContent .pickerTiles button:focus-visible img { outline: 2px solid #2468bf; outline-offset: -2px; border-radius: 3px; }
+.page .handContent .pickerTiles button:active img { filter: brightness(.9); }
 .page .pickerTiles .redTile { background: #fff0eb; border-color: #ce7462; }
 .page .pickerTiles button:disabled { opacity: .35; cursor: not-allowed; }
 .handActions { display: flex; justify-content: flex-end; margin-top: 6px; }
@@ -110,7 +115,7 @@
   .heroArt { padding: 0; }
   .handContent { padding-inline: 8px; }
   .handContent .pickerTiles { gap: 1px; }
-  .page .handContent .pickerTiles button { padding: 0; min-height: 44px; }
+  .page .handContent .pickerTiles button { padding: 0; }
   .panel { padding: 12px; }
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .resultPanel .cardHeader { margin: -12px -12px 8px; }
