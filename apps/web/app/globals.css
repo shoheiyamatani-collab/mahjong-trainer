@@ -2585,11 +2585,6 @@ body .homeHeroBrandRow .homeHeroLogo {
   min-height: 38px;
 }
 
-.textLink.checkerBetaLink {
-  align-self: center;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
 
 .analysisWorkspacePage .paletteRows {
   gap: 8px;
@@ -3328,7 +3323,6 @@ body .homeHeroBrandRow .homeHeroLogo {
   }
 
   .analysisWorkspacePage .paletteRows {
-    overflow-x: auto;
     padding-inline: 10px;
   }
 
@@ -3336,9 +3330,20 @@ body .homeHeroBrandRow .homeHeroLogo {
     padding-inline: 0;
   }
 
-  .analysisWorkspacePage .paletteRow {
-    grid-template-columns: repeat(9, 46px);
-    width: max-content;
+  .analysisWorkspacePage .paletteRow,
+  .analysisWorkspacePage .visibleTileDetails .paletteRow {
+    gap: 3px;
+    grid-template-columns: repeat(9, minmax(0, 46px));
+  }
+
+  .analysisWorkspacePage .tileButton {
+    height: clamp(44px, 13vw, 62px);
+    min-width: 0;
+  }
+
+  .analysisWorkspacePage .tileButton img {
+    height: auto;
+    max-width: 100%;
   }
 
   .analysisWorkspacePage .discardCard {
@@ -14771,6 +14776,12 @@ body .roadmapBoardPage {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 24px;
+}
+
+@media (min-width: 960px) {
+  .analysisToolPreviewGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .analysisToolPreview {

@@ -23,6 +23,17 @@ describe("shared tool catalog", () => {
       expect(existsSync(fileURLToPath(new URL(`..${item.href}/page.tsx`, import.meta.url))), item.href).toBe(true);
     }
   });
+  it("shows both checker editions and distinguishes the beta in analysis search", () => {
+    const entries = filterTools(items, "牌理チェッカー", "analysis");
+    expect(entries.map(item => item.id)).toEqual(["checker", "checker-beta"]);
+    const beta = entries[1]!;
+    expect(beta).toMatchObject({ badge: "NEW", href: "/analysis/mahjong-tool/beta", training: false });
+    expect(beta.description).toContain("打牌候補を最大4つ比較");
+    const html = renderToStaticMarkup(React.createElement(ToolCard, { item: beta }));
+    expect(html).toContain("NEW");
+    expect(html).toContain("β版を試す");
+    expect(html).toContain('data-new="true"');
+  });
   for (const query of ["牌理", "何切る", "点数", "符計算", "清一色", "安全牌", "鳴き", "押し引き"]) {
     it(`matches actual functions for ${query}`, () => expect(filterTools(items, query).length).toBeGreaterThan(0));
   }

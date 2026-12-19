@@ -59,6 +59,19 @@ body { background: var(--jf-bg); color: var(--jf-body); font-family: var(--jf-fo
 .platformFrame .siteFooterLogo :is(.siteLogoSub,.siteLogoTagline) { color: var(--jf-body); }
 .platformFrame .siteFooterLinks a { color: var(--jf-body); padding-block: 8px; }
 
+/* New analysis tools stand apart from the standard green cards. */
+.platformFrame .analysisToolPreview[data-new="true"],
+.platformFrame .platformToolCard[data-new="true"] {
+  --analysis-tool-accent: var(--jf-learning);
+  --analysis-tool-tint: var(--jf-learning-soft);
+  --category: var(--jf-learning);
+  --category-soft: var(--jf-learning-soft);
+}
+.platformFrame .platformNewBadge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 5px; background: #fbe6a2; color: #392800; font-size: .75rem; font-weight: 900; white-space: nowrap; }
+.platformNewBadge svg { width: 13px; height: 13px; }
+.analysisBetaTilePreview { display: grid; align-content: center; min-height: 54px; border-radius: 5px; padding: 5px; background: #fff; }
+.analysisBetaTilePreview .articleTileStrip { justify-content: center; }
+
 /* Repeated tools share the same content and color tokens on every entry page. */
 .toolCardGrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
 .platformToolCard { min-width: 0; border: 1px solid var(--category); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: var(--jf-shadow); }

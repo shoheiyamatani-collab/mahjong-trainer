@@ -888,6 +888,22 @@ export default function TrainerWorkspace({ learningContent }: { learningContent?
   const initialMode: Mode = isScoreCalculator ? "scoring" : isAnalysisTool ? "checker" : trainerDefinition?.mode ?? "ukeireMax";
   const [mode, setMode] = useState<Mode>(initialMode);
   const [state, dispatch] = useReducer(reducer, syncCounts(initialCounts));
+  const [visibleCounts, setVisibleCounts] = useState<Counts34>(() => emptyCounts());
+  useEffect(() => {
+    if (!isAnalysisTool) return;
+    const value = new URLSearchParams(window.location.search).get("visible");
+    if (!value) return;
+    const counts = value.split(",").map(Number);
+    if (counts.length === 34 && counts.every(n => Number.isInteger(n) && n >= 0 && n <= 4)) setVisibleCounts(counts);
+  }, [isAnalysisTool]);
+  const handKey = state.counts.join(",");
+  const availableVisibleCounts = useMemo(
+    () => visibleCounts.map((count, index) => Math.min(count, 4 - state.counts[index]!)),
+    [state.counts, visibleCounts]
+  );
+  useEffect(() => {
+    setVisibleCounts((current) => current.every((count, index) => count === availableVisibleCounts[index]) ? current : availableVisibleCounts);
+  }, [availableVisibleCounts]);
 
   useEffect(() => {
     if (!isAnalysisTool) return;
@@ -975,7 +991,7 @@ export default function TrainerWorkspace({ learningContent }: { learningContent?
 
       {!isScoreCalculator && !isTrainerPortal ? <nav className="modeSelector" aria-label="モード">
         {isAnalysisTool ? (
-          <AnalysisToolPreviews />
+          <AnalysisToolPreviews betaHref={`/analysis/mahjong-tool/beta?hand=${encodeURIComponent(handKey)}&visible=${encodeURIComponent(availableVisibleCounts.join(","))}`} />
         ) : (
           <section className="modeGroup practiceModeGroup" aria-labelledby="practice-mode-heading">
             <div className="modeGroupTitle" id="practice-mode-heading">麻雀トレーニング</div>
@@ -1007,7 +1023,7 @@ export default function TrainerWorkspace({ learningContent }: { learningContent?
         )}
       </nav> : null}
 
-      {isAnalysisTool && mode === "checker" ? <div id="checker-workspace" style={{ scrollMarginTop: 100 }}><CheckerMode state={state} dispatch={dispatch} /></div> : null}
+      {isAnalysisTool && mode === "checker" ? <div id="checker-workspace" style={{ scrollMarginTop: 100 }}><CheckerMode state={state} dispatch={dispatch} availableVisibleCounts={availableVisibleCounts} setVisibleCounts={setVisibleCounts} /></div> : null}
       {isAnalysisTool && mode === "checker" ? learningContent : null}
       {!isAnalysisTool && !isScoreCalculator && !isTrainerPortal && mode === "beginnerIishanten" ? <BeginnerIishantenMode /> : null}
       {!isAnalysisTool && !isScoreCalculator && !isTrainerPortal && mode === "ukeireMax" ? <UkeireMaxMode /> : null}
@@ -1030,25 +1046,16 @@ function TrainerModeLink({ active, mode, children }: { active: boolean; mode: Tr
   );
 }
 
-function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dispatch<Action> }) {
-  const [visibleCounts, setVisibleCounts] = useState<Counts34>(() => emptyCounts());
-  useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("visible");
-    if (!value) return;
-    const counts = value.split(",").map(Number);
-    if (counts.length === 34 && counts.every(n => Number.isInteger(n) && n >= 0 && n <= 4)) setVisibleCounts(counts);
-  }, []);
+function CheckerMode({ state, dispatch, availableVisibleCounts, setVisibleCounts }: {
+  state: AppState;
+  dispatch: React.Dispatch<Action>;
+  availableVisibleCounts: Counts34;
+  setVisibleCounts: React.Dispatch<React.SetStateAction<Counts34>>;
+}) {
   const [guessMode, setGuessMode] = useState(false);
   const [guessedDiscard, setGuessedDiscard] = useState<Tile | null>(null);
   const [guessRevealed, setGuessRevealed] = useState(false);
   const handKey = state.counts.join(",");
-  const availableVisibleCounts = useMemo(
-    () => visibleCounts.map((count, index) => Math.min(count, 4 - state.counts[index]!)),
-    [state.counts, visibleCounts]
-  );
-  useEffect(() => {
-    setVisibleCounts((current) => current.every((count, index) => count === availableVisibleCounts[index]) ? current : availableVisibleCounts);
-  }, [availableVisibleCounts]);
   useEffect(() => {
     setGuessedDiscard(null);
     setGuessRevealed(false);
@@ -1094,9 +1101,6 @@ function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dis
           <button type="button" onClick={() => dispatch({ type: "undo" })}>一枚戻す</button>
           <button type="button" onClick={() => dispatch({ type: "clear" })}>クリア</button>
           <button type="button" onClick={() => dispatch({ type: "sample" })}>サンプル</button>
-          <Link className="textLink checkerBetaLink" href={`/analysis/mahjong-tool/beta?hand=${encodeURIComponent(handKey)}&visible=${encodeURIComponent(availableVisibleCounts.join(","))}`}>
-            牌理チェッカー改（β）
-          </Link>
         </div>
         {state.error ? <p className="error">{state.error}</p> : null}
       </section>
@@ -1107,7 +1111,7 @@ function CheckerMode({ state, dispatch }: { state: AppState; dispatch: React.Dis
         </div>
         <TilePalette counts={state.counts} onAdd={(tile) => dispatch({ type: "add", tile })} />
         <details className="visibleTileDetails">
-          <summary>場に見えている牌を反映 <span>{sumCounts(visibleCounts)}枚</span></summary>
+          <summary>場に見えている牌を反映 <span>{sumCounts(availableVisibleCounts)}枚</span></summary>
           <p>河・副露・ドラ表示牌など、自分の手牌以外で公開されている牌を入力します。鳴かれた牌は1枚として数え、赤5は通常の5と区別しません。</p>
           <div className="visibleTileSelected">
             <strong>入力中</strong>
