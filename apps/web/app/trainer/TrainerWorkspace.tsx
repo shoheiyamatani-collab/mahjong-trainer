@@ -889,12 +889,13 @@ export default function TrainerWorkspace({ learningContent }: { learningContent?
   const [mode, setMode] = useState<Mode>(initialMode);
   const [state, dispatch] = useReducer(reducer, syncCounts(initialCounts));
   const [visibleCounts, setVisibleCounts] = useState<Counts34>(() => emptyCounts());
+  const [checkerQueryReady, setCheckerQueryReady] = useState(false);
   useEffect(() => {
     if (!isAnalysisTool) return;
     const value = new URLSearchParams(window.location.search).get("visible");
-    if (!value) return;
-    const counts = value.split(",").map(Number);
-    if (counts.length === 34 && counts.every(n => Number.isInteger(n) && n >= 0 && n <= 4)) setVisibleCounts(counts);
+    const counts = value?.split(",").map(Number);
+    if (counts?.length === 34 && counts.every(n => Number.isInteger(n) && n >= 0 && n <= 4)) setVisibleCounts(counts);
+    setCheckerQueryReady(true);
   }, [isAnalysisTool]);
   const handKey = state.counts.join(",");
   const availableVisibleCounts = useMemo(
@@ -902,8 +903,12 @@ export default function TrainerWorkspace({ learningContent }: { learningContent?
     [state.counts, visibleCounts]
   );
   useEffect(() => {
-    setVisibleCounts((current) => current.every((count, index) => count === availableVisibleCounts[index]) ? current : availableVisibleCounts);
-  }, [availableVisibleCounts]);
+    if (!checkerQueryReady) return;
+    setVisibleCounts((current) => {
+      const capped = current.map((count, index) => Math.min(count, 4 - state.counts[index]!));
+      return current.every((count, index) => count === capped[index]) ? current : capped;
+    });
+  }, [checkerQueryReady, state.counts]);
 
   useEffect(() => {
     if (!isAnalysisTool) return;
