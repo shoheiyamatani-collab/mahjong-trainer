@@ -7,9 +7,11 @@ export const CHECKER_BETA_MODEL = "closed-tsumo-v1";
 export interface CheckerBetaInput {
   hand: Counts34; visible: Counts34; river: Counts34; indicators: Counts34;
   roundWind: Tile; seatWind: Tile; draws: number;
+  estimateUra?: boolean;
   redFives?: { hand: Counts34; visible: Counts34; river: Counts34; indicators: Counts34 };
 }
-export interface BetaWinScore { dama: HandScoreResult | null; riichi: HandScoreResult }
+export interface BetaWinScore { dama: HandScoreResult | null; riichi: HandScoreResult; riichiAverage?: number }
+export type BetaUraOutcome = { han: number; probability: number };
 export interface BetaRedWait {
   red: boolean; remaining: number; ron: BetaWinScore; tsumo: BetaWinScore;
 }
@@ -18,6 +20,7 @@ export interface BetaWait {
   tile: Tile; remaining: number; furiten: boolean;
   ron: BetaWinScore; tsumo: BetaWinScore;
   redComparison?: BetaRedWait[];
+  ura?: BetaUraOutcome[];
 }
 export interface BetaMetric {
   horizon: number; winProbability: number; averageWinPoints: number | null;
@@ -25,8 +28,8 @@ export interface BetaMetric {
 }
 export interface BetaNextTenpai {
   discard: Tile; discardRed: boolean;
-  waits: Array<{ tile: Tile; remaining: number; averagePoints: number; variants: Array<{ red: boolean; remaining: number; points: number }> }>;
-  waitCount: number; averagePoints: number | null;
+  waits: Array<{ tile: Tile; remaining: number; averagePoints: number; variants: Array<{ red: boolean; remaining: number; points: number; damaPoints: number | null; ura?: BetaUraOutcome[] }> }>;
+  waitCount: number; averagePoints: number | null; damaAveragePoints: number | null;
 }
 export interface BetaNextDraw {
   tile: Tile; remaining: number; noRed: BetaNextTenpai | null;
@@ -36,6 +39,8 @@ export interface BetaOneShanten {
   draws: BetaNextDraw[];
   noRedAverage: number | null; withRedAverage: number | null;
   noRedSamples: number; withRedSamples: number;
+  noRedDamaAverage: number | null; withRedDamaAverage: number | null;
+  noRedDamaSamples: number; withRedDamaSamples: number;
 }
 export interface BetaCandidate {
   discard: Tile | null; shanten: number; ukeire: Array<{ tile: Tile; remaining: number }>;
@@ -93,11 +98,11 @@ function validate(input: CheckerBetaInput): Counts34 {
   return known;
 }
 
-function scoreWait(hand: Counts34, tile: Tile, input: CheckerBetaInput, riichi: boolean, winMethod: "ron" | "tsumo", redDora = 0): HandScoreResult | null {
+function scoreWait(hand: Counts34, tile: Tile, input: CheckerBetaInput, riichi: boolean, winMethod: "ron" | "tsumo", redDora = 0, uraDora = 0): HandScoreResult | null {
   const counts = hand.slice(); counts[tileIndex(tile)]!++;
   const dora = input.indicators.reduce((sum, n, i) => sum + n * counts[tileIndex(doraFromIndicator(tileName(i)))]!, 0);
   try {
-    const result = calculateHandScore({ counts, winningTile: tile, winMethod, riichi, dora: dora + redDora,
+    const result = calculateHandScore({ counts, winningTile: tile, winMethod, riichi, dora: dora + redDora + uraDora,
       isDealer: input.seatWind === "東", roundWind: input.roundWind, seatWind: input.seatWind });
     if (redDora && result.yaku.some(y => y.name === "ドラ")) {
       result.yaku = result.yaku.flatMap(y => y.name !== "ドラ" ? [y] : [
@@ -111,6 +116,48 @@ function scoreWait(hand: Counts34, tile: Tile, input: CheckerBetaInput, riichi: 
   }
 }
 
+const DORA_INDEX = Array.from({length: 34}, (_, i) => tileIndex(doraFromIndicator(tileName(i))));
+const combinations = (n: number, k: number) => {
+  let count = 1;
+  for (let i = 1; i <= k; i++) count *= (n - i + 1) / i;
+  return count;
+};
+
+/** Physical indicator copies sampled uniformly without replacement from the unknown pool. */
+export function uraDoraDistribution(winning: Counts34, knownAtWin: Counts34, indicators: number): BetaUraOutcome[] {
+  const buckets = [0, 0, 0, 0, 0];
+  for (let i = 0; i < 34; i++) buckets[winning[DORA_INDEX[i]!]!]! += 4 - knownAtWin[i]!;
+  const denominator = combinations(sumCounts(buckets), indicators);
+  if (!denominator) return [];
+  const ways = Array.from({ length: indicators + 1 }, () => Array<number>(4 * indicators + 1).fill(0));
+  ways[0]![0] = 1;
+  for (let han = 0; han <= 4; han++) {
+    const copies = buckets[han]!;
+    for (let used = indicators - 1; used >= 0; used--) {
+      for (let extra = 1; extra <= Math.min(copies, indicators - used); extra++) {
+        const choose = combinations(copies, extra);
+        for (let totalHan = 0; totalHan <= 4 * used; totalHan++) {
+          ways[used + extra]![totalHan + extra * han]! += ways[used]![totalHan]! * choose;
+        }
+      }
+    }
+  }
+  return ways[indicators]!.flatMap((weight, han) => weight ? [{ han, probability: weight / denominator }] : []);
+}
+
+function waitUra(hand: Counts34, known: Counts34, tile: Tile, input: CheckerBetaInput) {
+  if (!input.estimateUra) return undefined;
+  const index = tileIndex(tile);
+  const winning = hand.slice(), atWin = known.slice();
+  winning[index]!++; atWin[index]!++;
+  return uraDoraDistribution(winning, atWin, Math.max(1, sumCounts(input.indicators)));
+}
+
+function expectedRiichi(base: HandScoreResult, ura: BetaUraOutcome[] | undefined, score: (extraHan: number) => number) {
+  if (!ura?.length || base.score.limitName === "yakuman") return base.score.totalPoints;
+  return ura.reduce((sum, row) => sum + row.probability * (row.han ? score(row.han) : base.score.totalPoints), 0);
+}
+
 function waitsFor(hand: Counts34, known: Counts34): Array<{ tile: Tile; remaining: number }> {
   const progress = analyzeHandProgress(hand, 0, known);
   return progress.waits.map(tile => ({ tile, remaining: 4 - known[tileIndex(tile)]! }));
@@ -119,7 +166,7 @@ function waitsFor(hand: Counts34, known: Counts34): Array<{ tile: Tile; remainin
 function metricFor(waits: BetaWait[], total: number, draws: number): BetaMetric {
   const hits = waits.reduce((n, w) => n + w.remaining, 0);
   const winProbability = fixedWaitProbability(total, hits, draws);
-  const averageWinPoints = hits ? waits.reduce((n, w) => n + w.remaining * w.tsumo.riichi.score.totalPoints, 0) / hits : null;
+  const averageWinPoints = hits ? waits.reduce((n, w) => n + w.remaining * (w.tsumo.riichiAverage ?? w.tsumo.riichi.score.totalPoints), 0) / hits : null;
   return { horizon: Math.min(draws, total), winProbability, averageWinPoints,
     expectedWinPoints: winProbability * (averageWinPoints ?? 0) };
 }
@@ -128,10 +175,14 @@ function tenpaiWaits(hand: Counts34, known: Counts34, river: Counts34, input: Ch
   const waits = waitsFor(hand, known);
   const furiten = waits.some(w => river[tileIndex(w.tile)]! > 0);
   return waits.map(({ tile, remaining }) => {
-    const score = (red: number): Pick<BetaRedWait, "ron" | "tsumo"> => ({
-      ron: { dama: scoreWait(hand, tile, input, false, "ron", red), riichi: scoreWait(hand, tile, input, true, "ron", red)! },
-      tsumo: { dama: scoreWait(hand, tile, input, false, "tsumo", red), riichi: scoreWait(hand, tile, input, true, "tsumo", red)! }
-    });
+    const ura = remaining > 0 ? waitUra(hand, known, tile, input) : undefined;
+    const scores = (method: "ron" | "tsumo", red: number): BetaWinScore => {
+      const riichi = scoreWait(hand, tile, input, true, method, red)!;
+      const dama = scoreWait(hand, tile, input, false, method, red);
+      const riichiAverage = ura?.length ? expectedRiichi(riichi, ura, han => scoreWait(hand, tile, input, true, method, red, han)!.score.totalPoints) : undefined;
+      return { riichi, dama, riichiAverage };
+    };
+    const score = (red: number): Pick<BetaRedWait, "ron" | "tsumo"> => ({ ron: scores("ron", red), tsumo: scores("tsumo", red) });
     const plain = score(0);
     const heldRed = handRed ? sumCounts(handRed) : 0;
     const index = tileIndex(tile);
@@ -141,7 +192,7 @@ function tenpaiWaits(hand: Counts34, known: Counts34, river: Counts34, input: Ch
       ...(remaining - redRemaining > 0 ? [{ red: false, remaining: remaining - redRemaining, ...score(heldRed) }] : []),
       ...(redRemaining ? [{ red: true, remaining: 1, ...score(heldRed + 1) }] : [])
     ] : [];
-    return { tile, remaining, furiten, ...plain, ...(handRed ? { redComparison: variants } : {}) };
+    return { tile, remaining, furiten, ura, ...plain, ...(handRed ? { redComparison: variants } : {}) };
   });
 }
 
@@ -156,7 +207,7 @@ function averages(waits: BetaWait[], red: boolean): BetaAverages {
       const variants = red ? (w.redComparison ?? []) : [{ remaining: w.remaining, ron: w.ron, tsumo: w.tsumo }];
       for (const v of variants) {
         const score = v[method][kind];
-        if (score) { points += score.score.totalPoints * v.remaining; count += v.remaining; }
+        if (score) { points += (kind === "riichi" ? v[method].riichiAverage ?? score.score.totalPoints : score.score.totalPoints) * v.remaining; count += v.remaining; }
       }
     }
     result[key] = count ? points / count : null;
@@ -168,24 +219,25 @@ function averages(waits: BetaWait[], red: boolean): BetaAverages {
 // then the original tile order. Weight the resulting tenpai by FIRST-draw copies.
 function oneShantenOutcomes(
   hand: Counts34, known: Counts34, input: CheckerBetaInput, handRed: Counts34 | undefined,
-  ukeire: BetaCandidate["ukeire"], scoreCache: Map<string, number>
+  ukeire: BetaCandidate["ukeire"], scoreCache: Map<string, HandScoreResult | null>
 ): { metric: BetaMetric; oneShanten: BetaOneShanten } {
   const total = 136 - sumCounts(known);
   const horizon = Math.min(2, input.draws, total);
   let winProbability = 0, expectedWinPoints = 0;
   let noRedSum = 0, noRedSamples = 0, withRedSum = 0, withRedSamples = 0;
+  let noRedDamaSum = 0, noRedDamaSamples = 0, withRedDamaSum = 0, withRedDamaSamples = 0;
   const branches: BetaNextDraw[] = [];
   const knownRed = input.redFives ? Object.values(input.redFives).reduce((sum, part) =>
     sum.map((n, i) => n + part[i]!), emptyCounts()) : undefined;
   const heldRed = handRed ? sumCounts(handRed) : 0;
-  function points(after: Counts34, win: Tile, red: number) {
-    const key = `${after.join("")}:${win}:${red}`;
-    let score = scoreCache.get(key);
-    if (score === undefined) {
-      score = scoreWait(after, win, input, true, "tsumo", red)!.score.totalPoints;
-      scoreCache.set(key, score);
+  function score(after: Counts34, win: Tile, red: number, riichi: boolean, ura = 0) {
+    const key = [after.join(""), win, red, riichi, ura].join(":");
+    let result = scoreCache.get(key);
+    if (result === undefined) {
+      result = scoreWait(after, win, input, riichi, "tsumo", red, ura);
+      scoreCache.set(key, result);
     }
-    return score;
+    return result;
   }
   for (const { tile, remaining } of ukeire) {
     const i = tileIndex(tile);
@@ -215,20 +267,31 @@ function oneShantenOutcomes(
           const redWin = redRule && FIVE_INDICES.includes(index) && !knownRed![index] && !(drawRed && i === index) ? 1 : 0;
           const ordinary = w.remaining - redWin;
           const variants: BetaNextTenpai["waits"][number]["variants"] = [];
-          if (ordinary) variants.push({ red: false, remaining: ordinary, points: points(option.after, w.tile, retained) });
-          if (redWin) variants.push({ red: true, remaining: redWin, points: points(option.after, w.tile, retained + 1) });
+          const ura = waitUra(option.after, nextKnown, w.tile, input);
+          const outcome = (red: boolean, remaining: number) => {
+            const count = retained + Number(red);
+            const base = score(option.after, w.tile, count, true)!;
+            return { red, remaining, ura, points: expectedRiichi(base, ura, han => score(option.after, w.tile, count, true, han)!.score.totalPoints),
+              damaPoints: score(option.after, w.tile, count, false)?.score.totalPoints ?? null };
+          };
+          if (ordinary) variants.push(outcome(false, ordinary));
+          if (redWin) variants.push(outcome(true, 1));
           const averagePoints = variants.reduce((sum, v) => sum + v.remaining * v.points, 0) / w.remaining;
           return { ...w, averagePoints, variants };
         });
         const averagePoints = bestHits ? waits.reduce((n, w) => n + w.averagePoints * w.remaining, 0) / bestHits : null;
+        const dama = waits.flatMap(w => w.variants.filter(v => v.damaPoints != null));
+        const damaCopies = dama.reduce((sum, v) => sum + v.remaining, 0);
+        const damaAveragePoints = damaCopies ? dama.reduce((sum, v) => sum + v.remaining * v.damaPoints!, 0) / damaCopies : null;
         if (!best || (averagePoints ?? -1) > (best.averagePoints ?? -1)) {
-          best = { discard: option.discard, discardRed, waits, waitCount: bestHits, averagePoints };
+          best = { discard: option.discard, discardRed, waits, waitCount: bestHits, averagePoints, damaAveragePoints };
         }
       }
       return best;
     }
     const noRed = choose(false, false);
     const withRed: BetaNextDraw["withRed"] = knownRed ? [] : undefined;
+    if (noRed?.damaAveragePoints != null) { noRedDamaSum += remaining * noRed.damaAveragePoints; noRedDamaSamples += remaining; }
     if (noRed?.averagePoints != null) {
       noRedSamples += remaining;
       noRedSum += remaining * noRed.averagePoints;
@@ -244,6 +307,7 @@ function oneShantenOutcomes(
         if (!copies) continue;
         const tenpai = choose(true, red);
         withRed.push({ red, remaining: copies, tenpai });
+        if (tenpai?.damaAveragePoints != null) { withRedDamaSum += copies * tenpai.damaAveragePoints; withRedDamaSamples += copies; }
         if (tenpai?.averagePoints == null) continue;
         withRedSamples += copies;
         withRedSum += copies * tenpai.averagePoints;
@@ -255,13 +319,15 @@ function oneShantenOutcomes(
     metric: { horizon, winProbability, expectedWinPoints, averageWinPoints: winProbability ? expectedWinPoints / winProbability : null },
     oneShanten: { draws: branches, noRedSamples, withRedSamples,
       noRedAverage: noRedSamples ? noRedSum / noRedSamples : null,
-      withRedAverage: withRedSamples ? withRedSum / withRedSamples : null }
+      withRedAverage: withRedSamples ? withRedSum / withRedSamples : null,
+      noRedDamaSamples, withRedDamaSamples, noRedDamaAverage: noRedDamaSamples ? noRedDamaSum / noRedDamaSamples : null,
+      withRedDamaAverage: withRedDamaSamples ? withRedDamaSum / withRedDamaSamples : null }
   };
 }
 
 export function analyzeCheckerBeta(input: CheckerBetaInput): BetaCandidate[] {
   const known = validate(input);
-  const scoreCache = new Map<string, number>();
+  const scoreCache = new Map<string, HandScoreResult | null>();
   const discards: Array<{ tile: Tile | null; red: boolean }> = sumCounts(input.hand) === 13 ? [{ tile: null, red: false }]
     : input.hand.flatMap((n, i) => {
       const red = input.redFives?.hand[i] ?? 0;

@@ -11,7 +11,12 @@
 .page label { font-weight: 700; min-width: 0; }
 .page input:not([type=checkbox]), .page select { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid #aab9c7; border-radius: 6px; padding: 8px 10px; font: inherit; color: #162b43; background: white; }
 .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.sorts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.resultControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 12px 0; }
+.sorts, .scoreMode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.scoreMode > span { font-size: .8rem; font-weight: 750; margin-inline-end: 4px; }
+.page .scoreMode button { min-height: 38px; padding: 4px 12px; font-weight: 750; }
+.page .scoreMode button[aria-pressed=true] { background: var(--metric-ink); border-color: var(--metric-ink); color: #fff; }
+.page .scoreMode button[aria-pressed=false] { background: #fff; color: var(--metric-ink); border-color: var(--metric-line); }
 .page button { min-height: 44px; border: 1px solid #aab9c7; border-radius: 6px; padding: 8px 14px; background: white; color: #162b43; font: inherit; font-weight: 700; cursor: pointer; }
 .page button:focus-visible, .page input:focus-visible, .page select:focus-visible, .page summary:focus-visible { outline: 3px solid #2468bf; outline-offset: 2px; }
 .page button[aria-pressed=true] { background: #05643a; color: white; border-color: #05643a; }
@@ -23,6 +28,9 @@
 .heroArt :global(.articleTileStrip) img { width: clamp(22px, 4.5vw, 36px); height: auto; }
 .resultPanel .cardHeader { margin: -20px -20px 10px; border-radius: 7px 7px 0 0; }
 .cards { display: grid; margin: 0 -20px 12px; }
+.rankGroup + .rankGroup { margin-top: 10px; }
+.rankGroupTitle { display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 7px 18px; background: #e9f1ed; color: #244736; font-size: .94rem; }
+.rankGroupTitle small { color: #496253; font-size: .75rem; }
 .candidate { display: grid; grid-template-columns: 105px minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "cut metrics waits" "extra extra extra"; gap: 6px 14px; align-items: start; padding: 12px 18px 7px; border-top: 1px solid #d9e3db; border-left: 4px solid transparent; min-width: 0; }
 .candidate[data-selected=true] { background: #fcf8ea; border-left-color: #bf8b21; }
 .candidateHead { grid-area: cut; }
@@ -35,7 +43,7 @@
 .branchTenpai { min-width: 0; }
 .branchRow { font-variant-numeric: tabular-nums; }
 .branchGrid { display: grid; gap: 5px; }
-.branchRow { display: grid; grid-template-columns: 56px repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; background: #f0f5f2; border-radius: 6px; align-items: start; }
+.branchRow { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 8px; background: #f0f5f2; border-radius: 6px; align-items: start; }
 .branchDraw, .branchRule { display: grid; gap: 4px; justify-items: start; min-width: 0; }
 .branchDraw img, .branchTenpai img { width: 23px; height: auto; }
 .branchRule > span { color: #405b4e; font-weight: 750; }
@@ -107,19 +115,24 @@
 }
 
 
-/* Shared metric colors: recency, sorting and selection never change their meaning. */
+/* Keep the meaning of metric colors consistent across views. */
 .resultPanel [data-metric="ukeire"] { --metric-ink: #086044; --metric-bg: #ebf7f0; --metric-line: #a8d4bf; }
 .resultPanel [data-metric="plain"] { --metric-ink: #214c83; --metric-bg: #eef5ff; --metric-line: #b3cbec; }
 .resultPanel [data-metric="red"] { --metric-ink: #972f20; --metric-bg: #fff0ed; --metric-line: #e9b6aa; }
-.resultPanel [data-metric="delta"] { --metric-ink: #485366; --metric-bg: #f3f5f8; --metric-line: #ced6e0; }
-.metrics { grid-area: metrics; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: 0; min-width: 0; }
+.resultPanel [data-metric="shape"] { --metric-ink: #68428a; --metric-bg: #f5eefb; --metric-line: #d2bce5; }
+.metrics { grid-area: metrics; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 0; min-width: 0; }
 .metrics > div { display: grid; align-content: start; gap: 4px; padding: 7px 7px 8px; border-radius: 7px; border: 1px solid transparent; background: var(--metric-bg); color: var(--metric-ink); min-width: 0; }
 .metrics > div[data-leading="true"] { border-color: var(--metric-line); }
 .metrics dt { font-size: .75rem; font-weight: 750; line-height: 1.3; }
 .metrics dd, .compareTable td > strong { display: block; margin: 0; font-size: clamp(1.06rem, 1.85vw, 1.45rem); line-height: 1.1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .metricUnit { margin-inline-start: .16em; font-size: .63em; font-weight: 700; letter-spacing: 0; }
 .noMetric { color: #5c687b; font-size: .82rem; }
-.metricLead { font-size: .68rem; line-height: 1.25; font-weight: 750; }
+.metricRank { display: grid; justify-items: start; gap: 3px; font-size: .73rem; line-height: 1.25; font-weight: 800; }
+.rankBadge { max-width: 100%; padding: 2px 5px; border: 1px solid #c2c8cf; border-radius: 5px; background: #f3f4f6; color: #444c59; }
+.rankBadge[data-place="1"] { border-color: #c69017; background: #ffe9a6; color: #694300; }
+.rankBadge[data-place="2"] { border-color: #94a8bb; background: #e1eaf4; color: #344b63; }
+.rankBadge[data-place="3"] { border-color: #bc8059; background: #f4dac8; color: #743f23; }
+.metricLead { display: block; font-size: .65rem; line-height: 1.25; font-weight: 700; }
 .branchTotals { background: none; padding: 4px 0; }
 .branchTotals > span, .branchRule > span { padding: 4px 8px; border-radius: 5px; background: var(--metric-bg); color: var(--metric-ink); }
 .branchRule { background: var(--metric-bg); color: var(--metric-ink); padding: 6px 8px; border-radius: 5px; }
@@ -129,9 +142,14 @@
 .compareHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .compareHeader h3 { font-size: 1rem; }
 .compareHeader p, .compareHelp { margin: 2px 0 0; color: #475569; font-size: .8rem; }
+.compareScroll { min-width: 0; max-width: 100%; overflow-x: auto; contain: inline-size; }
+.compareTable[data-count="3"] { min-width: 335px; }
+.compareTable[data-count="4"] { min-width: 430px; }
 .compareTable { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; text-align: center; font-size: .82rem; }
 .compareTable thead th:first-child, .compareTable tbody th { text-align: start; width: 28%; }
 .compareTable th, .compareTable td { padding: 6px 8px; overflow-wrap: anywhere; }
+.compareTable thead th:first-child, .compareTable tbody th { position: sticky; inset-inline-start: 0; z-index: 1; }
+.compareTable thead th:first-child { background: #f8fbf8; }
 .compareTable tbody th { background: var(--metric-bg); color: var(--metric-ink); border-radius: 6px 0 0 6px; }
 .compareTable td { color: var(--metric-ink); background: var(--metric-bg); border-inline-start: 2px solid #f8fbf8; }
 .compareTable td:last-child { border-radius: 0 6px 6px 0; }
@@ -149,16 +167,16 @@
 @media (max-width: 640px) {
   .candidate { grid-template-columns: minmax(0,1fr); grid-template-areas: "cut" "metrics" "waits" "extra"; }
   .candidateHead { gap: 6px; }
-  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .metrics > [data-metric="delta"] { grid-column: 2; grid-row: 1; }
-  .metrics > [data-metric="plain"] { grid-column: 1; grid-row: 2; }
-  .metrics > [data-metric="red"] { grid-column: 2; grid-row: 2; }
   .metrics dd,.compareTable td > strong { font-size: 1.17rem; }
   .compare { padding: 8px; scroll-margin-top: 4rem; }
   .compareTable th,.compareTable td { padding-inline: 4px; }
   .compareTable thead th:first-child,.compareTable tbody th { width: 25%; }
   .compareHand { gap: 3px 5px; }
   .compareHand > button { flex-basis: 100%; }
-  .branchDraw { grid-row: span 2; }
   .compareActions { margin-inline-start: 0; }
 }
+
+.uraBreakdown { display: flex; gap: 2px 7px; flex-wrap: wrap; color: #465665; line-height: 1.4; }
+.branchTenpai .uraBreakdown { display: grid; justify-content: center; text-align: center; }
+.page .scoreMode[aria-label="テンパイ後の選択"] button[aria-pressed=true] { background: #05643a; border-color: #05643a; }
+.page .scoreMode[aria-label="テンパイ後の選択"] button[aria-pressed=false] { color: #162b43; border-color: #aab9c7; }
