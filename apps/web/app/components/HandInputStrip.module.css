@@ -20,19 +20,29 @@
   grid-template-columns: repeat(14, minmax(0, 44px));
 }
 
+/* Pin ratio boxes to their tracks, independently of the minimum button height. */
 .slot,
 .tile {
   aspect-ratio: 66 / 90;
+  min-height: 44px;
   min-width: 0;
+  width: 100%;
 }
 
 .tile {
+  display: grid;
+  place-items: center;
   background: transparent;
   border: 0;
   border-radius: 3px;
   cursor: pointer;
   padding: 0;
   touch-action: manipulation;
+}
+
+@media (max-width: 480px) {
+  .frame { padding-inline: 8px; }
+  .slots { gap: 1px; }
 }
 
 .tile:focus-visible {
@@ -42,7 +52,7 @@
 
 .tile img {
   display: block;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   width: 100%;
 }
