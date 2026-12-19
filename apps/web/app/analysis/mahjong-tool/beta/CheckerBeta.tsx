@@ -39,11 +39,54 @@ function candidatePoints(candidate: BetaCandidate, red: boolean) {
     ? candidate.redAverages?.withRed.tsumoRiichi ?? candidate.oneShanten?.withRedAverage
     : candidate.redAverages?.noRed.tsumoRiichi ?? candidate.oneShanten?.noRedAverage;
 }
-function compareRedPoints(a: BetaCandidate, b: BetaCandidate) {
-  const x = candidatePoints(a, true), y = candidatePoints(b, true);
-  if (x == null || y == null) return "";
-  if (Math.round(x) === Math.round(y)) return " 赤あり平均打点は同じです。";
-  return ` 赤あり平均打点は${candidateLabel(x > y ? a : b)}が高めです。`;
+const METRICS = [
+  { key: "ukeire", label: "受け入れ", unit: "枚", focus: "受け入れ重視" },
+  { key: "plain", label: "赤なし平均打点", unit: "点", focus: "打点重視・赤なし" },
+  { key: "red", label: "赤あり平均打点", unit: "点", focus: "打点重視・赤あり" },
+] as const;
+type Metric = typeof METRICS[number];
+function metricValue(c: BetaCandidate, key: Metric["key"]) {
+  return key === "ukeire" ? c.ukeireCount : c.shanten <= 1 ? candidatePoints(c, key === "red") : undefined;
+}
+function leaders(candidates: BetaCandidate[], key: Metric["key"]) {
+  if (candidates.length < 2) return new Set<string>();
+  const eligible = candidates.flatMap(c => { const value = metricValue(c, key); return value == null ? [] : [{ key: candidateKey(c), value: Math.round(value) }]; });
+  const values = eligible.map(row => row.value);
+  const max = Math.max(...values);
+  return new Set(values.length > 1 && max > Math.min(...values) ? eligible.filter(row => row.value === max).map(row => row.key) : []);
+}
+function metricNumber(value: number | null | undefined, unit: string) {
+  return value == null ? <span className={styles.noMetric}>—</span> : <>{number(value)}<small className={styles.metricUnit}>{unit}</small></>;
+}
+function Comparison({ candidates, onRemove, onClear }: { candidates: BetaCandidate[]; onRemove: (key: string) => void; onClear: () => void }) {
+  const pair = candidates.length === 2;
+  return <section id="beta-comparison" className={styles.compare} aria-labelledby="beta-comparison-title" tabIndex={-1}>
+    <header className={styles.compareHeader}><div><h3 id="beta-comparison-title">2候補を比較</h3>
+      <p role="status">{candidates.length}/2 選択中{candidates.length === 1 ? " · 同じシャンテン数の候補をもう1つ選択" : ""}</p></div>
+      {candidates.length > 0 && <button type="button" className={styles.clearCompare} onClick={onClear}>選択をクリア</button>}
+    </header>
+    {candidates.length === 0 ? <p className={styles.compareHelp}>打牌候補の「比較に追加」を押すと、受け入れと平均打点を横並びで確認できます。</p> :
+      <table className={styles.compareTable}>
+        <thead><tr><th scope="col">比較項目</th>{[0, 1].map(i => {
+          const c = candidates[i];
+          return <th scope="col" key={i}>{c ? <div className={styles.compareHand}>
+            {c.discard && <TileStrip compact tiles={[tileAssetName(c.discard, c.discardRed)]} />}
+            <span>{candidateLabel(c)}</span><button type="button" onClick={() => onRemove(candidateKey(c))} aria-label={candidateLabel(c) + "を比較から外す"}>外す</button>
+          </div> : <span className={styles.noMetric}>未選択</span>}</th>;
+        })}</tr></thead>
+        <tbody>{METRICS.map(metric => {
+          const x = metricValue(candidates[0]!, metric.key), y = pair ? metricValue(candidates[1]!, metric.key) : undefined;
+          const diff = x == null || y == null ? null : Math.round(x) - Math.round(y);
+          return <tr key={metric.key} data-metric={metric.key}><th scope="row">{metric.label}</th>{[x, y].map((value, i) => {
+            const ahead = diff != null && (i === 0 ? diff > 0 : diff < 0);
+            return <td key={i} data-ahead={ahead}><strong>{metricNumber(value, metric.unit)}</strong>
+              {ahead && <span className={styles.lead}>{metric.focus} · ＋{number(Math.abs(diff!))}{metric.unit}</span>}
+              {diff === 0 && i === 1 && <span className={styles.tied}>同じ</span>}</td>;
+          })}</tr>;
+        })}</tbody>
+      </table>}
+    {candidates.some(c => c.furiten) && <p className={styles.warning}>フリテンの候補はロン不可です。</p>}
+  </section>;
 }
 const AVERAGE_ROWS: Array<[keyof BetaAverages, string]> = [["ronDama", "ダマ・ロン"], ["ronRiichi", "リーチ・ロン"], ["tsumoDama", "ダマ・ツモ"], ["tsumoRiichi", "リーチ・ツモ"]];
 function makeInput(fields: Fields, roundWind: Tile, seatWind: Tile, draws: number): CheckerBetaInput {
@@ -110,15 +153,15 @@ function OneShantenDetails({ data }: { data: BetaOneShanten }) {
   return <details className={`${styles.details} ${styles.branches}`}>
     <summary>平均打点の内訳を見る（有効牌 {data.draws.length}種）</summary>
     <div className={styles.branchTotals}>
-      <span>赤なし <strong>{avg(data.noRedAverage)}</strong>（{data.noRedSamples}枚分）</span>
-      {data.draws.some(d => d.withRed) && <span>赤あり <strong>{avg(data.withRedAverage)}</strong>（{data.withRedSamples}枚分）</span>}
+      <span data-metric="plain">赤なし <strong>{avg(data.noRedAverage)}</strong>（{data.noRedSamples}枚分）</span>
+      {data.draws.some(d => d.withRed) && <span data-metric="red">赤あり <strong>{avg(data.withRedAverage)}</strong>（{data.withRedSamples}枚分）</span>}
     </div>
     <p className={styles.hint}>有効牌を引いた後の平均打点を、引ける枚数で重み付け。各行はリーチ・ツモの点数です。
       {data.noRedSamples < total || (data.draws.some(d => d.withRed) && data.withRedSamples < total) ? "和了牌が残っていないテンパイは平均から除きます。" : ""}</p>
     <div className={styles.branchGrid}>{data.draws.map(d => <article className={styles.branchRow} key={d.tile}>
       <div className={styles.branchDraw}><TileStrip compact tiles={[tileAssetName(d.tile)]} /><strong>{d.remaining}枚</strong></div>
-      <div className={styles.branchRule}><span>赤なし</span><NextTenpai tenpai={d.noRed} /></div>
-      {d.withRed?.length ? <div className={styles.branchRule}><span>赤あり</span>{d.withRed.map(v => <div key={String(v.red)}>
+      <div className={styles.branchRule} data-metric="plain"><span>赤なし</span><NextTenpai tenpai={d.noRed} /></div>
+      {d.withRed?.length ? <div className={styles.branchRule} data-metric="red"><span>赤あり</span>{d.withRed.map(v => <div key={String(v.red)}>
         {d.withRed!.length > 1 || v.red ? <small>{v.red ? "赤5" : "通常5"}を引く · {v.remaining}枚</small> : null}
         <NextTenpai tenpai={v.tenpai} />
       </div>)}</div> : null}
@@ -184,8 +227,13 @@ export default function CheckerBeta() {
   const sorted = [...(results ?? [])].sort((a, b) => a.shanten - b.shanten ||
     (sort === "ukeire" ? b.ukeireCount - a.ukeireCount :
       (candidatePoints(b, sort === "redAverage") ?? -1) - (candidatePoints(a, sort === "redAverage") ?? -1)));
-  const compare = sorted.filter(c => selected.includes(candidateKey(c)));
+  // Keep the compared sides stable when the candidate list is re-sorted.
+  const compare = selected.flatMap(key => { const c = results?.find(candidate => candidateKey(candidate) === key); return c ? [c] : []; });
   const comparisonGroup = compare[0];
+  const bestShanten = sorted[0]?.shanten;
+  const primaryCandidates = sorted.filter(candidate => candidate.shanten === bestShanten);
+  const categoryLeaders = Object.fromEntries(METRICS.map(metric => [metric.key, leaders(primaryCandidates, metric.key)]));
+  const removeCandidate = (key: string) => setSelected(s => s.filter(k => k !== key));
   const oldHref = submitted && sumCounts(submitted.hand) === 14
     ? `/analysis/mahjong-tool?hand=${encodeURIComponent(submitted.hand.join(","))}&visible=${encodeURIComponent(submitted.hand.map((_, i) => submitted.visible[i]! + submitted.river[i]! + submitted.indicators[i]!).join(","))}#checker-workspace`
     : "/analysis/mahjong-tool";
@@ -213,26 +261,27 @@ export default function CheckerBeta() {
     {results && submitted && <section className={`${styles.panel} ${styles.resultPanel}`} aria-labelledby="beta-results"><header className={styles.cardHeader}><h2 id="beta-results">打牌候補の比較</h2></header>
       <p className={styles.hint}>平均打点はリーチ・ツモで和了した場合。イーシャンテンは有効牌を引いてテンパイした先の平均です。</p>
       <div className={styles.sorts} role="group" aria-label="比較基準">{SORTS.map(([key, label]) => <button type="button" key={key} aria-pressed={sort === key} onClick={() => setSort(key)}>{label}</button>)}</div>
-      {compare.length > 0 && <section className={styles.compare}><h3>選択した候補</h3><div className={styles.compareGrid}>{compare.map(c => <div key={candidateKey(c)}><strong>{candidateLabel(c)}</strong><p>受け入れ {c.ukeireCount}枚</p><p>赤なし {c.shanten <= 1 ? avg(candidatePoints(c, false)) : "未推定"}</p><p>赤あり {c.shanten <= 1 ? avg(candidatePoints(c, true)) : "未推定"}</p></div>)}</div>
-        {compare.length === 2 && compare[0] && compare[1] && <p className={styles.hint}>
-          {compare[0].ukeireCount === compare[1].ukeireCount ? "受け入れ枚数は同じです。" : `${candidateLabel(compare[0].ukeireCount > compare[1].ukeireCount ? compare[0] : compare[1])}は受け入れが${Math.abs(compare[0].ukeireCount - compare[1].ukeireCount)}枚多い候補です。`}
-          {compareRedPoints(compare[0], compare[1])}
-          {compare[0].furiten || compare[1].furiten ? " フリテンの候補は実戦でロンできません。" : ""}
-        </p>}
-      </section>}
+      <Comparison candidates={compare} onRemove={removeCandidate} onClear={() => setSelected([])} />
       <div className={styles.cards}>{sorted.map(c => {
         const key = candidateKey(c);
         const discardAsset = c.discard ? tileAssetName(c.discard, c.discardRed) : null;
-        const red = candidatePoints(c, true), plain = candidatePoints(c, false);
-        return <article className={styles.candidate} key={key} data-selected={selected.includes(key)}>
+        const red = metricValue(c, "red"), plain = metricValue(c, "plain");
+        const picked = selected.includes(key);
+        const compatible = comparisonGroup == null || (c.shanten === comparisonGroup.shanten && c.metric?.horizon === comparisonGroup.metric?.horizon);
+        return <article className={styles.candidate} key={key} data-selected={picked}>
           <div className={styles.candidateHead}>
             {discardAsset && <TileStrip compact tiles={[discardAsset]} />}
             <h3>{discardAsset ? `${getTileName(discardAsset)}切り` : "現在の手牌"}</h3><span>{shantenLabel(c.shanten)}</span>
           </div>
-          <div className={styles.metrics}><div><small>受け入れ</small><strong>{c.ukeireCount}枚</strong></div>
-            <div><small>赤なし・平均打点</small><strong>{c.shanten <= 1 ? avg(plain) : "未推定"}</strong></div>
-            <div><small>赤あり・平均打点</small><strong>{c.shanten <= 1 ? avg(red) : "未推定"}</strong></div>
-            <div><small>赤あり − 赤なし</small><strong>{red != null && plain != null ? `${number(red - plain)}点` : "—"}</strong></div></div>
+          <dl className={styles.metrics}>{METRICS.map(metric => {
+            const leading = categoryLeaders[metric.key]?.has(key);
+            return <div key={metric.key} data-metric={metric.key} data-leading={leading}>
+              <dt>{metric.label}</dt><dd>{metricNumber(metricValue(c, metric.key), metric.unit)}</dd>
+              {leading && <span className={styles.metricLead}>{metric.focus}</span>}
+            </div>;
+          })}
+            <div data-metric="delta"><dt>赤あり − 赤なし</dt><dd>{red == null || plain == null ? metricNumber(null, "点") : <>{red > plain ? "+" : ""}{metricNumber(red - plain, "点")}</>}</dd></div>
+          </dl>
           <div className={styles.ukeire}>
             <h4>{c.shanten === 0 ? "待ち牌" : "有効牌"}</h4>
             {c.ukeire.length > 0 ? <ul>{c.ukeire.map(w => <li key={w.tile}><TileStrip compact tiles={[tileAssetName(w.tile)]} /><span>{w.remaining}枚</span></li>)}</ul> : <p className={styles.hint}>なし</p>}
@@ -244,8 +293,13 @@ export default function CheckerBeta() {
           {c.furiten && <p className={styles.warning}>フリテン：全待ちでロン不可。ツモは可能です。</p>}
           {c.waits.length > 0 && <WaitDetails waits={c.waits} />}
           {c.oneShanten && <OneShantenDetails data={c.oneShanten} />}
-          <label className={styles.select}><input type="checkbox" checked={selected.includes(key)} disabled={!selected.includes(key) && (selected.length >= 2 || (comparisonGroup != null && (c.shanten !== comparisonGroup.shanten || c.metric?.horizon !== comparisonGroup.metric?.horizon)))}
-            onChange={e => setSelected(s => e.target.checked ? [...s, key] : s.filter(k => k !== key))} /> 2候補比較に追加</label>
+          <div className={styles.compareActions}>
+            <button type="button" className={styles.compareToggle} aria-pressed={picked} aria-label={candidateLabel(c) + "：比較に追加"}
+              disabled={!picked && (selected.length >= 2 || !compatible)} onClick={() => picked ? removeCandidate(key) : setSelected(keys => keys.length < 2 ? [...keys, key] : keys)}>
+              {picked ? "✓ 比較に追加済み" : "＋ 比較に追加"}
+            </button>
+            {picked && <a href="#beta-comparison">比較を見る</a>}
+          </div>
           </div>
         </article>;
       })}</div>
