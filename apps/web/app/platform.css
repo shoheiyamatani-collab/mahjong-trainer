@@ -229,7 +229,7 @@ body { background: var(--jf-bg); color: var(--jf-body); font-family: var(--jf-fo
   padding: clamp(4px, 1vw, 10px); border-radius: 9px;
   background: #174439; margin-top: 12px; gap: 2px;
 }
-.platformHomeStage .homeQuestionChoices { margin-top: 9px; }
+.platformHomeStage .homeQuestionChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 9px; }
 .platformHomeStage .homeQuestionChoice { min-height: 58px; padding: 4px; border-color: #ceddd9; }
 .platformHomeStage .homeQuestionChoice img { height: clamp(32px, 4vw, 48px); }
 .platformHomeStage .homeQuestionAnswer { margin: 6px 0 4px; }
