@@ -7,9 +7,28 @@ export const comboTileName = (index: number) => getTileName(tileAssetName(tileNa
 export function ComboTiles({ tiles, compact = false }: { tiles: number[]; compact?: boolean }) {
   return <TileStrip tiles={tiles.map(tile => tileAssetName(tileName(tile)))} compact={compact} />;
 }
-export function ComboVisibleCounts({ input, targets }: { input: ComboInput; targets: number[] }) {
-  const indexes = input.visibleCounts.map((count, i) => ({ count, i })).filter(({ count, i }) => count > 0 || targets.includes(i));
-  return <div className={styles.visibleBank} aria-label="牌種別の見えている枚数">{indexes.map(({ count, i }) => <div key={i}><ComboTiles tiles={[i]} compact /><strong>{count}枚</strong>{input.model === "riichi" && (input.riichiRiver?.[i] ?? 0) > 0 ? <small>本人の河 {input.riichiRiver![i]}枚</small> : null}</div>)}<p className={styles.small}>ここにない牌は0枚見え（残り4枚）。赤5も通常の5と合わせて数えます。</p></div>;
+type ComboTileGroup = { count: number; i: number };
+function ComboTileBank({ groups, label, source }: { groups: ComboTileGroup[]; label: string; source: "all" | "riichi" }) {
+  return <div className={styles.visibleBank} role="group" aria-label={label} data-combo-tile-bank={source}>
+    {groups.map(({ count, i }) => <div key={i} className={styles.visibleGroup} role="group" aria-label={`${comboTileName(i)}：${count}枚`} data-combo-tile-count={count}>
+      <ComboTiles tiles={Array.from({ length: count }, () => i)} compact />
+    </div>)}
+  </div>;
+}
+
+export function ComboVisibleCounts({ input, targets, showRiichiRiver = true }: { input: ComboInput; targets: number[]; showRiichiRiver?: boolean }) {
+  const visible = input.visibleCounts.map((count, i) => ({ count, i })).filter(({ count }) => count > 0);
+  const absentTargets = targets.filter(i => (input.visibleCounts[i] ?? 0) === 0);
+  const river = input.model === "riichi" ? (input.riichiRiver ?? []).map((count, i) => ({ count, i })).filter(({ count }) => count > 0) : [];
+  return <div className={styles.visibleTiles}>
+    {visible.length ? <ComboTileBank groups={visible} label="見えている牌（牌の種類ごと・順不同）" source="all" /> : <p className={styles.small}>見えている牌はありません。</p>}
+    <p className={styles.small}>{absentTargets.length ? `${absentTargets.map(comboTileName).join("・")}は0枚見え。` : ""}ここにない牌は残り4枚。赤5も通常の5と一緒に数えます。</p>
+    {showRiichiRiver && input.model === "riichi" && <div className={styles.riichiBank}>
+      <strong>リーチ者本人の河（順不同）</strong>
+      {river.length ? <ComboTileBank groups={river} label="リーチ者本人の河（順不同）" source="riichi" /> : <p className={styles.small}>この問題では該当する捨て牌なし。</p>}
+      <p className={styles.small}>上の「見えている牌」に含まれるので、二重に数えません。</p>
+    </div>}
+  </div>;
 }
 export function ComboExplanation({ results, input }: { results: ComboResult[]; input: ComboInput }) {
   return <div className={styles.explanations}>{results.map(result => <section className={styles.explanation} key={result.target} aria-label={`${comboTileName(result.target)}の計算内訳`}>

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { calculateTileCombos, emptyCounts } from "@mahjong-trainer/mahjong-core";
 import { ComboTrainingClient } from "./ComboTrainingClient";
-import { ComboExplanation } from "./ComboExplanation";
+import { ComboExplanation, ComboVisibleCounts } from "./ComboExplanation";
 import { comboTheoryGuide } from "../../learn/guides/comboTheoryGuide";
 import { buildGuideLibrary } from "../../learn/guides/guideLibraryData";
 import { learningGuides } from "../../learn/guides/guideData";
@@ -18,6 +18,20 @@ describe("combo training presentation", () => {
     expect(html).not.toContain('data-correct=');
     expect(html).not.toContain("ターツと計算過程・除外理由");
     expect(html).not.toContain("localStorage");
+  });
+  it("shows the physical number of visible tiles and labels the already-counted river", () => {
+    const input = { model: "riichi" as const, visibleCounts: emptyCounts(), riichiRiver: emptyCounts() };
+    input.visibleCounts[0] = 3; input.visibleCounts[3] = 2; input.riichiRiver[0] = 2;
+    const html = renderToStaticMarkup(React.createElement(ComboVisibleCounts, { input, targets: [1] }));
+    const [bank, river] = html.split('data-combo-tile-bank="riichi"');
+    expect(bank?.match(/<img\b/g)).toHaveLength(5);
+    expect(river?.match(/<img\b/g)).toHaveLength(2);
+    expect(html).toContain("二萬は0枚見え");
+    expect(html).toContain("リーチ者本人の河（順不同）");
+    expect(html).toContain("二重に数えません");
+    const sceneHtml = renderToStaticMarkup(React.createElement(ComboVisibleCounts, { input, targets: [1], showRiichiRiver: false }));
+    expect(sceneHtml).not.toContain('data-combo-tile-bank="riichi"');
+    expect(sceneHtml.match(/<img\b/g)).toHaveLength(5);
   });
   it("shows a zeroed furiten term, its original count, tiles, and conditional shanpon", () => {
     const input = { model: "riichi" as const, visibleCounts: emptyCounts(), riichiRiver: emptyCounts() };
