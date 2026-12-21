@@ -9,6 +9,7 @@ import { HandInputStrip } from "../components/HandInputStrip";
 import { AnalysisToolPreviews } from "../analysis/mahjong-tool/AnalysisToolPreviews";
 import { CHECKER_SAMPLE_HAND, SCORE_SAMPLE_HAND, scoreLearningExamples } from "../tools/toolLearningExamples";
 import { trainerScoreExamples } from "./trainerScoreExamples";
+import { calculateScoreDoraIndicators } from "./scoreDoraIndicators";
 import { TrainerLearningContent, TrainerPortal } from "./TrainerLearningContent";
 import {
   getTrainerDefinition,
@@ -2284,7 +2285,9 @@ function ScoringMode() {
   const [seatWind, setSeatWind] = useState<Tile>("南");
   const [riichi, setRiichi] = useState(true);
   const [ippatsu, setIppatsu] = useState(false);
-  const [dora, setDora] = useState(0);
+  const [exampleDora, setExampleDora] = useState(0);
+  const [doraIndicators, setDoraIndicators] = useState<(Tile | null)[]>([null]);
+  const [uraIndicators, setUraIndicators] = useState<(Tile | null)[]>([null]);
   const [honba, setHonba] = useState(0);
   const [riichiSticks, setRiichiSticks] = useState(0);
 
@@ -2303,7 +2306,9 @@ function ScoringMode() {
     setSeatWind(input.seatWind);
     setRiichi(input.riichi ?? false);
     setIppatsu(input.ippatsu ?? false);
-    setDora(input.dora ?? 0);
+    setExampleDora(input.dora ?? 0);
+    setDoraIndicators([null]);
+    setUraIndicators([null]);
     setHonba(input.honba ?? 0);
     setRiichiSticks(input.riichiSticks ?? 0);
   }, []);
@@ -2315,6 +2320,11 @@ function ScoringMode() {
   const totalDisplayedTiles = sumCounts(counts) + melds.reduce((sum, meld) => sum + meld.tiles.length, 0);
   const totalDisplayTarget = 14 + kanCount;
   const isClosedForOptions = melds.every((meld) => meld.kind === "ankan");
+  const otherKanCount = Math.max(0, doraIndicators.length - 1 - kanCount);
+  const doraSummary = useMemo(() => calculateScoreDoraIndicators({ counts, melds,
+    visible: doraIndicators, ura: uraIndicators, riichi: isClosedForOptions && riichi, otherKanCount
+  }), [counts, melds, doraIndicators, uraIndicators, isClosedForOptions, riichi, otherKanCount]);
+  const dora = doraSummary.totalDora + exampleDora;
 
   const result = useMemo(() => {
     if (sumCounts(counts) !== closedHandTarget) {
@@ -2323,6 +2333,7 @@ function ScoringMode() {
     if (!winningTile) {
       return { error: "和了牌を選択してください。" };
     }
+    if (doraSummary.error) return { error: doraSummary.error };
     try {
       return {
         value: calculateHandScore({
@@ -2344,7 +2355,7 @@ function ScoringMode() {
       const message = error instanceof Error ? error.message : String(error);
       return { error: message === "役がありません。" ? "役がないよ…" : message };
     }
-  }, [closedHandTarget, counts, dora, honba, ippatsu, isClosedForOptions, isDealer, melds, riichi, riichiSticks, roundWind, seatWind, totalDisplayTarget, winMethod, winningTile]);
+  }, [closedHandTarget, counts, dora, doraSummary.error, honba, ippatsu, isClosedForOptions, isDealer, melds, riichi, riichiSticks, roundWind, seatWind, totalDisplayTarget, winMethod, winningTile]);
 
   function addScoreTile(tile: Tile) {
     if (sumCounts(counts) >= closedHandTarget) return;
@@ -2365,6 +2376,9 @@ function ScoringMode() {
     setMelds([]);
     setChiTiles([]);
     setWinningTile(null);
+    setExampleDora(0);
+    setDoraIndicators([null]);
+    setUraIndicators([null]);
   }
 
   function sampleScoreHand() {
@@ -2374,6 +2388,9 @@ function ScoringMode() {
     setWinningTile("4p");
     setRiichi(true);
     setWinMethod("ron");
+    setExampleDora(0);
+    setDoraIndicators([null]);
+    setUraIndicators([null]);
   }
 
   function changeScoreMeldKind(kind: ScoreMeldInputKind) {
@@ -2468,30 +2485,43 @@ function ScoringMode() {
             <TileStrip tiles={winningTile ? [winningTile] : []} emptyText="未選択" />
           </div>
         </div>
-        <SegmentPair
-          leftLabel="子"
-          rightLabel="親"
-          rightActive={isDealer}
-          onLeft={() => setIsDealer(false)}
-          onRight={() => setIsDealer(true)}
-        />
-        <SegmentPair
-          leftLabel="ロン"
-          rightLabel="ツモ"
-          rightActive={winMethod === "tsumo"}
-          onLeft={() => setWinMethod("ron")}
-          onRight={() => setWinMethod("tsumo")}
-        />
+        <div className="scoreChoicePairs">
+          <SegmentPair
+            groupLabel="和了した人"
+            leftLabel="子"
+            rightLabel="親"
+            rightActive={isDealer}
+            onLeft={() => setIsDealer(false)}
+            onRight={() => setIsDealer(true)}
+          />
+          <SegmentPair
+            groupLabel="和了方法"
+            leftLabel="ロン"
+            rightLabel="ツモ"
+            rightActive={winMethod === "tsumo"}
+            onLeft={() => setWinMethod("ron")}
+            onRight={() => setWinMethod("tsumo")}
+          />
+        </div>
         <div className="scoreToggles">
           <label><input checked={isClosedForOptions && riichi} disabled={!isClosedForOptions} onChange={(event) => setRiichi(event.target.checked)} type="checkbox" /> リーチ</label>
           <label><input checked={isClosedForOptions && ippatsu} disabled={!isClosedForOptions} onChange={(event) => setIppatsu(event.target.checked)} type="checkbox" /> 一発</label>
         </div>
-        <div className="scoreInputs">
-          <WindField label="場風" value={roundWind} onChange={setRoundWind} />
-          <WindField label="自風" value={seatWind} onChange={setSeatWind} />
-          <NumberField label="ドラ" min={0} value={dora} onChange={setDora} />
-          <NumberField label="本場" min={0} value={honba} onChange={setHonba} />
-          <NumberField label="供託" min={0} value={riichiSticks} onChange={setRiichiSticks} />
+        <div className="scoreConditionInputs">
+          <div className="scoreInputs">
+            <WindField label="場風" value={roundWind} onChange={setRoundWind} />
+            <WindField label="自風" value={seatWind} onChange={setSeatWind} />
+            <NumberField label="本場" min={0} value={honba} onChange={setHonba} />
+            <NumberField label="供託" min={0} value={riichiSticks} onChange={setRiichiSticks} />
+          </div>
+        </div>
+        <div className="scoreDoraInputs">
+          <DoraIndicatorFields label="ドラ表示牌" tiles={doraIndicators} limit={5} doraCount={doraSummary.visibleDora}
+            onChange={(next) => { if (next.some(Boolean)) setExampleDora(0); setDoraIndicators(next); setUraIndicators((ura) => ura.slice(0, Math.max(1 + kanCount, next.length))); }} />
+          <DoraIndicatorFields label="裏ドラ表示牌" tiles={uraIndicators}
+            limit={doraSummary.slotLimit} disabled={!doraSummary.uraEnabled} doraCount={doraSummary.uraDora}
+            onChange={(next) => { if (next.some(Boolean)) setExampleDora(0); setUraIndicators(next); }} />
+          {exampleDora > 0 && <p className="scoreDoraExample">計算例の指定：ドラ {exampleDora}枚。表示牌を選ぶと自動計算に切り替わります。</p>}
         </div>
       </section>
 
@@ -2499,19 +2529,50 @@ function ScoringMode() {
         <div className="panelHeader">
           <h2>結果</h2>
         </div>
-        {"error" in result ? <div className="error">{result.error}</div> : <HandScoreResultCard result={result.value} />}
+        {"error" in result ? <div className="error">{result.error}</div> : <HandScoreResultCard result={result.value} calculator={{ isDealer, winMethod, honba, riichiSticks }} />}
       </section>
     </section>
   );
 }
 
+function DoraIndicatorFields({ label, tiles, limit, disabled, doraCount, onChange }: {
+  label: string; tiles: (Tile | null)[]; limit: number; disabled?: boolean; doraCount: number; onChange: (next: (Tile | null)[]) => void;
+}) {
+  return <fieldset className="scoreDoraField" disabled={disabled}>
+    <legend>{label} {disabled ? <span>リーチ時のみ</span> : tiles.some(Boolean) ? <span>該当 {doraCount}枚</span> : null}</legend>
+    <div className="scoreDoraSlots">
+      {tiles.map((tile, i) => <div className="scoreDoraSlot" key={i}>
+        {tile && <span aria-hidden="true"><TileImage tile={tile} /></span>}
+        <select aria-label={label + " " + (i + 1) + "枚目"} value={tile ?? ""} onChange={e => {
+          const value = e.target.value as Tile | "";
+          onChange(tiles.map((current, idx) => idx === i ? value || null : current));
+        }}>
+          <option value="">未選択</option>
+          {TILE_NAMES.map(name => <option key={name} value={name}>{scoreIndicatorName(name)}</option>)}
+        </select>
+      </div>)}
+    </div>
+    {(!disabled && (tiles.length < limit || tiles.length > 1)) && <div className="scoreDoraActions">
+      {tiles.length < limit && <button type="button" onClick={() => onChange([...tiles, null])}>＋ 1枚追加</button>}
+      {tiles.length > 1 && <button type="button" onClick={() => onChange(tiles.slice(0, -1))}>最後の枠を削除</button>}
+    </div>}
+  </fieldset>;
+}
+
+function scoreIndicatorName(tile: Tile) {
+  const suit = { m: "萬", p: "筒", s: "索" }[tile[1] ?? ""];
+  return suit ? tile[0] + suit : tile;
+}
+
 function SegmentPair({
+  groupLabel,
   leftLabel,
   rightLabel,
   rightActive,
   onLeft,
   onRight
 }: {
+  groupLabel?: string;
   leftLabel: string;
   rightLabel: string;
   rightActive: boolean;
@@ -2519,9 +2580,9 @@ function SegmentPair({
   onRight: () => void;
 }) {
   return (
-    <div className="scoreSegments">
-      <button className={!rightActive ? "scoreSegment active" : "scoreSegment"} onClick={onLeft} type="button">{leftLabel}</button>
-      <button className={rightActive ? "scoreSegment active" : "scoreSegment"} onClick={onRight} type="button">{rightLabel}</button>
+    <div className="scoreSegments" role={groupLabel ? "group" : undefined} aria-label={groupLabel}>
+      <button className={!rightActive ? "scoreSegment active" : "scoreSegment"} aria-pressed={!rightActive} onClick={onLeft} type="button">{leftLabel}</button>
+      <button className={rightActive ? "scoreSegment active" : "scoreSegment"} aria-pressed={rightActive} onClick={onRight} type="button">{rightLabel}</button>
     </div>
   );
 }
@@ -2764,10 +2825,37 @@ function ScoreResultCard({ result }: { result: ScoreResult }) {
   );
 }
 
-function HandScoreResultCard({ result }: { result: HandScoreResult }) {
+type CalculatorResultContext = { isDealer: boolean; winMethod: "ron" | "tsumo"; honba: number; riichiSticks: number };
+function CalculatorScoreSummary({ result, context }: { result: ScoreResult; context: CalculatorResultContext }) {
+  const isTsumo = context.winMethod === "tsumo";
+  const contextLabel = (context.isDealer ? "親" : "子") + "・" + (isTsumo ? "ツモ" : "ロン");
+  return <div className="scoreReceipt">
+    <div className="scoreReceiptHero">
+      <div className="scoreReceiptLabels"><span>受け取り合計</span><span>{contextLabel}</span></div>
+      <div className="scoreReceiptValue"><strong>{result.totalPoints.toLocaleString("ja-JP")}</strong><span>点</span></div>
+      <div className="scoreReceiptTags">
+        {result.limitName !== "normal" && <span>{result.limitLabel}</span>}
+        {result.fu != null && <span>{result.han}翻・{result.fu}符</span>}
+        {context.honba > 0 && <span>{context.honba}本場</span>}
+      </div>
+    </div>
+    <div className="scoreReceiptBreakdown">
+      <h3>支払い内訳</h3>
+      <dl>
+        {result.payments.map(({ label, points }) => <div key={label}>
+          <dt>{isTsumo && label === "子全員" ? "子 1人あたり（3人）" : isTsumo && label === "子" ? "子 1人あたり（2人）" : label}</dt>
+          <dd>{points.toLocaleString("ja-JP")}<span>点</span></dd>
+        </div>)}
+        {context.riichiSticks > 0 && <div><dt>場から（供託 {context.riichiSticks}本）</dt><dd>{(context.riichiSticks * 1000).toLocaleString("ja-JP")}<span>点</span></dd></div>}
+      </dl>
+    </div>
+  </div>;
+}
+
+function HandScoreResultCard({ result, calculator }: { result: HandScoreResult; calculator?: CalculatorResultContext }) {
   return (
     <div className="scoreResultStack">
-      <ScoreResultCard result={result.score} />
+      {calculator ? <CalculatorScoreSummary result={result.score} context={calculator} /> : <ScoreResultCard result={result.score} />}
       <div className="answerDetail">
         <div className="smallLabel">役</div>
         <div className="yakuList">

@@ -266,3 +266,46 @@ body { background: var(--jf-bg); color: var(--jf-body); font-family: var(--jf-fo
 
 .platformHomeStage .homeQuestionChoice[aria-pressed="true"] { background: #e2f2fa; border-color: #1b5d93; box-shadow: inset 0 0 0 1px #1b5d93; }
 .homeQuestionFeedback { color: #40596a; font-size: .82rem; line-height: 1.55; margin: 6px 0 0; }
+
+/* Standalone scoring tool: compact inputs and a clearer settlement. */
+.scoreWorkspacePage .scoreChoicePairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.scoreWorkspacePage .scoreChoicePairs .scoreSegments { margin:0; padding:3px; border:1px solid #b7cbd8; border-radius:9px; background:#eef4f7; gap:3px; }
+.scoreWorkspacePage .scoreChoicePairs .scoreSegment { min-width:0; min-height:44px; padding:4px; color:#2c435b; font-size:15px; }
+.scoreWorkspacePage .scoreChoicePairs .scoreSegment.active { background:#153e64; color:#fff; box-shadow:none; }
+.scoreWorkspacePage .scoreConditionInputs { container:score-conditions / inline-size; min-width:0; }
+.scoreWorkspacePage .scoreConditionInputs .scoreInputs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.scoreWorkspacePage .scoreConditionInputs .numberField { min-width:0; margin:0; gap:3px; }
+.scoreWorkspacePage .scoreConditionInputs .numberField :is(input,select) { min-width:0; min-height:44px; padding:5px 7px; font-size:16px; }
+@container score-conditions (min-width:360px) {
+  .scoreWorkspacePage .scoreConditionInputs .scoreInputs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+.scoreWorkspacePage .scoreReceipt { margin-bottom:10px; border:1px solid #c4d5df; border-radius:15px; overflow:hidden; }
+.scoreWorkspacePage .scoreReceiptHero { background:radial-gradient(ellipse at 96% 0%,#24486b,transparent 70%),#142940; color:#fff; padding:clamp(12px,3vw,21px); }
+.scoreWorkspacePage .scoreReceiptLabels { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:800; color:#e7f3fb; font-size:.84rem; }
+.scoreWorkspacePage .scoreReceiptLabels span:last-child { border-radius:6px; background:#e4f2fa; color:#153e64; padding:4px 7px; white-space:nowrap; }
+.scoreWorkspacePage .scoreReceiptValue { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 7px; min-width:0; font-variant-numeric:tabular-nums; padding:13px 0 11px; }
+.scoreWorkspacePage .scoreReceiptValue strong { font-size:clamp(2.15rem,8vw,3.75rem); line-height:1; letter-spacing:-.04em; color:#fff; overflow-wrap:anywhere; }
+.scoreWorkspacePage .scoreReceiptValue span { color:#bddef4; font-weight:800; }
+.scoreWorkspacePage .scoreReceiptTags { display:flex; flex-wrap:wrap; gap:6px; }
+.scoreWorkspacePage .scoreReceiptTags span { border:1px solid #6b8ba4; border-radius:6px; color:#eff8ff; padding:3px 7px; font-size:.82rem; font-weight:700; }
+.scoreWorkspacePage .scoreReceiptBreakdown { padding:11px 13px; background:#f4f8fb; }
+.scoreWorkspacePage .scoreReceiptBreakdown h3 { color:#284460; font-size:.85rem; margin:0 0 3px; }
+.scoreWorkspacePage .scoreReceiptBreakdown dl { margin:0; }
+.scoreWorkspacePage .scoreReceiptBreakdown dl > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 9px; padding:5px 0; }
+.scoreWorkspacePage .scoreReceiptBreakdown dl > div + div { border-top:1px solid #d8e3eb; }
+.scoreWorkspacePage .scoreReceiptBreakdown dt { color:#384d61; font-size:.88rem; }
+.scoreWorkspacePage .scoreReceiptBreakdown dd { margin:0; color:#142940; font-variant-numeric:tabular-nums; font-weight:850; }
+.scoreWorkspacePage .scoreReceiptBreakdown dd span { font-size:.8rem; margin-left:2px; }
+
+.scoreWorkspacePage .scoreDoraInputs { display:grid; gap:8px; margin-top:11px; }
+.scoreWorkspacePage .scoreDoraField { min-inline-size:0; padding:7px 9px 9px; margin:0; border:1px solid #c4d5df; border-radius:9px; }
+.scoreWorkspacePage .scoreDoraField legend { padding:0 4px; color:#284460; font-size:.83rem; font-weight:850; }
+.scoreWorkspacePage .scoreDoraField legend span { color:#4b6174; margin-left:3px; font-size:.72rem; }
+.scoreWorkspacePage .scoreDoraSlots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,86px),1fr)); gap:6px; }
+.scoreWorkspacePage .scoreDoraSlot { display:flex; gap:4px; align-items:center; min-width:0; }
+.scoreWorkspacePage .scoreDoraSlot img { width:14px; height:auto; display:block; }
+.scoreWorkspacePage .scoreDoraSlot select { flex:1; width:100%; min-width:0; min-height:44px; border:1px solid #c4d5df; border-radius:6px; color:#142940; background:#fff; font-size:16px; }
+.scoreWorkspacePage .scoreDoraField:disabled select { opacity:.65; }
+.scoreWorkspacePage .scoreDoraActions { display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
+.scoreWorkspacePage .scoreDoraActions button { min-height:44px; border-radius:6px; background:#eaf4fa; color:#153e64; font-size:.77rem; padding:3px 7px; }
+.scoreWorkspacePage .scoreDoraExample { font-size:.78rem; color:#44576b; margin:0; }
