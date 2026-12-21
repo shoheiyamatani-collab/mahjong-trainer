@@ -12,8 +12,8 @@ export const siteConfig = {
   features: {
     // Mリーグ動画は保管したまま、必要になるまで導線を非表示にします。
     showMLeagueLinks: false,
-    // 対局情報サイトは環境変数が未設定の公開環境でも既定URLへ案内します。
-    showMLeagueDirectoryLink: !process.env.MLEAGUE_STANDALONE_URL && Boolean(mLeagueDirectoryUrl),
+    // 対局情報サイトは掲載再開まで導線を非表示にします。
+    showMLeagueDirectoryLink: false,
     // ルール記事は残したまま、ヘッダーの入口だけを一時的に非表示にします。
     showRulesNavigation: false
   },
