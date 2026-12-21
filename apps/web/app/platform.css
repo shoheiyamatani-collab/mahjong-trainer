@@ -172,3 +172,97 @@ body { background: var(--jf-bg); color: var(--jf-body); font-family: var(--jf-fo
   .platformFrame .analysisToolbar > * { flex: 1 1 130px; }
 }
 @media (min-width: 1400px) { .platformFrame .trainerPortalGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+/* Mahjong Lab: keep the analytical screens untouched; refresh the entry pages. */
+.platformFrame .platformHomeStage,
+.platformFrame .platformToolboxPage .pageHero {
+  border: 1px solid #263e54;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 82% 0%, #203a53 0%, transparent 54%), linear-gradient(135deg, #101c30, #101f2f 68%, #123a37);
+}
+.platformFrame .platformHomeStage {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 4vw, 60px);
+  align-items: center;
+  margin: 24px 0 0;
+  padding: clamp(20px, 4vw, 56px);
+  text-align: left;
+}
+.platformHomeStageIntro { min-width: 0; }
+.platformHomeEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #92e4c8;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin: 0 0 14px;
+}
+.platformHomeEyebrow span { border-radius: 50%; width: 7px; height: 7px; background: #88e6ba; box-shadow: 0 0 12px #6ee4b3aa; }
+.platformFrame .platformHomeStage h1 {
+  color: #f8fafc;
+  font-size: clamp(2.4rem, 6vw, 4.9rem);
+  letter-spacing: -.05em;
+  line-height: 1.07;
+}
+.platformHomeStage .platformHomeTagline { color: #e7f5f2; font-size: clamp(1.28rem, 2.6vw, 2rem); margin-top: 16px; }
+.platformHomeStage .platformHomeLead { margin-bottom: 18px; color: #bdcedd; }
+.platformHomeStage .platformSearchForm { margin-inline: 0; border: 1px solid #52647b; border-radius: 12px; }
+.platformHomeStage .platformPopularSearches { justify-content: flex-start; gap: 7px; }
+.platformHomeStage .platformPopularSearches a {
+  display: inline-flex; align-items: center; min-height: 44px; border: 1px solid #597487;
+  border-radius: 999px; padding: 6px 11px; color: #e3f5f1; text-decoration: none;
+}
+.platformHomeStage .platformPopularSearches a:hover { background: #284353; }
+.platformHomeStage .homeQuestionOnly { margin: 0; min-width: 0; display: block; }
+.platformFrame .platformHomeStage .homeQuestionPanel {
+  background: #fbfdfd; border: 1px solid #72948d; border-radius: 18px;
+  padding: clamp(12px, 2vw, 25px);
+  box-shadow: 0 18px 44px #05132166;
+}
+.platformHomeStage .homePanelLabel { color: #226956; letter-spacing: .1em; }
+.platformHomeStage .homeQuestionPanel h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+.homeQuestionLevel { background: #e3efec; color: #185448; border-radius: 999px; padding: 5px 8px; font-size: .72rem; white-space: nowrap; }
+.platformHomeStage .homeQuestionTiles {
+  padding: clamp(4px, 1vw, 10px); border-radius: 9px;
+  background: #174439; margin-top: 12px; gap: 2px;
+}
+.platformHomeStage .homeQuestionChoices { margin-top: 9px; }
+.platformHomeStage .homeQuestionChoice { min-height: 58px; padding: 4px; border-color: #ceddd9; }
+.platformHomeStage .homeQuestionChoice img { height: clamp(32px, 4vw, 48px); }
+.platformHomeStage .homeQuestionAnswer { margin: 6px 0 4px; }
+.platformFrame .platformHomeStage .homeCheckerCta { margin: 0; background: #164d88; border-color: #164d88; border-radius: 10px; }
+.platformFrame .platformHomeStage .homeCheckerCta:hover { background: #123b68; border-color: #123b68; }
+.platformHomeStage .homeQuestionRefresh { margin: 8px 0 0; color: #455c68; font-size: .73rem; text-align: right; }
+.platformFrame .platformToolboxPage .pageHero {
+  padding: clamp(18px, 4vw, 40px);
+  margin-bottom: 20px;
+}
+.platformFrame .platformToolboxPage .pageHero :is(h1,p) { color: #f2f8f7; }
+.platformFrame .platformToolboxPage .pageHero .siteEyebrow { color: #92e4c8; }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard { border-color: #d4e0e8; border-radius: 15px; box-shadow: 0 3px 12px #132d4410; }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCardHeader {
+  min-height: 0; padding-bottom: 12px; background: var(--category-soft);
+  border-bottom: 1px solid #d4e0e8;
+}
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCardHeader :is(h3,svg) { color: var(--category); }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard[data-new="true"] { border-color: #79a8df; }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard[data-new="true"] .platformToolCardHeader { background: #153e64; border-color: #153e64; }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard[data-new="true"] .platformToolCardHeader h3,
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard[data-new="true"] .platformToolCardHeader > svg { color: #fff; }
+.platformFrame :is(.homePage,.platformToolboxPage) .platformToolCard[data-new="true"] .platformNewBadge svg { color: inherit; }
+@media (max-width: 800px) {
+  .platformFrame .platformHomeStage { grid-template-columns: minmax(0, 1fr); margin-top: 12px; border-radius: 18px; }
+  .platformHomeStage .homeQuestionOnly { width: 100%; }
+}
+@media (max-width: 440px) {
+  .platformFrame .platformHomeStage { padding: 12px; gap: 14px; }
+  .platformHomeStage .platformHomeStageIntro { padding: 6px 3px 0; }
+  .platformHomeStage .homeQuestionTiles { gap: 1px; }
+  .platformHomeStage .platformHomeLead { margin-bottom: 12px; }
+}
+
+.platformHomeStage .homeQuestionChoice[aria-pressed="true"] { background: #e2f2fa; border-color: #1b5d93; box-shadow: inset 0 0 0 1px #1b5d93; }
+.homeQuestionFeedback { color: #40596a; font-size: .82rem; line-height: 1.55; margin: 6px 0 0; }

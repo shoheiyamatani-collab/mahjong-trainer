@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Lightbulb, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lightbulb } from "lucide-react";
 import {
+  dailyQuestionDate,
   dailyTileDisplay,
   generateDailyNanikiru,
-  japanDate,
-  millisecondsUntilNextJapanDate,
+  millisecondsUntilNextDailyQuestion,
   type DailyNanikiruProblem,
   type Tile,
 } from "@mahjong-trainer/mahjong-core";
@@ -25,16 +25,26 @@ const HONOR_IMAGE_NUMBERS = new Map<string, number>([
 
 export function DailyNanikiruQuestion({ initialProblem }: { initialProblem: DailyNanikiruProblem }) {
   const [problem, setProblem] = useState(initialProblem);
+  const [attempt, setAttempt] = useState<{ date: string; tile: Tile } | null>(null);
+  const pickedTile = attempt?.date === problem.date ? attempt.tile : null;
 
   useEffect(() => {
     let timer = 0;
     const updateForJapanDate = () => {
-      const date = japanDate();
+      window.clearTimeout(timer);
+      const now = new Date();
+      const date = dailyQuestionDate(now);
       setProblem((current) => current.date === date ? current : generateDailyNanikiru(date));
-      timer = window.setTimeout(updateForJapanDate, millisecondsUntilNextJapanDate() + 100);
+      timer = window.setTimeout(updateForJapanDate, millisecondsUntilNextDailyQuestion(now) + 100);
     };
     updateForJapanDate();
-    return () => window.clearTimeout(timer);
+    window.addEventListener("pageshow", updateForJapanDate);
+    document.addEventListener("visibilitychange", updateForJapanDate);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", updateForJapanDate);
+      document.removeEventListener("visibilitychange", updateForJapanDate);
+    };
   }, []);
 
   const answerLabel = problem.bestDiscards.map(dailyTileDisplay).join("・");
@@ -52,20 +62,25 @@ export function DailyNanikiruQuestion({ initialProblem }: { initialProblem: Dail
           <Lightbulb aria-hidden="true" />
           <span>TODAY&apos;S QUESTION</span>
         </div>
-        <h2>今日の1問</h2>
+        <h2>今日の1問 <span className="homeQuestionLevel">一向聴・実戦編</span></h2>
         <p className="homeQuestionLead">このイーシャンテン、最も受け入れが広い打牌はどれでしょう？</p>
         <div className="homeQuestionTiles" aria-label={problem.hand.map(dailyTileDisplay).join(" ")}>
           {problem.hand.map((tile, index) => (
             <img key={`${tile}-${index}`} src={tileImageSrc(tile)} alt="" />
           ))}
         </div>
-        <div className="homeQuestionChoices" aria-label="選択肢">
+        <div className="homeQuestionChoices" role="group" aria-label="打牌を選ぶ">
           {problem.choices.map((choice) => (
-            <div className="homeQuestionChoice" key={choice.discard}>
-              <img src={tileImageSrc(choice.discard)} alt={dailyTileDisplay(choice.discard)} />
-            </div>
+            <button type="button" className="homeQuestionChoice" key={choice.discard}
+              aria-label={`${dailyTileDisplay(choice.discard)}切り`} aria-pressed={pickedTile === choice.discard}
+              onClick={() => setAttempt({ date: problem.date, tile: choice.discard })}>
+              <img src={tileImageSrc(choice.discard)} alt="" />
+            </button>
           ))}
         </div>
+        <p className="homeQuestionFeedback" role="status">{pickedTile
+          ? problem.bestDiscards.includes(pickedTile) ? "正解。打点や良形率の違いも見てみよう。" : `${dailyTileDisplay(pickedTile)}切りを選択。答えを見るか、βで打牌候補を比べよう。`
+          : "候補の牌をタップして選択"}</p>
         <details className="homeQuestionAnswer" key={problem.date}>
           <summary>答えを見る</summary>
           <div>
@@ -73,20 +88,14 @@ export function DailyNanikiruQuestion({ initialProblem }: { initialProblem: Dail
             <p><strong>{answerHeading}</strong>{answerDetail}</p>
           </div>
         </details>
-        <div className="homeCheckerPitch">
-          <Search aria-hidden="true" />
-          <div>
-            <strong>「枚数」だけでは見えない、待ちの質まで分かる。</strong>
-            <p>牌理チェッカーなら、受け入れ枚数に加えて良形率・超良形率・有効牌を打牌ごとに比較できます。</p>
-          </div>
-        </div>
-        <Link className="homeCheckerCta" href={problem.checkerPath}>
+        <Link className="homeCheckerCta" href={problem.betaPath}>
           <span>
-            <strong>牌理チェッカーで打牌の差を見る</strong>
-            <small>この牌姿の解析結果をすぐに表示</small>
+            <strong>この手牌を牌理チェッカー改（β）で比較</strong>
+            <small>受け入れ・平均打点・良形率を見比べる</small>
           </span>
           <ArrowRight aria-hidden="true" />
         </Link>
+        <p className="homeQuestionRefresh">毎朝6時更新（日本時間）</p>
       </article>
     </section>
   );

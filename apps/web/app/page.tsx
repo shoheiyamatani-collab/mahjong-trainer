@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdsenseReviewMode } from "@mahjong-trainer/content-index-policy";
-import { generateDailyNanikiru, japanDate } from "@mahjong-trainer/mahjong-core";
+import { dailyQuestionDate, generateDailyNanikiru } from "@mahjong-trainer/mahjong-core";
 import { DailyNanikiruQuestion } from "./components/DailyNanikiruQuestion";
 import { siteConfig } from "./siteConfig";
 import { HomeLearningHub, HomeLearningPaths } from "./components/HomeLearningHub";
@@ -32,13 +32,11 @@ export const metadata: Metadata = {
 
 
 export default function HomePage() {
-  const initialDailyProblem = generateDailyNanikiru(japanDate());
+  const initialDailyProblem = generateDailyNanikiru(dailyQuestionDate());
 
   return (
     <main className="siteMain homePage">
-      <HomeLearningHub />
-
-      <DailyNanikiruQuestion initialProblem={initialDailyProblem} />
+      <HomeLearningHub dailyQuestion={<DailyNanikiruQuestion initialProblem={initialDailyProblem} />} />
       <HomeLearningPaths />
       <HomeStudyThemes />
 

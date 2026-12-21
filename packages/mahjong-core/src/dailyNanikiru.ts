@@ -11,8 +11,11 @@ import {
 
 const TOKYO_OFFSET_MS = 9 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAILY_QUESTION_RESET_HOUR_JST = 6;
+const DAILY_RESET_MS = DAILY_QUESTION_RESET_HOUR_JST * 60 * 60 * 1000;
 const CANDIDATE_COUNT = 4;
-const MAX_CANDIDATE_ATTEMPTS = 20;
+const MAX_CANDIDATE_ATTEMPTS = 40;
+const FALLBACK_SHAPE = "24556678m233678p";
 
 // Existing, verified iishanten shapes are transformed by suit and rank symmetry.
 // These transformations preserve shanten and ukeire while providing a broad daily pool.
@@ -94,6 +97,7 @@ export interface DailyNanikiruProblem {
   nextBestUkeireTiles: number;
   explanation: string;
   checkerPath: string;
+  betaPath: string;
   quality: DailyNanikiruQuality;
 }
 
@@ -109,6 +113,8 @@ export function generateDailyNanikiru(date: string): DailyNanikiruProblem {
   assertDateKey(date);
   const seed = seedFromText(date);
   const rng = createSeededRandom(date);
+  // Alternate disjoint pools so an identical hand cannot appear two days running.
+  const pool = Math.floor(Date.parse(`${date}T00:00:00Z`) / DAY_MS) & 1;
   const candidates: EvaluatedCandidate[] = [];
   const seenHands = new Set<string>();
 
@@ -118,7 +124,7 @@ export function generateDailyNanikiru(date: string): DailyNanikiruProblem {
     const mirrorMask = Math.floor(rng() * 8);
     const counts = transformNumberHand(base, permutation, mirrorMask);
     const handKey = counts.join(",");
-    if (seenHands.has(handKey)) continue;
+    if (seenHands.has(handKey) || dailyHandPool(handKey) !== pool) continue;
     seenHands.add(handKey);
 
     const evaluated = evaluateCandidate(counts);
@@ -126,8 +132,12 @@ export function generateDailyNanikiru(date: string): DailyNanikiruProblem {
   }
 
   if (candidates.length === 0) {
-    const fallback = evaluateCandidate(parseHand("24556678m233678p"));
-    if (!fallback.quality.accepted) {
+    const base = parseHand(FALLBACK_SHAPE);
+    const mirrored = SUIT_PERMUTATIONS.flatMap(permutation =>
+      Array.from({ length: 8 }, (_, mask) => transformNumberHand(base, permutation, mask)));
+    const counts = mirrored.find(candidate => dailyHandPool(candidate.join(",")) === pool);
+    const fallback = counts && evaluateCandidate(counts);
+    if (!fallback?.quality.accepted) {
       throw new Error("Daily nani-kiru fallback did not pass quality validation.");
     }
     candidates.push(fallback);
@@ -135,7 +145,8 @@ export function generateDailyNanikiru(date: string): DailyNanikiruProblem {
 
   candidates.sort((left, right) => right.quality.score - left.quality.score || left.counts.join("").localeCompare(right.counts.join("")));
   const topScore = candidates[0]!.quality.score;
-  const qualityPool = candidates.filter((candidate) => candidate.quality.score >= topScore - 18);
+  const closeChoices = candidates.filter(({ quality }) => quality.bestToNextGap <= 6 && quality.complexShapeScore >= 3);
+  const qualityPool = closeChoices.length ? closeChoices : candidates.filter((candidate) => candidate.quality.score >= topScore - 12);
   const selected = qualityPool[Math.floor(rng() * qualityPool.length)]!;
   return serializeProblem(date, seed, selected);
 }
@@ -155,6 +166,15 @@ export function millisecondsUntilNextJapanDate(value = new Date()): number {
   const shifted = value.getTime() + TOKYO_OFFSET_MS;
   const nextBoundary = (Math.floor(shifted / DAY_MS) + 1) * DAY_MS - TOKYO_OFFSET_MS;
   return Math.max(1, nextBoundary - value.getTime());
+}
+
+/** Use the previous question before 06:00 JST, independent of the viewer’s time zone. */
+export function dailyQuestionDate(value = new Date()): string {
+  return japanDate(new Date(value.getTime() - DAILY_RESET_MS));
+}
+
+export function millisecondsUntilNextDailyQuestion(value = new Date()): number {
+  return millisecondsUntilNextJapanDate(new Date(value.getTime() - DAILY_RESET_MS));
 }
 
 export function createSeededRandom(seedText: string): () => number {
@@ -247,7 +267,16 @@ function serializeProblem(date: string, seed: number, candidate: EvaluatedCandid
   const answerLead = bestDiscards.length === 1 ? `正解は${bestLabels}。` : `正解は${bestLabels}の${bestDiscards.length}通り。`;
   const explanation = `${answerLead}受け入れは${bestResult.ukeireTypes}種${bestResult.ukeireTiles}枚です。次善の${nextLabel}切りより${candidate.quality.bestToNextGap}枚広く、シャンテン数を悪化させません。`;
   const counts = candidate.counts.slice();
-  const checkerPath = `/analysis/mahjong-tool?hand=${encodeURIComponent(counts.join(","))}&autoRun=1#analysis-results`;
+  const handQuery = encodeURIComponent(counts.join(","));
+  const checkerPath = `/analysis/mahjong-tool?hand=${handQuery}&autoRun=1#analysis-results`;
+  const betaPath = `/analysis/mahjong-tool/beta?hand=${handQuery}`;
+  // Shuffle presentation only; keep the ranking and correct answers intact.
+  const choices = candidate.ranking.slice(0, 3);
+  const shuffle = createSeededRandom(`${date}:choices`);
+  for (let i = choices.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(shuffle() * (i + 1));
+    [choices[i], choices[j]] = [choices[j]!, choices[i]!];
+  }
 
   return {
     date,
@@ -256,7 +285,7 @@ function serializeProblem(date: string, seed: number, candidate: EvaluatedCandid
     counts,
     handKey: counts.join(","),
     shanten: bestResult.afterDiscardShanten,
-    choices: candidate.ranking.slice(0, 3).map((result) => ({
+    choices: choices.map((result) => ({
       discard: result.discard,
       afterDiscardShanten: result.afterDiscardShanten,
       ukeire: result.ukeire.slice(),
@@ -271,6 +300,7 @@ function serializeProblem(date: string, seed: number, candidate: EvaluatedCandid
     nextBestUkeireTiles: candidate.nextBest.ukeireTiles,
     explanation,
     checkerPath,
+    betaPath,
     quality: candidate.quality,
   };
 }
@@ -292,6 +322,10 @@ function transformNumberHand(
   for (let index = 27; index < 34; index += 1) transformed[index] = counts[index]!;
   validateCounts(transformed, 14);
   return transformed;
+}
+
+function dailyHandPool(handKey: string): number {
+  return (seedFromText(handKey) >>> 17) & 1;
 }
 
 function seedFromText(value: string): number {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, Calculator, Search, SquarePlay, Target, Trophy } from "lucide-react";
 import { isAdsenseReviewMode } from "@mahjong-trainer/content-index-policy";
 import { siteConfig } from "../siteConfig";
@@ -7,7 +8,7 @@ import { ToolCard } from "./ToolCard";
 import { getVideoSiteHref } from "../seoConfig";
 
 const catalog = getToolCatalog();
-export function HomeLearningHub() {
+export function HomeLearningHub({ dailyQuestion }: { dailyQuestion: ReactNode }) {
   const categories = [
     { title: "解析する", description: "手牌の選択を数値で比べる", href: "/analysis/mahjong-tool", tone: "analysis", Icon: Search },
     { title: "練習する", description: "何切る・待ち・判断を鍛える", href: "/trainer", tone: "training", Icon: Target },
@@ -15,7 +16,9 @@ export function HomeLearningHub() {
     isAdsenseReviewMode || !siteConfig.features.showMLeagueDirectoryLink ? { title: "計算する", description: "役・符・翻から点数を確認", href: "/tools", tone: "analysis", Icon: Calculator } : { title: "Mリーグ", description: "対局・選手・チームを知る", href: siteConfig.externalSites.mLeaguePlayerDirectory.href, tone: "mleague", Icon: Trophy }
   ];
   return <>
-    <section className="platformHomeHero" aria-labelledby="home-title">
+    <section className="platformHomeHero platformHomeStage" aria-labelledby="home-title">
+      <div className="platformHomeStageIntro">
+      <p className="platformHomeEyebrow"><span aria-hidden="true" /> JONGFOLIO / MAHJONG LAB</p>
       <h1 id="home-title">雀フォリオ</h1>
       <p className="platformHomeTagline">麻雀を、もっと強く。</p>
       <p className="platformHomeLead">学んで、練習して、実戦で活かす。</p>
@@ -24,10 +27,12 @@ export function HomeLearningHub() {
         <input id="home-tool-query" name="q" type="search" placeholder="何切る・点数・牌理を探す" />
         <button type="submit" aria-label="検索する" title="検索する"><ArrowRight aria-hidden="true" /></button>
       </form>
-      <div className="platformPopularSearches"><Link href="/analysis/mahjong-tool">牌理チェッカー</Link><Link href="/trainer/iishanten">何切る</Link><Link href="/tools">点数計算</Link></div>
+      <div className="platformPopularSearches"><Link href="/analysis/mahjong-tool/beta">牌理チェッカー改 β</Link><Link href="/trainer/iishanten">何切る</Link><Link href="/tools">点数計算</Link></div>
+      </div>
+      {dailyQuestion}
     </section>
     <nav className="platformCategoryGrid" aria-label="目的から選ぶ">{categories.map(({ title, description, href, tone, Icon }) => <a className="platformCategoryCard" key={title} href={href} data-tone={tone}><Icon aria-hidden="true" /><h2>{title}</h2><p>{description}</p></a>)}</nav>
-    <section data-tone="analysis" aria-labelledby="home-frequent-heading"><div className="platformSectionHeading"><h2 id="home-frequent-heading">よく使うツール</h2><Link href="/toolbox">ツールを探す<ArrowRight size={18} aria-hidden="true" /></Link></div><div className="toolCardGrid">{["checker", "calculator", "orasu"].map(id => <ToolCard item={catalog.find(item => item.id === id)!} key={id} />)}</div></section>
+    <section data-tone="analysis" aria-labelledby="home-frequent-heading"><div className="platformSectionHeading"><h2 id="home-frequent-heading">よく使うツール</h2><Link href="/toolbox">ツールを探す<ArrowRight size={18} aria-hidden="true" /></Link></div><div className="toolCardGrid">{["checker-beta", "checker", "calculator"].map(id => <ToolCard item={catalog.find(item => item.id === id)!} key={id} />)}</div></section>
     <section data-tone="training" aria-labelledby="home-training-heading"><div className="platformSectionHeading"><h2 id="home-training-heading">実戦につながる練習</h2><Link href="/trainer">すべてのトレーニングを見る<ArrowRight size={18} aria-hidden="true" /></Link></div><div className="toolCardGrid">{["iishanten", "seven-tile", "push-or-fold"].map(id => <ToolCard item={catalog.find(item => item.id === id)!} key={id} />)}</div><p className="platformPopularSearches"><Link href="/trainer/combo-theory">コンボ理論で守備の数え方を練習<ArrowRight size={18} aria-hidden="true" /></Link></p></section>
   </>;
 }
