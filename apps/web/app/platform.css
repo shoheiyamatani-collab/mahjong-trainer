@@ -309,3 +309,5 @@ body { background: var(--jf-bg); color: var(--jf-body); font-family: var(--jf-fo
 .scoreWorkspacePage .scoreDoraActions { display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
 .scoreWorkspacePage .scoreDoraActions button { min-height:44px; border-radius:6px; background:#eaf4fa; color:#153e64; font-size:.77rem; padding:3px 7px; }
 .scoreWorkspacePage .scoreDoraExample { font-size:.78rem; color:#44576b; margin:0; }
+.scoreWorkspacePage .compactAnswerDetail .stripTileButton.selected { background:transparent; box-shadow:none; }
+.scoreWorkspacePage .compactAnswerDetail .stripTileButton.selected img { outline:2px solid #197760; outline-offset:-2px; border-radius:3px; }
