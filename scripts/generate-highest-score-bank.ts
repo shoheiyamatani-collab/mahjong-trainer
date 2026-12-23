@@ -14,4 +14,3 @@ for (const [i, notation] of bases.entries()) {
  bank.push({notation,indicator,choices:selected}); console.log(notation,indicator,selected.map(c=>`${c.tile}:${c.average}/${c.ukeire}`).join(' '));
 }
 writeFileSync('apps/web/app/trainer/highest-score/questionBank.json',JSON.stringify(bank,null,2)+'\n');
-
