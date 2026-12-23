@@ -16,11 +16,11 @@ const tools = getToolCatalog();
 
 describe("practical learning integration and publication boundaries", () => {
   it("classifies existing, practical, and new guides into the five categories", () => {
-    expect(base).toHaveLength(23 + fieldGuides.length);
+    expect(base).toHaveLength(24 + fieldGuides.length);
     expect(guideLibraryCategories).toHaveLength(5);
     expect(Object.keys(practicalCurriculum)).toHaveLength(30);
     const library = buildGuideLibrary(all);
-    expect(library).toHaveLength(53 + fieldGuides.length);
+    expect(library).toHaveLength(54 + fieldGuides.length);
     for (const item of library) {
       expect(["初級", "中級", "上級"]).toContain(item.level);
       expect(item.themes.length).toBeGreaterThanOrEqual(2);

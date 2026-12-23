@@ -6,7 +6,7 @@ type LearningStep = { slug: string } | { tool: string };
 export const learningPathDefinitions: { id: string; title: string; tone: string; steps: LearningStep[] }[] = [
   { id: "efficiency", title: "何切るを強くする", tone: "efficiency", steps: [
     { slug: "five-block-theory" }, { slug: "tile-efficiency-and-ukeire" }, { slug: "equal-ukeire-tiebreakers" },
-    { slug: "dora-versus-speed" }, { slug: "take-tenpai-or-improve" }, { slug: "discard-review-method" }, { tool: "checker" },
+    { slug: "dora-versus-speed" }, { slug: "beta-score-vs-ukeire" }, { slug: "take-tenpai-or-improve" }, { slug: "discard-review-method" }, { tool: "checker" },
   ] },
   { id: "defense", title: "守備と捨て牌読みを学ぶ", tone: "decisions", steps: [
     { slug: "genbutsu-suji-kabe" }, { slug: "riichi-tile-wait-candidates" }, { slug: "tedashi-tsumogiri-information" },

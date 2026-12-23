@@ -76,6 +76,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <section className="articleSection" id={`guide-section-${index + 1}`} key={section.heading}>
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => <p key={paragraph}><ArticleText text={paragraph} emphasis={guideArticleEmphasis[guide.slug]} /></p>)}
+            {section.image ? <figure className="learningGuideScreenshot"><img src={section.image.src} alt={section.image.alt} /><figcaption>{section.image.caption}</figcaption></figure> : null}
             {section.diagrams?.map(({ label, tiles }) => <figure className="learningGuideInlineHand" key={label}><figcaption>{label}</figcaption><TileStrip tiles={tiles} /></figure>)}
             {section.link ? <p><Link href={section.link.href}>{section.link.label}</Link></p> : null}
             {section.caseStudies ? <StudyCases cases={section.caseStudies} /> : null}

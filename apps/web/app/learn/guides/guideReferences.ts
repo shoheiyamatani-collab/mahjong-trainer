@@ -21,6 +21,7 @@ const ruleReferences: Partial<Record<string, Reference[]>> = {
 };
 
 const editorialBasis: Partial<Record<string, string>> = {
+  "beta-score-vs-ukeire": "2026年12月23日に牌理チェッカー改（β）で、手牌とドラ条件をそろえて比較した教材です。平均打点はツモ和了時の条件付き平均で、実測の和了率・局収支ではありません。",
   "five-block-theory": "手牌を5つの候補に分ける練習のため、雀フォリオ運営が教材用の牌図を構成しています。",
   "beginner-nanikiru-mistakes": "雀フォリオ運営が、何切るの考え方を練習できるよう、典型的な迷いと牌の部分形を教材として整理しています。",
   "good-shape-rate": "掲載例の良形率・超良形率は、雀フォリオの牌理チェッカーと同じ処理で計算した値です。実測のアガリ率ではありません。",
