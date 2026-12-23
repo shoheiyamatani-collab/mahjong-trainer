@@ -347,6 +347,7 @@ export default function CheckerBeta() {
       </section>)}</div>
       <Link href={oldHref}>同じ牌姿を既存チェッカーで見る</Link>
     </section>}
+    <p className={styles.hint}><Link href="/learn/guides/beta-score-vs-ukeire">実例で学ぶ：受け入れ・平均打点・良形率で打牌を比較</Link></p>
     <details className={styles.advanced}><summary>数値の前提と限界</summary>
       <p>赤ありは萬・筒・索に赤5を各1枚、通常5を各3枚とします。赤なしは赤5を通常5に置換します。特定の競技団体のルールを表すものではありません。</p>
       <p>未確認の赤5は未確認牌の中に1枚あると仮定し、通常5と赤5を残り枚数で加重します。受け入れは両者を合わせた枚数です。和了時平均は待ちを固定し、和了可能な牌の枚数で重み付けします。役なし・フリテンのロンは平均から除きます。</p>

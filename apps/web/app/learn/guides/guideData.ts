@@ -13,12 +13,14 @@ import { checkerHref } from "./practicalArticles/studyAnalysis";
 import { checkerReplayHand, getCheckerReplayExample, getUkeireCountingExample } from "./ukeireWorkedExamples";
 import type { EditorialDates } from "../editorial";
 import { fieldGuides } from "./fieldGuides";
+import { betaScoreGuide } from "./betaScoreGuide";
 
 export type LearningGuideSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   diagrams?: { label: string; tiles: string[] }[];
+  image?: { src: string; alt: string; caption: string };
   link?: { href: string; label: string };
   table?: { caption: string; headers: string[]; rows: string[][] };
   sources?: { label: string; href: string }[];
@@ -302,7 +304,8 @@ export const learningGuides: LearningGuide[] = [
   comboTheoryGuide,
   scoreOrasuCaseStudy,
   ...availablePracticalGuides(),
-  ...fieldGuides
+  ...fieldGuides,
+  betaScoreGuide
 ];
 
 export function getLearningGuide(slug: string) {
