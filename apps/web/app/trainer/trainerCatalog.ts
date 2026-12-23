@@ -41,6 +41,11 @@ export type TrainerDefinition = {
 };
 
 export const standaloneTrainerDefinitions = [{
+  slug: "highest-score", category: "牌効率" as const, title: "最高打点何切る",
+  level: "中級〜上級", focus: "同じシャンテン数で平均打点を比較",
+  description: "受け入れ・良形率も比較し、平均打点が最も高い一打を選ぶ3択トレーニング。",
+  screenshot: { src: "/tool-screenshots/trainer-highest-score.png", alt: "最高打点何切るの手牌と3択", width: 720, height: 450 }
+}, {
   slug: "combo-theory", category: "実戦判断" as const, title: "コンボ理論トレーニング",
   level: "初級〜上級", focus: "待ちの組み合わせを枚数とフリテンから数える力",
   description: "両面・愚形・縦待ちのコンボ数を、計算・比較・実戦形式・シミュレーターで練習します。",
