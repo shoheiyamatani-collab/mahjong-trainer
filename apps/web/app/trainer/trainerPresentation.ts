@@ -1,6 +1,6 @@
 import type { ToolPreviewScreenshot } from "../components/ToolPreviewImage";
 export const trainerPresentation: Record<string, { summary: string; crop: NonNullable<ToolPreviewScreenshot["crop"]> }> = {
-  "single-round": { summary: "ツモと打牌を重ね、和了までの手牌の進み方を練習します。", crop: { x: 0, y: 0, width: 720, height: 450 } },
+  "single-round": { summary: "10局の毎巡の打牌を○△×で評価し、受け入れ・平均打点を比較。", crop: { x: 0, y: 0, width: 720, height: 450 } },
   "skill-diagnosis": { summary: "24問で4分野の得意・苦手を診断。結果から復習できます。", crop: { x: 0, y: 0, width: 717, height: 653 } },
   "highest-score": { summary: "同じイーシャンテンから平均打点の高い打牌を選びます。", crop: { x: 0, y: 0, width: 720, height: 450 } },
   "combo-theory": { summary: "見えている牌とフリテンから、待ちの組み合わせを数えます。", crop: { x: 60, y: 175, width: 600, height: 375 } },
