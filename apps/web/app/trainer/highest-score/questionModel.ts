@@ -6,9 +6,15 @@ export type ScoreQuestion = { notation: string; indicator: Tile; choices: ScoreC
 export const scoreQuestions = bank as ScoreQuestion[];
 export function questionAt(index: number) {
   const item = scoreQuestions[index % scoreQuestions.length]!;
-  // Rotate independently of ranking: each correct placement occurs equally often.
-  const offset = index % 3;
-  const choices = [...item.choices.slice(offset), ...item.choices.slice(0, offset)];
+  // A stable per-question shuffle avoids a repeating A/C/B answer pattern and keeps SSR hydration consistent.
+  const choices = [...item.choices];
+  let seed = 2166136261;
+  for (const char of `${item.notation}/${item.indicator}/${Math.floor(index / scoreQuestions.length)}`) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+  for (let i = choices.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor(seed / 4294967296 * (i + 1));
+    [choices[i], choices[j]] = [choices[j]!, choices[i]!];
+  }
   return { ...item, choices, hand: countsToTiles(parseHand(item.notation)) };
 }
 export function bestAverage(choices: ScoreChoice[]) {

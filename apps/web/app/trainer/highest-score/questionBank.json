@@ -724,5 +724,9179 @@
         "shanten": 1
       }
     ]
+  },
+  {
+    "notation": "6m 6m 4p 7p 8p 9p 9p 1s 2s 3s 4s 5s 5s 6s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4035,
+        "ukeire": 28,
+        "types": 10,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 3782,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 58,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3768,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 5m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 11219,
+        "ukeire": 53,
+        "types": 16,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 10565,
+        "ukeire": 50,
+        "types": 15,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 10382,
+        "ukeire": 50,
+        "types": 15,
+        "shape": 46,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 5m 6m 7m 7m 4p 5p 5p 6p 5s 6s 7s 8s",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 7078,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 66,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6268,
+        "ukeire": 50,
+        "types": 15,
+        "shape": 64,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 6824,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 71,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 7m 8m 8m 1p 2p 3p 4p 4s 5s 5s 6s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5967,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5075,
+        "ukeire": 39,
+        "types": 12,
+        "shape": 56,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 5557,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 62,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 5p 6p 7p 8p 9p 2s 2s 2s 3s 3s 4s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4690,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4021,
+        "ukeire": 43,
+        "types": 13,
+        "shape": 65,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4055,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 68,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 3p 3p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 8863,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 7698,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 7032,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 34,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 8m 1p 2p 3p 4p 3s 4s 5s 7s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5365,
+        "ukeire": 48,
+        "types": 14,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5050,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4744,
+        "ukeire": 44,
+        "types": 13,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 4p 6p 6p 7p 8p 2s 3s 3s 5s 5s 5s 7s 8s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4645,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 3538,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4486,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 7m 9m 2p 3p 6p 7p 7p 8p 7s 8s 9s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3666,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3368,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 63,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3174,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 7m 2p 4p 5p 6p 7p 7p 4s 5s 5s 6s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 3672,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 59,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3556,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 63,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3205,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 40,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 5p 5p 5p 6p 9p 3s 4s 5s 5s",
+    "indicator": "南",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6408,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5401,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5104,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 21,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 5m 5m 6m 7m 8m 3p 4p 5p 7p 8p 8p 9p 3s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 3691,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3549,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 12,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3344,
+        "ukeire": 32,
+        "types": 9,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 4p 4p 4p 5p 5p 6p 7p 9p 6s 7s 8s 8s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6169,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 5530,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4183,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 7m 8m 9m 2p 3p 6p 6p 6p 7p 3s 5s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3655,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3108,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3543,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 5p 3s 3s 3s 6s 6s 7s 8s 9s 9s 中",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3960,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "中",
+        "red": false,
+        "average": 3546,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 3429,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 3p 4p 5p 5p 6p 7p 8p 8p 2s 3s 4s 4s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5824,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4801,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 4738,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 7m 3p 4p 5p 5p 1s 1s 1s 3s 3s 4s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6770,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 65,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6556,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 78,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 6326,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 7m 7m 3p 4p 5p 5p 6p 7p 8p 1s 2s 3s 4s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 4903,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4764,
+        "ukeire": 47,
+        "types": 15,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3502,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 6m 7m 7m 4p 5p 5p 6p 5s 7s 8s 9s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5517,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4401,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 69,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 4437,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 42,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 6m 6m 7m 8m 2p 3p 3p 6p 7p 8p 1s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 5393,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 91,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 4911,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4628,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 7m 8m 9m 1p 1p 5p 3s 4s 5s 西",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4436,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "西",
+        "red": false,
+        "average": 4221,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3681,
+        "ukeire": 23,
+        "types": 8,
+        "shape": 48,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 5m 6m 6m 7m 8m 1p 3p 3p 6p 7p 8p",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 8166,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 7562,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 7371,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 0,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 7p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4588,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4160,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 44,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4005,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 5m 5m 6m 7m 8m 3p 4p 5p 7p 7p 8p 9p 3s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4323,
+        "ukeire": 39,
+        "types": 12,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4109,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 26,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3597,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 22,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 2p 3p 3p 3p 6p 7p 8p 4s 5s 5s 6s 7s 8s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5869,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5590,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 5121,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 2m 3m 6m 7m 8m 3p 3p 4p 5p 5s 9s 9s",
+    "indicator": "北",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3813,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3599,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 3632,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 4m 5m 4p 5p 5p 5p 7p 9p 3s 4s 5s 5s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 6689,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6551,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 5524,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 4s 4s 4s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 8129,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 7273,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 6339,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 55,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 4p 5p 5p 9p 4s 5s 6s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5233,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 76,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4718,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4245,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 12,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 3m 4m 6m 7m 8m 5p 5p 5p 6p 8s 9s 9s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3865,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 3674,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3669,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 4p 5p 6p 8p 4s 5s 南",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "南",
+        "red": false,
+        "average": 5066,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 4791,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4730,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 9m 9m 7p 8p 9p 3s 4s 5s 5s 8s 9s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 7283,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3860,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 5782,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 60,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 9m 2p 3p 4p 4p 7p 7p 8p 7s 8s 9s",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 6250,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3579,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 40,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 6016,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 79,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2p 2p 3p 3p 4p 5p 6p 6p 7p 5s 7s 8s 8s 9s",
+    "indicator": "5p",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 9293,
+        "ukeire": 21,
+        "types": 8,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 8319,
+        "ukeire": 22,
+        "types": 8,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 7622,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 56,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 2s 3s 4s 南",
+    "indicator": "5s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5118,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "南",
+        "red": false,
+        "average": 4101,
+        "ukeire": 40,
+        "types": 13,
+        "shape": 70,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3631,
+        "ukeire": 24,
+        "types": 9,
+        "shape": 83,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 5m 5m 6m 7m 7m 8m 8m 3s 4s 7s 7s 7s",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 9523,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 5880,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 6636,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 7m 7m 8m 9m 1p 1p 5p 2s 3s 4s 5s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6837,
+        "ukeire": 42,
+        "types": 14,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 6284,
+        "ukeire": 44,
+        "types": 13,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6478,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 6m 7m 7m 7m 8m 2p 2p 3p 2s 3s 6s 6s 6s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 5238,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3480,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4991,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 47,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 9p 1s 1s 1s 3s 3s 3s 5s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4792,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 34,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4226,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 64,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4266,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 32,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 7m 1p 3p 3p 4p 5p 6p 8p 8p 2s 2s 3s 4s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5638,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5227,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 3443,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 5m 6m 6m 7m 8m 1p 3p 4p 6p 7p 8p",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 8850,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 87,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 8560,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 78,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 7493,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 87,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 7p 1s 1s 1s 3s 3s 4s 5s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6447,
+        "ukeire": 38,
+        "types": 11,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5264,
+        "ukeire": 40,
+        "types": 13,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4294,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 68,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 9m 2p 3p 4p 7p 7p 8p 6s 7s 8s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 9993,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 69,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 9303,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 8153,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 58,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 5m 6m 6m 7m 2p 3p 3p 3p 6p 6p 9p",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4678,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 23,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 4359,
+        "ukeire": 30,
+        "types": 9,
+        "shape": 13,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3632,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 12,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 6m 6m 7p 8p 9p 9p 1s 2s 3s 4s 5s 5s 6s",
+    "indicator": "5s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 7467,
+        "ukeire": 28,
+        "types": 10,
+        "shape": 61,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6905,
+        "ukeire": 27,
+        "types": 9,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6020,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 16,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 6m 9m 3p 4p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 7897,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 7546,
+        "ukeire": 29,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 7764,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 5m 5m 6m 7m 8m 8m 8m 9p 4s 7s 7s 7s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6466,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 6258,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 26,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5585,
+        "ukeire": 27,
+        "types": 9,
+        "shape": 15,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 6m 7m 4p 5p 5p 6p 2s 5s 7s 8s 9s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 7872,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 7561,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4075,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 42,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 4m 4p 5p 5p 6p 7p 9p 3s 4s 5s 5s 5s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 7865,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 7319,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5795,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 17,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 5m 4p 4p 5p 6p 7p 8p 4s 5s 5s 6s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 3975,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3520,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 58,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3870,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 74,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 9m 2p 3p 4p 7p 7p 8p 8p 7s 8s 9s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3899,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3493,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 2771,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 2m 6m 6m 6m 7m 9m 9m 2s 4s 4s 4s 7s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 13276,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 11173,
+        "ukeire": 25,
+        "types": 9,
+        "shape": 40,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 10992,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 31,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 4m 7p 7p 8p 9p 3s 6s 6s 6s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5700,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4951,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4627,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 58,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 8m 4p 5p 5p 6p 7p 3s 4s 5s 5s 西",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "西",
+        "red": false,
+        "average": 5570,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 5147,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4650,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 8m 3p 4p 5p 6p 7p 1s 1s 2s 2s 2s 3s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5543,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 21,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 4321,
+        "ukeire": 19,
+        "types": 7,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3973,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 8m 9m 4p 7p 8p 9p 3s 4s 4s 5s 9s 9s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4078,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3871,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 59,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3662,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 3p 4p 5p 6p 7p 1s 1s 2s 2s 3s 4s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5543,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 21,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 3817,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 4088,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 6p 7p 8p 2s 2s 3s 3s 3s 4s 8s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6055,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 5757,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 56,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 5282,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 5p 6p 7p 7p 8p 2s 3s 3s 5s 5s 5s 7s 8s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4569,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4351,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4428,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 4m 4p 5p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 9593,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 8396,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 91,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6284,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 28,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 6m 8m 8m 1p 2p 3p 5p 3s 4s 5s 6s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6117,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4946,
+        "ukeire": 47,
+        "types": 14,
+        "shape": 49,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 5566,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 60,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 3s 4s 4s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 12226,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 64,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 11163,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 11007,
+        "ukeire": 30,
+        "types": 11,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 4m 3p 4p 5p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 7722,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 7016,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5230,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 3p 3p 3p 3p 6p 7p 8p 4s 5s 5s 6s 7s 8s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 6261,
+        "ukeire": 42,
+        "types": 12,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5957,
+        "ukeire": 37,
+        "types": 10,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 5397,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 51,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 3p 3p 3p 3p 6p 7p 8p 1s 5s 5s 6s 7s 8s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 5285,
+        "ukeire": 37,
+        "types": 10,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4916,
+        "ukeire": 32,
+        "types": 9,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4032,
+        "ukeire": 29,
+        "types": 8,
+        "shape": 28,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 8m 8m 8m 1p 2p 6p 6p 6p 7p 3s 5s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5865,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3864,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 0,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5441,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 2m 6m 6m 6m 7m 9m 2s 4s 4s 4s 5s 7s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 7684,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 29,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 6725,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 29,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 7123,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 18,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 5p 6p 7p 8p 2s 2s 2s 3s 3s 4s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5786,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4894,
+        "ukeire": 45,
+        "types": 14,
+        "shape": 82,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5383,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3p 3p 3p 3p 6p 7p 8p 4s 5s 5s 6s 7s 8s 南",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "南",
+        "red": false,
+        "average": 4971,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4841,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 58,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4675,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 7p 8p 8p 8p 2s 3s 4s 5s 6s 6s 6s 6s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3963,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 3790,
+        "ukeire": 36,
+        "types": 10,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3833,
+        "ukeire": 25,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 8m 3p 4p 5p 5p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4041,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 85,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3404,
+        "ukeire": 25,
+        "types": 7,
+        "shape": 88,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3711,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 2m 3m 7m 7m 8m 3p 4p 5p 5p 7s 8s 9s",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 4003,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3881,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3891,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 72,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 7m 4p 4p 4p 5p 5p 6p 7p 7p 6s 7s 8s 9s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 9312,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 8502,
+        "ukeire": 29,
+        "types": 10,
+        "shape": 83,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 7472,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 6m 7m 7m 8m 3p 4p 5p 5p 7s 9s 9s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4046,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 66,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3893,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3758,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 51,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 4m 2p 5p 3s 3s 3s 6s 6s 7s 7s 8s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 7451,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5520,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5411,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 2p 5p 3s 3s 4s 6s 6s 6s 7s 8s 9s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3762,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 3237,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 39,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3099,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 4p 4p 4p 5p 5p 6p 7p 9p 6s 7s 8s 9s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 5530,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5222,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 3446,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 4m 7p 9p 9p 2s 3s 6s 6s 6s",
+    "indicator": "4s",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 7236,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4894,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3923,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 4p 4p 5p 5p 6p 7p 7p 7p 6s 7s 8s 9s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 7443,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 6610,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 5918,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 4m 6p 7p 9p 9p 2s 6s 6s 6s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 8613,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5096,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4216,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 4m 2p 3p 4p 5p 6p 3s 3s 4s 7s 8s 9s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4004,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3812,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3084,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 3p 5p 5p 6p 1s 1s 1s 3s 3s 3s",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 10683,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4625,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 10439,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 57,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 4m 5m 6m 8m 1p 2p 3p 4p 3s 4s 5s 6s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4491,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 4075,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 40,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 2826,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 42,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 3m 5m 7m 8m 8m 9m 5p 6p 7p 6s 7s 8s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4196,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3469,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4077,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 0,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 7m 8m 2p 3p 4p 4p 5p 6p 6p 7p 8p 7s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 5538,
+        "ukeire": 36,
+        "types": 10,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5324,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 4965,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 4p 4p 6p 7p 8p 9p 2s 2s 2s 3s 3s 4s 西",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5837,
+        "ukeire": 22,
+        "types": 8,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "西",
+        "red": false,
+        "average": 4385,
+        "ukeire": 35,
+        "types": 12,
+        "shape": 77,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5386,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 81,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 8m 1p 2p 3p 4p 3s 4s 5s 南",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5370,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "南",
+        "red": false,
+        "average": 5050,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4281,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 36,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 5m 3p 4p 5p 6p 7p 7p 4s 5s 5s 6s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4490,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 63,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4084,
+        "ukeire": 43,
+        "types": 13,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4228,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 31,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 3m 7m 8m 9m 9m 5p 6p 7p 6s 7s 8s 發",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 3858,
+        "ukeire": 17,
+        "types": 6,
+        "shape": 24,
+        "shanten": 1
+      },
+      {
+        "tile": "發",
+        "red": false,
+        "average": 3617,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3144,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 17,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 7m 9m 2p 3p 4p 7p 7p 8p 7s 8s 9s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5145,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3722,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5024,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3p 4p 4p 4p 4p 5p 6p 7p 7p 2s 6s 7s 8s 9s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 4404,
+        "ukeire": 38,
+        "types": 11,
+        "shape": 34,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 3479,
+        "ukeire": 43,
+        "types": 13,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 3585,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 7m 8m 9m 7p 8p 9p 3s 4s 5s 5s 8s 8s 9s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 9504,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 6259,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 8141,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 60,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 7m 8m 8m 1p 2p 3p 4p 4s 6s 7s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6801,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 87,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6177,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5607,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 21,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 7m 7m 4p 5p 6p 7p 1s 5s 7s 8s 9s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5017,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 3888,
+        "ukeire": 48,
+        "types": 14,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4044,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 31,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 4p 5p 6p 7p 8p 2s 3s 3s 3s 5s 5s 5s 8s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 7729,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6572,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 6500,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 4m 5m 4p 5p 6p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 6802,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6593,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5606,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 53,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 1s 1s 1s 3s 3s 3s 4s 中",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5378,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "中",
+        "red": false,
+        "average": 4126,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 66,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4591,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 47,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 4s",
+    "indicator": "5s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4407,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4101,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4185,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 5m 6m 7m 7m 4p 5p 6p 5s 6s 7s 9s 白",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 10806,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "白",
+        "red": false,
+        "average": 10282,
+        "ukeire": 39,
+        "types": 12,
+        "shape": 44,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 8743,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 21,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 5m 6m 6m 7m 8m 2p 3p 3p 5p 6p 7p",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 7805,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 7150,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 91,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 6894,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 6m 7m 4p 5p 5p 6p 4s 5s 7s 8s 9s",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 6833,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4477,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 79,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4924,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 3p 4p 5p 5p 1s 1s 1s 3s 3s 3s 4s 西",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3969,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "西",
+        "red": false,
+        "average": 3401,
+        "ukeire": 25,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3262,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 1p 3p 4p 5p 5p 6p 8p 8p 8p 3s 4s 4s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5505,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4940,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 2821,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 3p 4p 5p 6p 7p 1s 1s 1s 2s 2s 3s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 8522,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 21,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 6256,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 6421,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 5p 6p 7p 7p 8p 2s 3s 3s 5s 5s 5s 7s 7s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4896,
+        "ukeire": 17,
+        "types": 6,
+        "shape": 24,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3719,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4765,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 29,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 6m 7m 8m 9m 4s 4s 4s 4s 5s 6s 7s 北",
+    "indicator": "北",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4777,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "北",
+        "red": false,
+        "average": 4086,
+        "ukeire": 47,
+        "types": 14,
+        "shape": 49,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 3258,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 3p 4p 5p 5p 7p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6318,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 77,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 6203,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 6064,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 9m 2p 3p 4p 7p 8p 7s 8s 8s 9s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 7981,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6147,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 5562,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 4p 5p 5p 6p 7p 7p 7p 8p 8p 2s 2s 3s 4s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 5658,
+        "ukeire": 30,
+        "types": 11,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4952,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 39,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5196,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 2p 4p 5p 5p 6p 6p 7p 7p 6s 7s 8s 9s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 8232,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 6142,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 6139,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 3p 5p 6p 7p 1s 1s 1s 2s 2s 2s 3s 8s",
+    "indicator": "南",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4870,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 37,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4641,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4703,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 3p 4p 5p 6p 7p 7p 8p 8p 2s 2s 3s 4s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6311,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 4956,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4275,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 29,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 8m 2p 2p 3p 4p 3s 4s 5s 6s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 7776,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5758,
+        "ukeire": 53,
+        "types": 16,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 6427,
+        "ukeire": 45,
+        "types": 14,
+        "shape": 44,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 7m 7m 8m 1p 2p 3p 3s 6s 7s 8s 西",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6603,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 71,
+        "shanten": 1
+      },
+      {
+        "tile": "西",
+        "red": false,
+        "average": 6380,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 5825,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 5m 2p 3p 4p 5p 6p 3s 3s 4s 7s 8s 9s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6681,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 6427,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 6301,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 4m 2p 3p 4p 5p 6p 7p 5s 5s 8s 9s 9s 9s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3872,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 3707,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3742,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 24,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 7p 8p 9p 9p 3s 6s 6s 6s 南",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 11220,
+        "ukeire": 16,
+        "types": 6,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "南",
+        "red": false,
+        "average": 8649,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 7544,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 6m 4p 4p 5p 6p 7p 7p 4s 5s 6s 7s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4589,
+        "ukeire": 45,
+        "types": 13,
+        "shape": 49,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 3556,
+        "ukeire": 54,
+        "types": 16,
+        "shape": 59,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4484,
+        "ukeire": 45,
+        "types": 13,
+        "shape": 49,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 1p 2p 3p 4p 5p 7p 5s 6s 7s 7s 8s 9s 9s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3616,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3233,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 71,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 3092,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 53,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 6p 7p 8p 2s 3s 4s 5s 6s 6s 6s 7s 8s 南",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6151,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "南",
+        "red": false,
+        "average": 5543,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5270,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 7m 7m 1p 2p 3p 7p 8p 1s 2s 3s 7s 8s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3697,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3343,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3336,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 2p 3p 4p 5p 5p 1s 1s 1s 3s 3s 4s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 7309,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 29,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5840,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 7172,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 29,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 8m 6p 8p 9p 4s 5s 6s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 7565,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 20,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 6711,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 7274,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 21,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 2m 3m 6m 7m 8m 3p 4p 5p 5p 8s 9s 9s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6619,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 39,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6259,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 6235,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 3p 4p 6p 7p 7p 7s 8s 9s 北",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4223,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "北",
+        "red": false,
+        "average": 3571,
+        "ukeire": 38,
+        "types": 11,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3502,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 7p 8p 8p 2s 3s 5s 6s 6s 6s 6s 7s 8s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5424,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4271,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4271,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 7m 8m 9m 1p 1p 1p 5p 1s 3s 5s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 6551,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5576,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5716,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 0,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 6m 7m 8m 2p 3p 4p 7p 7p 8p 7s 8s 9s 東",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 6051,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "東",
+        "red": false,
+        "average": 5866,
+        "ukeire": 32,
+        "types": 9,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5582,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 1p 2p 3p 7p 8p 1s 2s 3s 5s 7s 8s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 6516,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5779,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 6206,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 7p 8p 9p 2s 2s 2s 3s 3s 4s 東",
+    "indicator": "7p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 7160,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "東",
+        "red": false,
+        "average": 6210,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 68,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 6515,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 81,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 4m 5m 6m 7m 7m 4p 5p 5p 6p 5s 6s 9s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 7110,
+        "ukeire": 13,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6257,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3428,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 6m 6m 6m 7m 8m 3p 3p 6p 7p 8p 白",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 6536,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 65,
+        "shanten": 1
+      },
+      {
+        "tile": "白",
+        "red": false,
+        "average": 5379,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 5720,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 18,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 7p 7p 8p 9p 2s 2s 2s 3s 4s 南",
+    "indicator": "5p",
+    "choices": [
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4848,
+        "ukeire": 23,
+        "types": 8,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "南",
+        "red": false,
+        "average": 3985,
+        "ukeire": 39,
+        "types": 12,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3427,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 52,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5p 6p 7p 8p 8p 2s 3s 3s 4s 5s 5s 5s 8s 中",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 5004,
+        "ukeire": 18,
+        "types": 7,
+        "shape": 72,
+        "shanten": 1
+      },
+      {
+        "tile": "中",
+        "red": false,
+        "average": 4625,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4492,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 20,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 7p 8p 8p 2s 3s 4s 5s 6s 6s 6s 7s 8s",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 7860,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 7419,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6939,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 17,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 6m 7m 7m 8m 2p 2p 1s 2s 3s 6s 7s 8s 白",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 4148,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "白",
+        "red": false,
+        "average": 3914,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3552,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 30,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 7p 8p 8p 1s 1s 3s 4s 5s 6s 6s 6s 7s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5639,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5344,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5270,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 5m 6m 6m 7m 8m 2p 2p 3p 6p 7p 8p",
+    "indicator": "北",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 5569,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 82,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 5398,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 5202,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 1s 1s 1s 3s 3s 4s 4s 發",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 10746,
+        "ukeire": 13,
+        "types": 5,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "發",
+        "red": false,
+        "average": 9235,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 8731,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 3p 4p 5p 5p 6p 7p 8p 8p 2s 2s 2s 3s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 4690,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4105,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3962,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 35,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 3m 6m 7m 8m 3p 4p 5p 7p 8s 9s 9s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3950,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3626,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3624,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 40,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 7p 8p 8p 2s 3s 4s 5s 6s 6s 7s 8s 9s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 5876,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5676,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 4396,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 6m 7m 7m 4p 4p 5p 6p 5s 7s 8s 9s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 4268,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 3938,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3550,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 42,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1p 3p 4p 5p 5p 6p 7p 8p 8p 2s 2s 3s 4s 發",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 6082,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "發",
+        "red": false,
+        "average": 5837,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5331,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 4m 8p 9p 9p 9p 3s 6s 6s 6s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 16961,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 14626,
+        "ukeire": 36,
+        "types": 10,
+        "shape": 58,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 14424,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 4m 5m 5m 6m 6m 7m 8m 3p 3p 6p 7p 8p 7s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 6392,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 61,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5374,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 23,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5237,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 60,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 2p 2p 3p 4p 6p 8p 3s 4s 5s 白",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 5057,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "白",
+        "red": false,
+        "average": 4873,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 4250,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 3m 4m 6m 7m 8m 3p 4p 5p 8s 9s 9s 西",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "西",
+        "red": false,
+        "average": 9139,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 8942,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 8715,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 7m 7m 1p 2p 3p 7p 8p 1s 2s 3s 4s 7s 7s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 8696,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 7107,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 7083,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 5m 6m 7m 8m 4p 5p 6p 6p 5s 7s 8s 9s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3888,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 68,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3785,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3687,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 48,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 9m 2p 3p 4p 7p 8p 9p 7s 7s 8s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 7496,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4588,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 72,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 6147,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 3p 3p 3p 5p 6p 7p 8p 3s 5s 6s 7s 7s 8s",
+    "indicator": "4p",
+    "choices": [
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 8775,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 7702,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 92,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 7528,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 5p 1s 1s 3s 3s 3s 3s 4s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 8895,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 8470,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 8364,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 2p 4p 4p 5p 5p 6p 6p 9p 7s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5874,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 5584,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 26,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5497,
+        "ukeire": 32,
+        "types": 9,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 7m 8m 9m 1p 4p 5p 6p 6p 7p 3s 5s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6826,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6123,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 34,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6113,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 3m 7m 8m 9m 9m 5p 6p 7p 6s 7s 7s 8s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 9713,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 9504,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 8447,
+        "ukeire": 20,
+        "types": 7,
+        "shape": 35,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 2m 6m 6m 6m 9m 4s 4s 4s 4s 5s 5s 7s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 11036,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 32,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 8937,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 8544,
+        "ukeire": 25,
+        "types": 7,
+        "shape": 68,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 7m 1p 2p 3p 7p 8p 1s 2s 3s 8s 中",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "中",
+        "red": false,
+        "average": 3682,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3532,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3043,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 7m 9m 1p 2p 3p 7p 8p 1s 2s 3s 7s 7s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3280,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3099,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3094,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 3m 4m 4p 5p 6p 7p 9p 3s 4s 5s 6s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5491,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 4538,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 88,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5081,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 8m 9m 3p 7p 8p 9p 3s 4s 5s 5s 9s 9s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4265,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3649,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4013,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 2p 3p 3p 4p 5p 6p 8p 3s 4s 5s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 12081,
+        "ukeire": 30,
+        "types": 9,
+        "shape": 80,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 11961,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 90,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 11750,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 1p 3p 4p 5p 5p 6p 8p 8p 2s 2s 3s 4s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6394,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 6094,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4367,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 2p 3p 4p 4p 4p 7p 8p 4s 5s 5s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4010,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3907,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3673,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 2p 3p 5p 5p 6p 7p 7p 8p 2s 2s 2s 4s",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4999,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 23,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3328,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 49,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3566,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 77,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 5m 5m 6m 7m 8m 3p 4p 5p 7p 8p 8p 8p 3s",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5145,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 23,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 5043,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5021,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 26,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 2m 3m 3m 8p 9p 9p 9p 3s 6s 6s 6s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 16536,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 44,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 10061,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 63,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 13241,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 64,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 6m 7m 3p 4p 5p 1s 1s 1s 3s 3s 3s 4s 中",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3976,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3582,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "中",
+        "red": false,
+        "average": 3582,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 5p 5p 6p 8p 9p 3s 4s 5s 5s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3355,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3161,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3238,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 24,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 6m 6m 7m 8m 2p 3p 6p 7p 8p 9p 6s",
+    "indicator": "北",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4475,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3495,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 3495,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 6p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4792,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4097,
+        "ukeire": 45,
+        "types": 13,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 4005,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3p 4p 5p 5p 6p 7p 7p 8p 8p 2s 2s 3s 4s 6s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6290,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5522,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5935,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 6m 7m 3p 4p 5p 5p 1s 1s 1s 3s 3s 3s 4s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 5466,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5260,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4161,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 2p 2p 4p 5p 5p 6p 6p 8p 7s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4509,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4331,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3919,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 9m 2p 3p 4p 7p 8p 8p 7s 8s 9s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 5234,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 3823,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4706,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 2p 3p 4p 5p 5p 6p 8p 8p 2s 3s 4s 4s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4108,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3974,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3969,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 65,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 5p 6p 7p 1s 1s 1s 2s 3s 3s 4s",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5539,
+        "ukeire": 38,
+        "types": 11,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5202,
+        "ukeire": 36,
+        "types": 12,
+        "shape": 56,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4452,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 5m 6m 7m 7m 8m 9m 2p 2p 6p 6p 6p 7p 5s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4720,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 37,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4530,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 37,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3062,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 4m 4p 5p 6p 6p 7p 7p 4s 5s 5s 6s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 9885,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 88,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 8051,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 71,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 8418,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 6m 7m 7m 4p 5p 5p 6p 5s 6s 7s 9s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 7268,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 88,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 6578,
+        "ukeire": 31,
+        "types": 10,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6151,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 66,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 6m 7m 7m 8m 8m 8m 3p 4s 5s 7s 7s 7s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 5685,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 4500,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4500,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 5m 4p 5p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6986,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5874,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 91,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4694,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 91,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 4m 5m 6m 6m 7m 8m 2p 3p 3p 6p 7p 8p 北",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "北",
+        "red": false,
+        "average": 4515,
+        "ukeire": 30,
+        "types": 9,
+        "shape": 30,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 4412,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 18,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 4185,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 4p 4p 5p 5p 6p 7p 7p 4s 5s 5s 8s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 10697,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 10540,
+        "ukeire": 20,
+        "types": 7,
+        "shape": 90,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 9846,
+        "ukeire": 12,
+        "types": 5,
+        "shape": 58,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 9m 4p 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 4s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4950,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4451,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4217,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 1p 2p 3p 4p 3s 4s 5s 6s 9s",
+    "indicator": "8p",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 4755,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 4386,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 2822,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 5m 5m 7m 8m 8m 8m 2s 4s 4s 7s 7s 7s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 14447,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 36,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 14114,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 23,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 13627,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 5m 3p 4p 5p 7p 1s 1s 1s 2s 2s 3s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 8390,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 18,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5506,
+        "ukeire": 43,
+        "types": 13,
+        "shape": 65,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6768,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 4p 6p 8p 9p 4s 5s 6s",
+    "indicator": "南",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5310,
+        "ukeire": 25,
+        "types": 7,
+        "shape": 32,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4937,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4052,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 5m 7m 8m 9m 2p 2p 2p 4p 5p 5p 6p 6p 8p",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4499,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 4331,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3910,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 67,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 5m 7m 9m 2p 3p 4p 7p 7p 8p 7s 8s 9s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5791,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5211,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3430,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 2p 3p 4p 5p 5p 6p 6p 7p 7s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5555,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4014,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 60,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4121,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 61,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 3p 3p 3p 6p 7p 8p 4s 5s 5s 6s 7s 8s 東",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 8346,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "東",
+        "red": false,
+        "average": 7994,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 7738,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 4s 9s",
+    "indicator": "6m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 4938,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 4397,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4173,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 4p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5901,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5042,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 47,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4415,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 39,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 6m 8m 1p 2p 3p 4p 2s 3s 4s 5s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 7826,
+        "ukeire": 45,
+        "types": 14,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 7669,
+        "ukeire": 40,
+        "types": 12,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 7474,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 37,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 2p 3p 4p 5p 6p 6p 6p 8p 7s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3088,
+        "ukeire": 39,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 2936,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 2935,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 44,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 7p 9p 9p 9p 3s 6s 6s 6s 6s",
+    "indicator": "南",
+    "choices": [
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 12936,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 49,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 12657,
+        "ukeire": 29,
+        "types": 8,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 11305,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 53,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4m 4p 5p 5p 6p 9p 3s 4s 5s 5s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 8744,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 65,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 7816,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 7385,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 2p 3p 4p 5p 5p 6p 6p 7p 5s 8s 9s 9s 9s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4609,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3910,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3784,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 3m 2p 3p 3p 4p 4p 6p 7p 8p 3s 3s 4s",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 8256,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 7990,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6612,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 7m 9m 2p 3p 4p 7p 7p 1s 7s 8s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 4994,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4395,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 3562,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 15,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 5p 6p 6p 7p 8p 8p 8p 2s 3s 3s 5s 5s 8s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 7224,
+        "ukeire": 12,
+        "types": 5,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 6173,
+        "ukeire": 16,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6108,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 5p 1s 1s 1s 3s 4s 5s 東",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5309,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "東",
+        "red": false,
+        "average": 5044,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 62,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4869,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 44,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 2p 3p 4p 5p 6p 6p 7p 4s 5s 7s 8s 9s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 7665,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 4953,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3631,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 2p 5p 3s 3s 3s 6s 6s 7s 7s 8s 9s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 13215,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 10000,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 70,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 10280,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 5m 6m 7m 8m 3p 4p 5p 8p 8p 8p 9p 3s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 3942,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 20,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 2892,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 3292,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 29,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 7m 2p 2p 3p 4p 4p 4p 5p 7p 8p 7s 8s 9s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4428,
+        "ukeire": 12,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3362,
+        "ukeire": 20,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 3942,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 4p 4p 5p 5p 6p 6p 9p 7s 7s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 6444,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 26,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5620,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 32,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 6214,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 15,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 3p 4p 5p 5p 6p 7p 8p 8p 1s 2s 2s 3s",
+    "indicator": "4s",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 3529,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 34,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 3212,
+        "ukeire": 34,
+        "types": 10,
+        "shape": 35,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3419,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3p 7p 8p 8p 2s 3s 4s 6s 6s 6s 7s 8s",
+    "indicator": "3s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 6987,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 6641,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 5852,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 8m 1p 2p 3p 4p 3s 4s 5s 北",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5242,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "北",
+        "red": false,
+        "average": 5050,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4132,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 36,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 2p 3p 5p 2s 3s 3s 6s 7s 8s 9s 9s",
+    "indicator": "2m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 7713,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 7221,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5621,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 3p 5p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6810,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6530,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5061,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 5m 5m 8m 9m 9m 5p 6p 7p 5s 7s 8s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3847,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3603,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3671,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 0,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 5m 6m 7m 9m 2p 3p 4p 7p 7p 7s 8s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 4699,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 63,
+        "shanten": 1
+      },
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 4400,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3849,
+        "ukeire": 26,
+        "types": 8,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 3m 5m 5m 1p 3p 4p 5p 6p 7p 1s 2s 3s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 7652,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 0,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6358,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 6916,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 7m 8m 9m 7p 8p 9p 3s 4s 5s 5s 8s 9s 9s",
+    "indicator": "5p",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 8764,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3907,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 47,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 5763,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 60,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 2m 2m 5m 6m 6m 7m 9m 4s 4s 4s 4s 5s 7s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 5623,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 3426,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 5132,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 2p 3p 4p 5p 6p 7p 8p 5s 7s 8s 9s 9s 9s",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 4116,
+        "ukeire": 51,
+        "types": 16,
+        "shape": 80,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3865,
+        "ukeire": 53,
+        "types": 16,
+        "shape": 85,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3848,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 54,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 5m 6m 7m 7m 8m 9m 1p 3p 5p 1s 4s 5s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5522,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 5065,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3089,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 7m 9m 9m 9m 4p 5p 7p 3s 4s 5s 6s 7s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4562,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 27,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3991,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3991,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 7m 4p 4p 4p 6p 7p 9p 2s 2s 2s 3s 4s 5s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 12429,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 10034,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 82,
+        "shanten": 1
+      },
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 10034,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 82,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "6m 6m 9m 7p 8p 8p 9p 1s 2s 3s 5s 5s 5s 6s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 8699,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 8579,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 24,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 8565,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 12,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 7m 8m 8m 9m 9m 1p 1p 5p 1s 3s 4s 5s",
+    "indicator": "7m",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 10808,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 10488,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 10373,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 34,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 6m 7m 3p 4p 5p 7p 8p 7s 7s 8s 9s 南",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "南",
+        "red": false,
+        "average": 6685,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 6507,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 5460,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 6m 6m 7m 8m 3p 4p 5p 5p 8s 9s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4238,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4084,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 45,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 3603,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 6m 4p 4p 4p 6p 7p 8p 2s 2s 2s 3s 3s 4s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 12817,
+        "ukeire": 32,
+        "types": 9,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 12209,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 68,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 11837,
+        "ukeire": 35,
+        "types": 10,
+        "shape": 63,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 2m 3m 3m 4m 7p 8p 9p 9p 3s 6s 6s 6s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 4975,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 3524,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 36,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 3971,
+        "ukeire": 26,
+        "types": 9,
+        "shape": 69,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 7m 8m 9m 2p 4p 4p 5p 5p 6p 6p 7p 8p 7s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 5288,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4704,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 48,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4256,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 48,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 7m 8m 9m 1p 1p 4p 3s 4s 4s 5s 發",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 6891,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "發",
+        "red": false,
+        "average": 6428,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 59,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6181,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 7m 8m 8m 3p 3p 4p 3s 4s 5s 6s",
+    "indicator": "9p",
+    "choices": [
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 8290,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 5527,
+        "ukeire": 49,
+        "types": 15,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 6822,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 2m 3m 4m 4m 7p 8p 8p 9p 3s 6s 6s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4960,
+        "ukeire": 30,
+        "types": 11,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4450,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3723,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 5m 9m 9m 9m 5p 7p 7p 3s 4s 5s 6s 7s 西",
+    "indicator": "2s",
+    "choices": [
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6916,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 29,
+        "shanten": 1
+      },
+      {
+        "tile": "西",
+        "red": false,
+        "average": 6622,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 44,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 6156,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 29,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 4m 5m 6m 7m 7m 4p 5p 5p 6p 5s 7s 8s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 7835,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 56,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 7652,
+        "ukeire": 17,
+        "types": 6,
+        "shape": 59,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 6826,
+        "ukeire": 13,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4p 5p 6p 7p 8p 8p 2s 3s 3s 5s 5s 5s 6s 8s",
+    "indicator": "5m",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4669,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 21,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4502,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 4478,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 1p 3p 3p 3p 3p 4p 6p 7p 8p 4s 6s 7s 8s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6264,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 3765,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 82,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3595,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 82,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 7m 2p 2p 3p 4p 4p 4p 5p 7p 9p 7s 8s 9s",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4428,
+        "ukeire": 12,
+        "types": 5,
+        "shape": 25,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 2983,
+        "ukeire": 18,
+        "types": 6,
+        "shape": 44,
+        "shanten": 1
+      },
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 3606,
+        "ukeire": 16,
+        "types": 6,
+        "shape": 44,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 8m 2p 2p 3p 4p 4p 4p 5p 7p 9p 7s 8s 9s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 10482,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 9657,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 10167,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4p 5p 5p 6p 7p 9p 3s 5s 5s 6s 6s",
+    "indicator": "1s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5723,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 53,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5264,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4481,
+        "ukeire": 15,
+        "types": 4,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 7p 8p 8p 2s 3s 4s 5s 6s 6s 7s 8s 9s",
+    "indicator": "4s",
+    "choices": [
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 7551,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 6984,
+        "ukeire": 17,
+        "types": 6,
+        "shape": 24,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5578,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 3p 4p 5p 5p 1s 1s 1s 3s 3s 5s 6s",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4858,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4251,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 4100,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 5p 6p 7p 9p 9p 3s 4s 5s 6s",
+    "indicator": "4m",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4508,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3134,
+        "ukeire": 54,
+        "types": 16,
+        "shape": 56,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 4243,
+        "ukeire": 45,
+        "types": 14,
+        "shape": 47,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 1m 1m 3m 3m 4m 7p 8p 8p 9p 3s 6s 6s 6s",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5073,
+        "ukeire": 33,
+        "types": 10,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4279,
+        "ukeire": 36,
+        "types": 10,
+        "shape": 58,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 4626,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 52,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 5m 6m 7m 4p 5p 5p 6p 5s 7s 8s 9s 中",
+    "indicator": "1m",
+    "choices": [
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4005,
+        "ukeire": 21,
+        "types": 7,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "中",
+        "red": false,
+        "average": 3738,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3501,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 35,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 2p 4p 5p 3s 3s 3s 5s 7s 8s 9s 9s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 3392,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 86,
+        "shanten": 1
+      },
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 3257,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 3062,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 24,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 7m 9m 2p 3p 4p 7p 7p 8p 6s 7s 8s 9s",
+    "indicator": "6s",
+    "choices": [
+      {
+        "tile": "9m",
+        "red": false,
+        "average": 7037,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 69,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 6480,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 37,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 6098,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 2m 3m 6m 7m 8m 3p 4p 5p 5p 8s 8s 9s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 3852,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3715,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 3412,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 4m 5m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s",
+    "indicator": "8s",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 6021,
+        "ukeire": 45,
+        "types": 14,
+        "shape": 67,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5052,
+        "ukeire": 49,
+        "types": 15,
+        "shape": 47,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 5423,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 61,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 3s 3s 4s 8s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5292,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 4407,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4407,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 3m 3m 3m 2p 3p 3p 4p 4p 5p 6p 4s 5s 5s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "1m",
+        "red": false,
+        "average": 5395,
+        "ukeire": 42,
+        "types": 13,
+        "shape": 74,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4957,
+        "ukeire": 35,
+        "types": 12,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 4003,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 68,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 3m 5m 4p 5p 6p 7p 7p 4s 5s 5s 6s 9s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 4420,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3991,
+        "ukeire": 31,
+        "types": 9,
+        "shape": 26,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3663,
+        "ukeire": 25,
+        "types": 8,
+        "shape": 56,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 2p 3p 4p 5p 6p 6p 7p 8p 5s 8s 9s 9s 9s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 4025,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3305,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3192,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 7m 2p 3p 4p 8p 3s 4s 5s 6s",
+    "indicator": "白",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 5281,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 4754,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 4676,
+        "ukeire": 18,
+        "types": 5,
+        "shape": 22,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 6m 4p 5p 6p 7p 7p 8p 3s 4s 5s 5s",
+    "indicator": "9s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5948,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 5238,
+        "ukeire": 39,
+        "types": 12,
+        "shape": 74,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4986,
+        "ukeire": 38,
+        "types": 11,
+        "shape": 61,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 5m 5m 5m 6m 7m 8m 8m 8m 4s 7s 7s 7s 9s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 6991,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 36,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 6466,
+        "ukeire": 36,
+        "types": 11,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 6357,
+        "ukeire": 24,
+        "types": 8,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 5p 5p 5p 7p 9p 3s 4s 5s 5s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 3403,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 3095,
+        "ukeire": 26,
+        "types": 7,
+        "shape": 15,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 3279,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 6m 7m 1p 2p 3p 7p 8p 1s 2s 3s 8s 發",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "發",
+        "red": false,
+        "average": 3165,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 3026,
+        "ukeire": 14,
+        "types": 4,
+        "shape": 43,
+        "shanten": 1
+      },
+      {
+        "tile": "8s",
+        "red": false,
+        "average": 2971,
+        "ukeire": 13,
+        "types": 4,
+        "shape": 38,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 6m 8m 8m 1p 2p 3p 3p 5p 7p 3s 4s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 8227,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 7894,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      },
+      {
+        "tile": "3m",
+        "red": false,
+        "average": 6210,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 50,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "1m 2m 2m 3m 6m 7m 8m 3p 4p 5p 6p 7s 9s 9s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 6557,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 46,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 6406,
+        "ukeire": 44,
+        "types": 13,
+        "shape": 55,
+        "shanten": 1
+      },
+      {
+        "tile": "6p",
+        "red": false,
+        "average": 6269,
+        "ukeire": 29,
+        "types": 9,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 2s 3s 4s 4s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5852,
+        "ukeire": 16,
+        "types": 5,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4061,
+        "ukeire": 41,
+        "types": 13,
+        "shape": 71,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5599,
+        "ukeire": 38,
+        "types": 12,
+        "shape": 45,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 4p 4p 5p 8p 4s 5s 6s",
+    "indicator": "6p",
+    "choices": [
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 5969,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 52,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5568,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 75,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5298,
+        "ukeire": 28,
+        "types": 9,
+        "shape": 25,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 5p 5p 5p 6p 7p 9p 3s 4s 5s 5s",
+    "indicator": "5s",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6883,
+        "ukeire": 40,
+        "types": 13,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 5714,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 4546,
+        "ukeire": 34,
+        "types": 11,
+        "shape": 59,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 4p 4p 4p 4p 5p 5p 7p 7p 6s 7s 8s 9s",
+    "indicator": "3m",
+    "choices": [
+      {
+        "tile": "4p",
+        "red": false,
+        "average": 7157,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 6785,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 6692,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 5m 6m 8m 8m 1p 2p 3p 4p 9p 3s 4s 5s 6s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 8271,
+        "ukeire": 49,
+        "types": 15,
+        "shape": 47,
+        "shanten": 1
+      },
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 7537,
+        "ukeire": 41,
+        "types": 12,
+        "shape": 39,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 7004,
+        "ukeire": 32,
+        "types": 10,
+        "shape": 28,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 3p 4p 5p 5p 7p 9p 3s 4s 5s 5s",
+    "indicator": "8m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6810,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      },
+      {
+        "tile": "5s",
+        "red": false,
+        "average": 5719,
+        "ukeire": 28,
+        "types": 8,
+        "shape": 29,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4545,
+        "ukeire": 21,
+        "types": 6,
+        "shape": 19,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 3m 3m 5m 6m 7m 3p 4p 8p 9p 4s 5s 6s",
+    "indicator": "9m",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 6237,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "2m",
+        "red": false,
+        "average": 3522,
+        "ukeire": 24,
+        "types": 7,
+        "shape": 42,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5888,
+        "ukeire": 22,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 4m 4p 5p 5p 6p 7p 9p 4s 5s 5s 5s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5365,
+        "ukeire": 29,
+        "types": 8,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 4819,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 93,
+        "shanten": 1
+      },
+      {
+        "tile": "4m",
+        "red": false,
+        "average": 4642,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 93,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "4m 4m 2p 3p 4p 5p 6p 3s 3s 4s 7s 8s 9s 東",
+    "indicator": "2p",
+    "choices": [
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 6681,
+        "ukeire": 19,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "東",
+        "red": false,
+        "average": 6438,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "4s",
+        "red": false,
+        "average": 5286,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 27,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "2m 3m 4m 2p 5p 3s 3s 6s 6s 7s 8s 9s 9s 9s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "2p",
+        "red": false,
+        "average": 4467,
+        "ukeire": 37,
+        "types": 12,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 4271,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 30,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 4166,
+        "ukeire": 27,
+        "types": 8,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 4p 4p 4p 5p 5p 7p 7p 8p 6s 7s 7s 8s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5927,
+        "ukeire": 12,
+        "types": 4,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "7s",
+        "red": false,
+        "average": 4336,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3938,
+        "ukeire": 16,
+        "types": 4,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "5m 6m 3p 4p 4p 5p 5p 5p 6p 7p 6s 7s 8s 9s",
+    "indicator": "3p",
+    "choices": [
+      {
+        "tile": "9s",
+        "red": false,
+        "average": 11202,
+        "ukeire": 33,
+        "types": 11,
+        "shape": 85,
+        "shanten": 1
+      },
+      {
+        "tile": "3p",
+        "red": false,
+        "average": 10396,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6m",
+        "red": false,
+        "average": 10218,
+        "ukeire": 14,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 7m 1p 3p 4p 5p 5p 6p 7p 8p 2s 2s 3s 4s",
+    "indicator": "東",
+    "choices": [
+      {
+        "tile": "1p",
+        "red": false,
+        "average": 5685,
+        "ukeire": 43,
+        "types": 14,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5204,
+        "ukeire": 35,
+        "types": 11,
+        "shape": 31,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 4890,
+        "ukeire": 30,
+        "types": 10,
+        "shape": 70,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 2p 3p 4p 5p 5p 6p 7p 8p 8p 2s 2s 3s 4s",
+    "indicator": "7s",
+    "choices": [
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 5543,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 5080,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 57,
+        "shanten": 1
+      },
+      {
+        "tile": "5p",
+        "red": false,
+        "average": 5325,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 4m 5m 5m 3p 4p 5p 5p 6p 8p 1s 1s 2s 3s",
+    "indicator": "1p",
+    "choices": [
+      {
+        "tile": "1s",
+        "red": false,
+        "average": 4338,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 4175,
+        "ukeire": 22,
+        "types": 7,
+        "shape": 73,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3915,
+        "ukeire": 19,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 3m 4m 5p 5p 6p 7p 9p 3s 4s 5s 6s",
+    "indicator": "發",
+    "choices": [
+      {
+        "tile": "9p",
+        "red": false,
+        "average": 5814,
+        "ukeire": 20,
+        "types": 6,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "6s",
+        "red": false,
+        "average": 5467,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "3s",
+        "red": false,
+        "average": 5444,
+        "ukeire": 17,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "3m 3m 3m 5m 7m 8m 9m 9m 9m 6p 6p 7p 7s 8s",
+    "indicator": "西",
+    "choices": [
+      {
+        "tile": "8m",
+        "red": false,
+        "average": 3610,
+        "ukeire": 12,
+        "types": 3,
+        "shape": 33,
+        "shanten": 1
+      },
+      {
+        "tile": "5m",
+        "red": false,
+        "average": 3191,
+        "ukeire": 23,
+        "types": 7,
+        "shape": 100,
+        "shanten": 1
+      },
+      {
+        "tile": "7p",
+        "red": false,
+        "average": 3389,
+        "ukeire": 15,
+        "types": 5,
+        "shape": 100,
+        "shanten": 1
+      }
+    ]
+  },
+  {
+    "notation": "7m 1p 1p 3p 4p 5p 5p 6p 7p 8p 2s 2s 3s 4s",
+    "indicator": "中",
+    "choices": [
+      {
+        "tile": "7m",
+        "red": false,
+        "average": 3768,
+        "ukeire": 43,
+        "types": 14,
+        "shape": 51,
+        "shanten": 1
+      },
+      {
+        "tile": "2s",
+        "red": false,
+        "average": 3601,
+        "ukeire": 46,
+        "types": 14,
+        "shape": 54,
+        "shanten": 1
+      },
+      {
+        "tile": "8p",
+        "red": false,
+        "average": 3578,
+        "ukeire": 37,
+        "types": 11,
+        "shape": 41,
+        "shanten": 1
+      }
+    ]
   }
 ]
