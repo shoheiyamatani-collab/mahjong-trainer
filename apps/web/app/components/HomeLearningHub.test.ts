@@ -17,7 +17,7 @@ describe("learning-first home presentation", () => {
   it("keeps the review-mode primary navigation focused on original tools", () => {
     const html = renderToStaticMarkup(createElement(HomeLearningHub));
     expect(html).toContain("計算する");
-    expect(html).not.not.toContain("<h2>Mリーグ</h2>");
+    expect(html).not.toContain("<h2>Mリーグ</h2>");
     expect(html).toContain('action="/toolbox"');
     expect(html).toContain('name="q"');
     expect(html).toContain('href="/analysis/mahjong-tool"');
