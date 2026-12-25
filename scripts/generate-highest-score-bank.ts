@@ -1,14 +1,16 @@
-/** Deterministic offline bank: `tsx scripts/generate-highest-score-bank.ts 300`. */
+/** Deterministic offline bank: `tsx scripts/generate-highest-score-bank.ts 1000`. */
 import { analyzeCheckerBeta, emptyCheckerBetaInput, emptyCounts, parseHand, sortedHandText, handProgressShanten, tileName, tileIndex, type Tile, type Counts34 } from '../packages/mahjong-core/src/index';
 import { goodShapePercent } from '../apps/web/app/analysis/mahjong-tool/beta/candidateRanks';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 const bases = ['445677m4556p5789s','345688m1234p3456s','1223678m3455p899s','456789m126667p35s','5m3333678p455678s','22266679m444457s','24556678m233678p','2333567m4589p456s','111334m7899p3666s','3m4446789p222334s','7m134556788p2234s','467778m223p23678s','5567789m115p1345s','155678m3458889p3s','55999m4557p34567s','13357899m567p678s','234m25p333667899s','5789m224455668p7s','13555m124567p123s','77m223444579p789s','455m34567p112223s','566m3455p1113334s','66m67899p1234556s','23m788p234566678s','2333m2334468p345s','44m23456p1334789s','255567888m44s777s','4m2345667p578999s','56m44455677p6789s','1235m445677p4556s','456788p23355578s','7889m789p3455899s','5677m12378p12378s','55679m234778p789s','3334m455679p3455s'];
 type Choice = { tile: Tile; red: boolean; average: number; ukeire: number; types: number; shape: number; shanten: number };
 type Question = { notation: string; indicator: Tile; choices: Choice[] };
 const bank: Question[] = [];
 const seen = new Set<string>();
-const target = Number(process.argv[2] ?? '300');
-if (!Number.isInteger(target) || target < 22 || target > 10000) throw new Error('Expected integer target from 22 to 10000');
+const target = Number(process.argv[2] ?? '1000');
+const bankPath = 'apps/web/app/trainer/highest-score/questionBank.json';
+const existing = JSON.parse(readFileSync(bankPath, 'utf8')) as Question[];
+if (!Number.isInteger(target) || target < existing.length || target > 10000) throw new Error(`Expected integer target from ${existing.length} to 10000; existing questions cannot be removed`);
 
 // Canonicalization excludes suit-permuted clones of the same concealed hand, not just exact duplicates.
 function shapeKey(hand: Counts34) {
@@ -66,5 +68,6 @@ while(bank.length<target && attempts++<limit) {
   if(addQuestion(sortedHandText(hand),indicator) && bank.length%10===0) console.log(`Generated ${bank.length}/${target}; attempts ${attempts}`);
 }
 if(bank.length!==target) throw new Error(`Only generated ${bank.length}/${target} after ${attempts} attempts`);
-writeFileSync('apps/web/app/trainer/highest-score/questionBank.json',JSON.stringify(bank,null,2)+'\n');
+if (JSON.stringify(bank.slice(0, existing.length)) !== JSON.stringify(existing)) throw new Error('Regeneration changed existing questions; no data written');
+writeFileSync(bankPath,JSON.stringify(bank,null,2)+'\n');
 console.log(`Wrote ${bank.length} unique questions.`);
