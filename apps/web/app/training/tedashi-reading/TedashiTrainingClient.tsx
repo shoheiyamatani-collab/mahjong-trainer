@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
-import { TileStrip, getTileName, tileAssetName } from "../../components/TileFigures";
+import { TileStrip, getTileName, tileAssetName, meldDisplayAssets } from "../../components/TileFigures";
 import type { HandAnalysis, QuestionStep, ReplayMeld, ReplayTile, TedashiQuestion } from "@mahjong-trainer/tenhou-analysis/types";
 import { CATEGORY_LABELS } from "@mahjong-trainer/tenhou-analysis/labels";
 import { HandSnapshotImage } from "./HandSnapshotImage";
@@ -16,7 +16,7 @@ const stage = (shanten: number) => shanten === 0 ? "テンパイ" : `${shanten}�
 const storageKey = "jongfolio:tedashi-reading:results:v1";
 
 function Hand({ tiles, melds, filename }: { tiles: ReplayTile[]; melds: ReplayMeld[]; filename: string }) {
-  const fallback = <><TileStrip tiles={assets(tiles)} />{melds.length ? <div className={styles.melds}>{melds.map((meld, index) => <div key={index}><span>{meldLabels[meld.kind]}</span><TileStrip tiles={assets(meld.tiles)} compact /></div>)}</div> : null}</>;
+  const fallback = <><TileStrip tiles={assets(tiles)} />{melds.length ? <div className={styles.melds}>{melds.map((meld, index) => <div key={index}><span>{meldLabels[meld.kind]}</span><TileStrip tiles={meldDisplayAssets(meld.kind, assets(meld.tiles))} compact /></div>)}</div> : null}</>;
   return <div className={styles.hand}><p className={styles.handCount}>手牌 {tiles.length}枚{melds.length ? ` + 副露 ${melds.length}組` : ""}</p><HandSnapshotImage tiles={tiles} melds={melds} filename={filename} fallback={fallback} /></div>;
 }
 

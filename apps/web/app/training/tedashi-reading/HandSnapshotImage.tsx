@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Download } from "lucide-react";
 import type { ReplayMeld, ReplayTile } from "@mahjong-trainer/tenhou-analysis/types";
-import { getTileName, tileAssetName } from "../../components/TileFigures";
+import { getTileName, tileAssetName, tileImagePath, meldDisplayAssets } from "../../components/TileFigures";
 import styles from "./tedashi.module.css";
 
 const meldLabels = { chi: "チー", pon: "ポン", ankan: "暗槓", daiminkan: "大明槓", kakan: "加槓" };
@@ -14,15 +14,14 @@ const tileWidth = 56;
 const tileHeight = tileWidth * 90 / 66;
 const gap = 4;
 
-function loadTile(tile: ReplayTile): Promise<HTMLImageElement> {
-  const asset = tileAssetName(tile.tile, tile.red);
+function loadTile(asset: string): Promise<HTMLImageElement> {
   const cached = tileImages.get(asset);
   if (cached) return cached;
   const result = new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () => { tileImages.delete(asset); reject(new Error(`Tile image unavailable: ${asset}`)); };
-    image.src = `/tiles/${asset}-66-90-l-emb.png`;
+    image.src = tileImagePath(asset);
   });
   tileImages.set(asset, result);
   return result;
@@ -44,7 +43,8 @@ function layout(tiles: ReplayTile[], melds: ReplayMeld[]) {
 async function renderSnapshot(tiles: ReplayTile[], melds: ReplayMeld[], key: string) {
   const cached = snapshots.get(key);
   if (cached) return cached;
-  await Promise.all([...tiles, ...melds.flatMap((meld) => meld.tiles)].map(loadTile));
+  const assets = (row: ReplayTile[]) => row.map((tile) => tileAssetName(tile.tile, tile.red));
+  await Promise.all([...assets(tiles), ...melds.flatMap((meld) => meldDisplayAssets(meld.kind, assets(meld.tiles)))].map(loadTile));
   const { groups, width, height, y } = layout(tiles, melds);
   const canvas = document.createElement("canvas");
   canvas.width = width * 2;
@@ -54,17 +54,17 @@ async function renderSnapshot(tiles: ReplayTile[], melds: ReplayMeld[], key: str
   context.scale(2, 2);
   context.fillStyle = "#f4f8f5";
   context.fillRect(0, 0, width, height);
-  const drawTiles = async (row: ReplayTile[], x: number, y: number) => {
+  const drawTiles = async (row: string[], x: number, y: number) => {
     const images = await Promise.all(row.map(loadTile));
     images.forEach((image, index) => context.drawImage(image, x + index * (tileWidth + gap), y, tileWidth, tileHeight));
   };
-  await drawTiles(tiles, padding, y);
+  await drawTiles(assets(tiles), padding, y);
   context.fillStyle = "#315343";
   context.font = "600 17px sans-serif";
   context.textBaseline = "top";
   for (const group of groups) {
     context.fillText(meldLabels[group.meld.kind], group.x, padding);
-    await drawTiles(group.meld.tiles, group.x, group.y);
+    await drawTiles(meldDisplayAssets(group.meld.kind, assets(group.meld.tiles)), group.x, group.y);
   }
   const result = canvas.toDataURL("image/png");
   if (snapshots.size >= 128) snapshots.delete(snapshots.keys().next().value!);
@@ -73,7 +73,7 @@ async function renderSnapshot(tiles: ReplayTile[], melds: ReplayMeld[], key: str
 }
 
 export function HandSnapshotImage({ tiles, melds, filename, fallback }: { tiles: ReplayTile[]; melds: ReplayMeld[]; filename: string; fallback: ReactNode }) {
-  const key = JSON.stringify(["single-row", tiles, melds]);
+  const key = JSON.stringify(["single-row-v2", tiles, melds]);
   const [image, setImage] = useState<{ key: string; src: string } | null>(null);
   const src = image?.key === key ? image.src : null;
   useEffect(() => {

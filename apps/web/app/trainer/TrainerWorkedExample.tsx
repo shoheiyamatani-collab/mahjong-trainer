@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { countsToTiles, type Counts34, type DiscardAnalysis } from "@mahjong-trainer/mahjong-core";
-import { TileStrip, getTileName, tileAssetName } from "../components/TileFigures";
+import { TileStrip, getTileName, tileAssetName, meldDisplayAssets } from "../components/TileFigures";
 import { getIishantenLesson, getTrainingScoreLesson, getUkeireLesson, getWaitLesson } from "./trainerLessonData";
 import toolStyles from "../tools/tool-learning.module.css";
 import styles from "./trainer-lessons.module.css";
@@ -90,7 +90,7 @@ function ScoreExample({ slug }: { slug: "score" | "score-hard" }) {
     <p>東場・南家（子）のロン。ドラ・一発・本場・供託はすべてなし、リーチ{first.input.riichi ? "あり" : "なし"}。{slug === "score" ? "三萬でロンした場合と、三筒でロンした場合を比べてください。" : "三索でロンした場合です。九筒のカンの公開状態だけを変えて比べてください。"}</p>
     <p>和了牌を含む{slug === "score" ? "手牌14枚" : "手牌11枚（別枠のカン4枚と合わせて15枚）"}</p>
     <LessonHand counts={first.counts} />
-    {first.input.melds?.map((meld, index) => <div key={index}><p>九筒のカン4枚</p><TileStrip tiles={meld.tiles.map((tile) => tileAssetName(tile))} compact /></div>)}
+    {first.input.melds?.map((meld, index) => <div key={index}><p>九筒の暗カン4枚</p><TileStrip tiles={meldDisplayAssets(meld.kind, meld.tiles.map((tile) => tileAssetName(tile)))} compact /></div>)}
     <details className={styles.answer}>
       <summary>役・符・支払いの違いを見る</summary>
       {examples.map((example) => <section className={styles.scoreCase} key={example.id}>

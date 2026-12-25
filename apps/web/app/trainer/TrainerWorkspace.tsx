@@ -2704,8 +2704,8 @@ function MeldTiles({ meld }: { meld: HandScoreMeld }) {
   return (
     <div className={`meldTiles ${meld.kind}`}>
       {meld.tiles.map((tile, index) =>
-        meld.kind === "ankan" && (index === 1 || index === 2) ? (
-          <span aria-label="伏せ牌" className="faceDownTile" key={`${tile}-${index}`} />
+        meld.kind === "ankan" && (index === 0 || index === 3) ? (
+          <span role="img" aria-label="伏せ牌" className="faceDownTile" key={`${tile}-${index}`} />
         ) : index === sidewaysIndex ? (
           <span className="sidewaysMeldTile" key={`${tile}-${index}`}>
             <TileImage tile={tile} />

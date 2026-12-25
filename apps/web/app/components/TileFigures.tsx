@@ -26,6 +26,7 @@ export type TileFigure = {
 };
 
 const tileNames: Record<string, string> = {
+  back: "伏せ牌",
   man1: "一萬",
   man2: "二萬",
   man3: "三萬",
@@ -141,11 +142,22 @@ export function tileAssetName(tile: string, red = false): string {
   return ({ 東: "ji1", 南: "ji2", 西: "ji3", 北: "ji4", 發: "ji5", 白: "ji6", 中: "ji7" } as Record<string, string>)[tile] ?? tile;
 }
 
+export function tileImagePath(asset: string): string {
+  return asset === "back" ? "/tiles/back.svg" : `/tiles/${asset}-66-90-l-emb.png`;
+}
+
+/** Display only. Never mutate the four tiles used for scoring. Keep a red five visible if present. */
+export function meldDisplayAssets(kind: string | undefined, assets: readonly string[]): string[] {
+  if (kind !== "ankan" || assets.length !== 4) return [...assets];
+  const ordered = [...assets].sort((a, b) => Number(b.startsWith("aka")) - Number(a.startsWith("aka")));
+  return ["back", ordered[0]!, ordered[1]!, "back"];
+}
+
 export function TileStrip({ tiles, compact = false }: { tiles: string[]; compact?: boolean }) {
   return (
     <div className={compact ? "articleTileStrip compact" : "articleTileStrip"} aria-label={tiles.map(getTileName).join("、")}>
       {tiles.map((tile, index) => (
-        <img key={`${tile}-${index}`} src={`/tiles/${tile}-66-90-l-emb.png`} alt={getTileName(tile)} />
+        <img key={`${tile}-${index}`} src={tileImagePath(tile)} alt={getTileName(tile)} />
       ))}
     </div>
   );
