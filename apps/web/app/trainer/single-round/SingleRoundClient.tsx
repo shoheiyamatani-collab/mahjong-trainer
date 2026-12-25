@@ -26,13 +26,14 @@ function CandidateValue({candidate,trend}:{candidate:Candidate;trend?:ValueTrend
 }
 function CandidateRow({candidate, selected, speed, grade, trend}: {candidate:Candidate; selected:boolean; speed:boolean; grade:DiscardGrade; trend?:ValueTrend}) {
   return <div className={styles.compareRow} data-selected={selected || undefined} data-best={speed || undefined} data-candidate-grade={grade} data-candidate-id={candidate.id}>
+    {selected&&<span className={styles.selectedRowLabel}>あなたの打牌</span>}
     <div className={styles.rowTile}><GradeMark grade={grade}/><Picture id={candidate.id}/><span className={styles.rowRole}>{selected ? "選択" : ""}</span></div>
     <strong>{shantenLabel(candidate.shanten)}</strong><span>{candidate.ukeire.length}種 <b>{candidate.ukeireCount}牌</b></span><span>{candidate.dora}枚</span><span><CandidateValue candidate={candidate} trend={trend}/></span>
   </div>;
 }
 const averageLabel=(c:Candidate)=>c.averagePoints==null?"未算出":`${Math.round(c.averagePoints).toLocaleString("ja-JP")}点`;
-function ComparePick({candidate,label,grade,trend}:{candidate:Candidate;label:string;grade:DiscardGrade;trend?:ValueTrend}) {
-  return <div className={styles.pickCard} data-candidate-grade={grade}><div className={styles.pickHeading}><span>{label}</span><GradeMark grade={grade}/></div><div className={styles.picked}><Picture id={candidate.id}/><strong>{name(candidate.id)}</strong></div>
+function ComparePick({candidate,label,grade,trend,selected=false}:{candidate:Candidate;label:string;grade:DiscardGrade;trend?:ValueTrend;selected?:boolean}) {
+  return <div className={styles.pickCard} data-candidate-grade={grade} data-selected={selected||undefined}><div className={styles.pickHeading}><span>{label}</span><GradeMark grade={grade}/></div><div className={styles.picked}><Picture id={candidate.id}/><strong>{name(candidate.id)}</strong></div>
     <dl><div><dt>シャンテン</dt><dd>{shantenLabel(candidate.shanten)}</dd></div><div><dt>受け入れ</dt><dd>{candidate.ukeire.length}種 {candidate.ukeireCount}牌</dd></div><div><dt>保有ドラ</dt><dd>{candidate.dora}枚</dd></div><div><dt>{trend?"打点傾向":"平均打点"}</dt><dd><CandidateValue candidate={candidate} trend={trend}/></dd></div></dl></div>;
 }
 function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}) {
@@ -49,7 +50,7 @@ function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}
       <div className={styles.gradeBadge} data-grade={grade}><strong>{GRADE_SYMBOL[grade]}</strong><span>{grade==="good"?"良い打牌":grade==="near"?"比較したい打牌":"改善したい打牌"}</span></div>
       <h2>第{record.drawIndex+1}巡の打牌</h2>
       <p className={styles.gradeReason}>{record.feedback.reason}</p>
-      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade} trend={trendForCandidate(trends,record.selected)}/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)} trend={trendForCandidate(trends,record.feedback.recommended)}/>}</div>
+      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade} selected trend={trendForCandidate(trends,record.selected)}/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)} trend={trendForCandidate(trends,record.feedback.recommended)}/>}</div>
       {record.selected.ukeire.length > 0 && <div className={styles.waitLine}><span>{record.selected.shanten===0 ? "和了牌" : "有効牌"}</span><div>{record.selected.ukeire.map(e=><span key={e.tile}><TypePicture tile={e.tile}/><small>{e.remaining}</small></span>)}</div></div>}
     </div>
     <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>{trends.size===record.candidates.length?"打点傾向":trends.size?"打点・傾向":"平均打点"}</span></div>
