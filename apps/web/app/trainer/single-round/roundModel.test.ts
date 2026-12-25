@@ -1,13 +1,15 @@
+import roundBank from "./roundBank.json";
 import { describe,it,expect } from "vitest";
-import { analyzeHandProgress, handProgressShanten, tileIndex, type Tile } from "@mahjong-trainer/mahjong-core";
-import { advanceDraw, candidateAnalysis, checkerHref, countTiles, currentDraw, currentHand, dealFor, finalizeDiscard, isRed, kind, MAX_DRAWS, startRound, totalDora, type RoundState } from "./roundModel";
+import { analyzeCheckerBeta, emptyCheckerBetaInput, emptyCounts, analyzeHandProgress, handProgressShanten, tileIndex, type Tile } from "@mahjong-trainer/mahjong-core";
+import { advanceDraw, candidateAnalysis, checkerHref, countTiles, currentDraw, currentHand, dealFor, generateRoundDeal, canonicalStartingHand, ROUND_BANK_SIZE, nextRoundNumber, evaluateCandidateValues, gradeDiscard, finalizeDiscard, isRed, kind, MAX_DRAWS, startRound, totalDora, type RoundState, type Candidate } from "./roundModel";
 
 function own(id:number[], property:number[]) {
   return id.every(x=>property.includes(x));
 }
 describe("single-round training model",()=>{
   it("makes a deterministic physical 136-tile deal with 3 red fives, 18 fixed draws and 2–4 shanten",()=>{
-    for(let seed=1;seed<=100;seed++){
+    expect(ROUND_BANK_SIZE).toBe(10);const signatures=new Set<string>(),indicators=new Set<Tile>(),shantens:Record<number,number>={};
+    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++){
       const d=dealFor(seed);
       expect(d).toEqual(dealFor(seed));
       const all=[...d.concealed,d.indicator,...d.draws,...d.hidden];
@@ -17,10 +19,33 @@ describe("single-round training model",()=>{
       expect(all.filter(isRed).map(kind).sort()).toEqual(["5m","5p","5s"]);
       expect(d.concealed).toHaveLength(13);
       expect(d.draws).toHaveLength(MAX_DRAWS);
-      const s=handProgressShanten(countTiles(d.concealed));
+      const generated=generateRoundDeal(roundBank[seed-1]!.sourceSeed);expect(d.concealed).toEqual(generated.concealed);expect(d.draws).toEqual(generated.draws);expect(d.indicator).toBe(generated.indicator);
+      signatures.add(canonicalStartingHand(d.concealed));indicators.add(kind(d.indicator));
+      const s=handProgressShanten(countTiles(d.concealed));shantens[s]=(shantens[s]??0)+1;
       expect(s).toBeGreaterThanOrEqual(2);expect(s).toBeLessThanOrEqual(4);
     }
-    expect(dealFor(1)).not.toEqual(dealFor(2));
+    expect(signatures.size).toBe(10);expect(indicators.size).toBe(10);expect(Object.keys(shantens)).toEqual(["2","3","4"]);console.log("BANK",shantens);
+    expect(nextRoundNumber(10)).toBe(1);expect(nextRoundNumber(1)).toBe(2);expect(()=>dealFor(11)).toThrow();expect(dealFor(1)).not.toEqual(dealFor(2));
+  });
+  it("provides both wins and exhaustion under repeatable pace-only play, without adapting draws",{timeout:120000},()=>{
+    let wins=0,exhausted=0,scoredTradeoffs=0,scoredDominations=0;
+    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++){
+      let state=startRound(seed), original=state.deal.draws.slice();
+      while(state.phase==="choose"){
+        const chosen=candidateAnalysis(state)[0]!;
+        const review=finalizeDiscard(state,chosen.id);const record=review.records.at(-1)!;
+        for(const choice of record.candidates){const f=gradeDiscard(choice,record.candidates),r=f.recommended;
+          if(choice.shanten!==r.shanten||choice.averagePoints==null||r.averagePoints==null)continue;
+          if(f.grade==="near"&&(choice.ukeireCount-r.ukeireCount)*(choice.averagePoints-r.averagePoints)<0)scoredTradeoffs++;
+          if(f.grade==="poor"&&choice.ukeireCount<=r.ukeireCount&&choice.averagePoints<=r.averagePoints)scoredDominations++;
+        }
+        state=advanceDraw(review);
+        expect(state.deal.draws).toEqual(original);
+      }
+      if(state.phase==="won")wins++;else if(state.phase==="exhausted")exhausted++;
+    }
+    console.log("PACE AUDIT",{wins,exhausted,scoredTradeoffs,scoredDominations});
+    expect(wins).toBeGreaterThan(0);expect(exhausted).toBeGreaterThan(0);expect(wins+exhausted).toBe(10);expect(scoredTradeoffs).toBeGreaterThan(0);expect(scoredDominations).toBeGreaterThan(0);
   });
   it("never changes the fixed draw sequence, conserves physical identities through 18 draws, rejects wrong-phase actions",()=>{
     let s=startRound(2);
@@ -73,11 +98,11 @@ describe("single-round training model",()=>{
     expect(new Set([...selected.concealed,...selected.river,selected.deal.indicator]).size).toBe(15);
   });
   it("represents ordinary and red fives separately and translates discarding either as an actual copy",()=>{
-    const s=startRound(19);
+    const s=startRound(1);
     // Find a deterministic deal where both copies exist, test all rows for distinct keys.
     let found=false;
-    for(let seed=19;seed<200;seed++){
-      const t=seed===19?s:startRound(seed);
+    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++){
+      const t=seed===1?s:startRound(seed);
       const rows=candidateAnalysis(t);
       const pair=rows.find(c=>c.red&&rows.some(r=>r.tile===c.tile&&!r.red));
       if(!pair)continue;
@@ -127,5 +152,42 @@ describe("single-round training model",()=>{
     expect(won.win?.score.payments.map(x=>x.points).sort()).toEqual([2000,4000]);
     expect(won.win?.yaku.some(x=>x.name==="門前清自摸和"||x.name.includes("ツモ"))).toBe(true);
     expect(()=>finalizeDiscard(won,winning)).toThrow();
+  });
+});
+describe("three-level discard feedback",()=>{
+  const row=(id:number,shanten:number,ukeireCount:number,dora:number,averagePoints?:number):Candidate=>({id,tile:kind(id),red:isRed(id),shanten,ukeireCount,ukeire:[],dora,averagePoints});
+  const fastest=row(1,1,22,1,5500), equal=row(5,1,22,1,5500);
+  it("accepts equivalent efficient choices without requiring identical discard",()=>{
+    expect(gradeDiscard(fastest,[fastest,equal]).grade).toBe("good");
+    expect(gradeDiscard(equal,[fastest,equal]).grade).toBe("good");
+  });
+  it("shows both directions of a speed/value tradeoff as triangle",()=>{
+    const value=row(9,1,15,2,9000);
+    expect(gradeDiscard(fastest,[fastest,value])).toMatchObject({grade:"near",recommended:value});
+    expect(gradeDiscard(value,[fastest,value])).toMatchObject({grade:"near",recommended:fastest});
+    expect(gradeDiscard(row(13,2,30,3),[fastest,row(13,2,30,3)]).grade).toBe("near");
+  });
+  it("marks clear dominated speed/score or equivalent speed/lower score as poor",()=>{
+    for(const bad of [row(9,1,12,0,4000),row(9,1,22,0,4000)]) expect(gradeDiscard(bad,[fastest,bad])).toMatchObject({grade:"poor",recommended:fastest});
+    const near=row(9,1,21,1,5200);expect(gradeDiscard(near,[fastest,near]).grade).toBe("near");
+  });
+  it("keeps unknown-score tradeoffs conservative and flags only major visible speed loss or same-type red discard",()=>{
+    const base=row(1,3,30,1),retained=row(5,3,15,2),poor=row(9,3,12,1);
+    expect(gradeDiscard(retained,[base,retained]).grade).toBe("near");
+    expect(gradeDiscard(poor,[base,poor]).grade).toBe("poor");
+    const red=row(16,2,20,0),regular=row(17,2,20,1);expect(gradeDiscard(red,[red,regular])).toMatchObject({grade:"poor",recommended:regular});
+  });
+  it("uses beta actual conditional dama scores only after discard, with exact physical known tiles",()=>{
+    const used=new Set<number>();const physical=(t:Tile)=>{const id=[1,2,3,0].map(n=>tileIndex(t)*4+n).find(x=>!used.has(x))!;used.add(id);return id;};
+    const concealed=(["1m","2m","3m","4m","5m","1p","2p","3p","5p","5p","1s","2s","3s"] as Tile[]).map(physical),indicator=physical("4m"),draw=physical("東");
+    const remain=Array.from({length:136},(_,i)=>i).filter(i=>!used.has(i));
+    const state:RoundState={deal:{seed:1,concealed,indicator,draws:[draw,...remain.slice(0,17)],hidden:remain.slice(17)},concealed,river:[],drawIndex:0,phase:"choose",records:[],win:null};
+    const rows=candidateAnalysis(state);expect(rows.every(c=>c.averagePoints===undefined)).toBe(true);
+    const valued=evaluateCandidateValues(state,rows);const hand=currentHand(state);
+    const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),indicators:countTiles([indicator]),roundWind:"東",seatWind:"南",draws:17,estimateUra:false,redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:emptyCounts(),indicators:countTiles([indicator],true)}});
+    for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoDama??null:c.shanten===1?b.oneShanten?.withRedDamaAverage??null:null);}
+    expect(valued.some(c=>c.shanten===0&&c.averagePoints!=null)).toBe(true);
+    expect(valued.some(c=>c.shanten===1&&c.averagePoints!=null)).toBe(true);
+    const r=finalizeDiscard(state,draw).records[0]!;expect(r.feedback.grade).toBeDefined();expect(r.selected.averagePoints).not.toBeNull();
   });
 });

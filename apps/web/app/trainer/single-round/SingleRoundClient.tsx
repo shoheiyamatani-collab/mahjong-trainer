@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { analyzeHandProgress, doraFromIndicator, type Tile } from "@mahjong-trainer/mahjong-core";
 import { getTileName, tileAssetName, tileImagePath } from "../../components/TileFigures";
-import { advanceDraw, checkerHref, countTiles, currentDraw, currentHand, finalizeDiscard, isRed, kind, MAX_DRAWS, speedStatus, startRound, totalDora, type Candidate, type PhysicalTile, type TurnRecord } from "./roundModel";
+import { advanceDraw, checkerHref, countTiles, currentDraw, currentHand, finalizeDiscard, isRed, kind, MAX_DRAWS, ROUND_BANK_SIZE, nextRoundNumber, GRADE_SYMBOL, startRound, totalDora, type Candidate, type PhysicalTile, type TurnRecord } from "./roundModel";
 import styles from "./singleRound.module.css";
 
 const name = (id:PhysicalTile) => getTileName(tileAssetName(kind(id),isRed(id)));
@@ -18,35 +18,40 @@ function TypePicture({tile}: {tile:Tile}) {
 function CandidateRow({candidate, selected, speed}: {candidate:Candidate; selected:boolean; speed:boolean}) {
   return <div className={styles.compareRow} data-selected={selected || undefined} data-best={speed || undefined}>
     <div className={styles.rowTile}><Picture id={candidate.id}/><span>{selected ? "選択" : speed ? "速度" : ""}</span></div>
-    <strong>{shantenLabel(candidate.shanten)}</strong><span>{candidate.ukeire.length}種 <b>{candidate.ukeireCount}枚</b></span><span>{candidate.dora}枚</span>
+    <strong>{shantenLabel(candidate.shanten)}</strong><span>{candidate.ukeire.length}種 <b>{candidate.ukeireCount}牌</b></span><span>{candidate.dora}枚</span><span>{averageLabel(candidate)}</span>
   </div>;
+}
+const averageLabel=(c:Candidate)=>c.averagePoints==null?"未算出":`${Math.round(c.averagePoints).toLocaleString("ja-JP")}点`;
+function ComparePick({candidate,label}:{candidate:Candidate;label:string}) {
+  return <div className={styles.pickCard}><span>{label}</span><div className={styles.picked}><Picture id={candidate.id}/><strong>{name(candidate.id)}</strong></div>
+    <dl><div><dt>シャンテン</dt><dd>{shantenLabel(candidate.shanten)}</dd></div><div><dt>受け入れ</dt><dd>{candidate.ukeire.length}種 {candidate.ukeireCount}牌</dd></div><div><dt>保有ドラ</dt><dd>{candidate.dora}枚</dd></div><div><dt>平均打点</dt><dd>{averageLabel(candidate)}</dd></div></dl></div>;
 }
 function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}) {
   const best=(c:Candidate)=>c.shanten===record.bestShanten && c.ukeireCount===record.bestUkeire;
   const same=(c:Candidate)=>c.tile===record.selected.tile && c.red===record.selected.red;
   const rows = record.candidates.slice(0,3);
   if (!rows.some(same)) rows.push(record.selected);
+  if (!rows.some(c=>c.tile===record.feedback.recommended.tile&&c.red===record.feedback.recommended.red)) rows.push(record.feedback.recommended);
+  const grade=record.feedback.grade;
   return <section className={styles.review} aria-label="打牌比較" aria-live="polite">
     <div className={styles.reviewLead}>
-      <div className={styles.badge}>{speedStatus(record)}</div>
+      <div className={styles.gradeBadge} data-grade={grade}><strong>{GRADE_SYMBOL[grade]}</strong><span>{grade==="good"?"良い打牌":grade==="near"?"比較したい打牌":"改善したい打牌"}</span></div>
       <h2>第{record.drawIndex+1}巡の打牌</h2>
-      <div className={styles.metrics}>
-        <div><span>選んだ打牌</span><div className={styles.picked}><Picture id={record.selected.id}/><strong>{name(record.selected.id)}</strong></div></div>
-        <div><span>打牌後</span><strong>{shantenLabel(record.selected.shanten)}</strong><small>残り受け入れ {record.selected.ukeireCount}枚</small></div>
-        <div><span>速度面の最大</span><strong>{shantenLabel(record.bestShanten)}</strong><small>{record.bestUkeire}枚</small></div>
-      </div>
+      <p className={styles.gradeReason}>{record.feedback.reason}</p>
+      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌"/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較"/>}</div>
       {record.selected.ukeire.length > 0 && <div className={styles.waitLine}><span>{record.selected.shanten===0 ? "和了牌" : "有効牌"}</span><div>{record.selected.ukeire.map(e=><span key={e.tile}><TypePicture tile={e.tile}/><small>{e.remaining}</small></span>)}</div></div>}
     </div>
-    <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span></div>
+    <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>平均打点</span></div>
     <div>{rows.map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)}/>)}</div>
     {record.candidates.length>rows.length && <details className={styles.details}><summary>ほかの打牌候補を比較</summary>{record.candidates.filter(c=>!rows.some(r=>r.tile===c.tile&&r.red===c.red)).map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)}/>)}</details>}
-    <p className={styles.hint}>速度面の比較です。ドラや手役を残す別の打牌も選択肢になります。受け入れは手牌・自分の河・ドラ表示牌を除いた、見えていない牌の枚数です。</p>
+    <p className={styles.hint}>平均打点：門前ツモ（リーチ・裏ドラなし）の条件付き平均。2シャンテン以上は未算出。</p>
     <Link className={styles.link} href={checkerHref(record,indicator)} target="_blank" rel="noopener">この打牌を牌理チェッカー改で比較 ↗</Link>
   </section>;
 }
 
 export function SingleRoundClient() {
   const [state,setState] = useState(()=>startRound(1));
+  const [roundNumber,setRoundNumber] = useState("1");
   const [selected,setSelected] = useState<PhysicalTile | null>(null);
   const hand = currentHand(state);
   const latest = state.records[state.records.length-1];
@@ -55,11 +60,10 @@ export function SingleRoundClient() {
   const hasChoice=state.phase==="choose";
   const activeProgress=analyzeHandProgress(countTiles(hand),0,countTiles([...hand,...state.river,state.deal.indicator]));
   const choices=[...new Map(hand.map(id=>[kind(id)+String(isRed(id)),id])).values()];
-  const bestCount=state.records.filter(r=>r.selected.shanten===r.bestShanten && r.selected.ukeireCount===r.bestUkeire).length;
-  const minShantenCount=state.records.filter(r=>r.selected.shanten===r.bestShanten).length;
+  const grades=["good","near","poor"] as const;
   const next=()=>{setState(s=>advanceDraw(s));setSelected(null)};
   function reset(same:boolean) {
-    setState(s=>startRound(same ? s.deal.seed : s.deal.seed+1));setSelected(null);
+    const n=same?state.deal.seed:nextRoundNumber(state.deal.seed);setState(startRound(n));setRoundNumber(String(n));setSelected(null);
   }
   function discard() {
     if(selected===null) return;
@@ -67,7 +71,7 @@ export function SingleRoundClient() {
   }
   return <div className={styles.workspace}>
     <section className={styles.tableCard} aria-label="一局練習">
-      <div className={styles.tableHeader}><div><p className={styles.kicker}>ROUND {String(state.deal.seed).padStart(2,"0")}</p><h2>{state.phase==="won" ? "ツモ和了" : state.phase==="exhausted" ? "練習終了" : `第${state.drawIndex+1}巡`}</h2></div>
+      <div className={styles.tableHeader}><div><p className={styles.kicker}>ROUND {String(state.deal.seed).padStart(4,"0")+" / "+ROUND_BANK_SIZE}</p><h2>{state.phase==="won" ? "ツモ和了" : state.phase==="exhausted" ? "練習終了" : `第${state.drawIndex+1}巡`}</h2></div>
         <div className={styles.turnMeter}><span>残りツモ</span><b>{MAX_DRAWS-state.drawIndex-1}<small> 回</small></b></div></div>
       <div className={styles.track} aria-label={`18回のツモ中${state.drawIndex+1}回`}>{Array.from({length:MAX_DRAWS},(_,i)=><span key={i} data-active={i<=state.drawIndex || undefined}/>)}</div>
       <div className={styles.tags}><span>東場・南家</span><span>門前ツモ</span><span>赤あり</span><span>一人練習</span></div>
@@ -100,16 +104,13 @@ export function SingleRoundClient() {
         {state.win ? <><strong className={styles.points}>{state.win.score.totalPoints.toLocaleString("ja-JP")}<small> 点</small></strong>
           <div className={styles.tags}>{state.win.yaku.map((y,i)=><span key={i}>{y.name}{y.isYakuman?"":` ${y.han}翻`}</span>)}</div><p>{state.win.score.fu==null ? state.win.score.limitLabel : `${state.win.score.han}翻 ${state.win.score.fu}符`}・{state.win.score.payments.map(p=>p.label+" "+p.points.toLocaleString("ja-JP")+"点").join(" / ")}</p></>:<p>{shantenLabel(activeProgress.shanten)}で終了。実戦の流局時の点棒移動は計算しません。</p>}
       </div>
-      <div className={styles.metrics}>
-        <div><span>打牌回数</span><strong>{state.records.length}回</strong></div>
-        <div><span>最小向聴を維持</span><strong>{minShantenCount}/{state.records.length}</strong></div>
-        <div><span>受け入れ最大</span><strong>{bestCount}/{state.records.length}</strong></div>
-      </div>
-      <p className={styles.hint}>最大受け入れを選んだ回数は速度の目安です。打点や手役の選択を否定する評価ではありません。</p>
+      <div className={styles.metrics}>{grades.map(grade=><div key={grade} data-grade={grade}><span>{grade==="good"?"良い打牌":grade==="near"?"比較したい打牌":"改善したい打牌"}</span><strong>{GRADE_SYMBOL[grade]} {state.records.filter(r=>r.feedback.grade===grade).length}回</strong></div>)}</div>
+      <p className={styles.hint}>一打ごとの評価は、速度と見える価値の比較です。結果だけで判断しません。</p>
       {state.records.length>0 && <details className={styles.details}><summary>この局の打牌を振り返る</summary>
-        <ol className={styles.history}>{state.records.map(r=><li key={r.drawIndex}><span>{r.drawIndex+1}巡</span><Picture id={r.selected.id}/><span>{shantenLabel(r.selected.shanten)}・{r.selected.ukeireCount}枚</span><Link href={checkerHref(r,state.deal.indicator)} target="_blank" rel="noopener">比較 ↗</Link></li>)}</ol></details>}
+        <ol className={styles.history}>{state.records.map(r=><li key={r.drawIndex}><span>{r.drawIndex+1}巡 {GRADE_SYMBOL[r.feedback.grade]}</span><Picture id={r.selected.id}/><span>{shantenLabel(r.selected.shanten)}・{r.selected.ukeireCount}枚</span><Link href={checkerHref(r,state.deal.indicator)} target="_blank" rel="noopener">比較 ↗</Link></li>)}</ol></details>}
       <div className={styles.resetButtons}><button type="button" className={styles.secondary} onClick={()=>reset(true)}>同じ牌順で再挑戦</button><button type="button" className={styles.primary} onClick={()=>reset(false)}>別の局へ →</button></div>
     </section>}
+    <details className={styles.utility}><summary>10局から局番号を選ぶ</summary><div className={styles.chooseControls}><label htmlFor="round-bank-select">局番号（1〜{ROUND_BANK_SIZE}）<input id="round-bank-select" type="number" min={1} max={ROUND_BANK_SIZE} value={roundNumber} onChange={e=>setRoundNumber(e.target.value)}/></label><button type="button" className={styles.secondary} disabled={!Number.isInteger(Number(roundNumber))||Number(roundNumber)<1||Number(roundNumber)>ROUND_BANK_SIZE} onClick={()=>{setState(startRound(Number(roundNumber)));setSelected(null)}}>この局を始める</button></div><p>選び直すと途中の記録はリセットされます。同じ局番号なら配牌とツモ順は同じです。</p></details>
     {!done && <details className={styles.utility}><summary>この局をやり直す</summary><p>途中の記録をリセットします。同じ局ではツモの順番も変わりません。</p><div className={styles.resetButtons}><button type="button" className={styles.secondary} onClick={()=>reset(true)}>同じ牌順で再挑戦</button><button type="button" className={styles.secondary} onClick={()=>reset(false)}>別の局へ</button></div></details>}
   </div>;
 }
