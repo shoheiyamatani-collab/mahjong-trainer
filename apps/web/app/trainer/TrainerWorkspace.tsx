@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpenCheck, CircleHelp, Flame, TableProperties } from "lucide-react";
 import { HandInputStrip } from "../components/HandInputStrip";
+import { tileImagePath } from "../components/TileFigures";
 import { AnalysisToolPreviews } from "../analysis/mahjong-tool/AnalysisToolPreviews";
 import { CHECKER_SAMPLE_HAND, SCORE_SAMPLE_HAND, scoreLearningExamples } from "../tools/toolLearningExamples";
 import { trainerScoreExamples } from "./trainerScoreExamples";
@@ -2705,7 +2706,7 @@ function MeldTiles({ meld }: { meld: HandScoreMeld }) {
     <div className={`meldTiles ${meld.kind}`}>
       {meld.tiles.map((tile, index) =>
         meld.kind === "ankan" && (index === 0 || index === 3) ? (
-          <span role="img" aria-label="伏せ牌" className="faceDownTile" key={`${tile}-${index}`} />
+          <img src={tileImagePath("back")} alt="伏せ牌" className="faceDownTile" key={`${tile}-${index}`} />
         ) : index === sidewaysIndex ? (
           <span className="sidewaysMeldTile" key={`${tile}-${index}`}>
             <TileImage tile={tile} />
