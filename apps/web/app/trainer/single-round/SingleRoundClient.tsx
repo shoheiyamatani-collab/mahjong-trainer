@@ -45,12 +45,14 @@ function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}
   if (!rows.some(c=>c.tile===record.feedback.recommended.tile&&c.red===record.feedback.recommended.red)) rows.push(record.feedback.recommended);
   const grade=record.feedback.grade;
   const gradeOf=(c:Candidate):DiscardGrade=>same(c)?grade:gradeDiscard(c,record.candidates).grade;
+  const visibleGood=record.candidates.find(c=>gradeOf(c)==="good");
+  if(visibleGood&&!rows.some(c=>c.tile===visibleGood.tile&&c.red===visibleGood.red))rows.push(visibleGood);
   return <section className={styles.review} aria-label="打牌比較" aria-live="polite">
     <div className={styles.reviewLead}>
       <div className={styles.gradeBadge} data-grade={grade}><strong>{GRADE_SYMBOL[grade]}</strong><span>{grade==="good"?"良い打牌":grade==="near"?"比較したい打牌":"改善したい打牌"}</span></div>
       <h2>第{record.drawIndex+1}巡の打牌</h2>
       <p className={styles.gradeReason}>{record.feedback.reason}</p>
-      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade} selected trend={trendForCandidate(trends,record.selected)}/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)} trend={trendForCandidate(trends,record.feedback.recommended)}/>}</div>
+      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade} selected trend={trendForCandidate(trends,record.selected)}/>{(grade!=="good"||!same(record.feedback.recommended))&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)} trend={trendForCandidate(trends,record.feedback.recommended)}/>}</div>
       {record.selected.ukeire.length > 0 && <div className={styles.waitLine}><span>{record.selected.shanten===0 ? "和了牌" : "有効牌"}</span><div>{record.selected.ukeire.map(e=><span key={e.tile}><TypePicture tile={e.tile}/><small>{e.remaining}</small></span>)}</div></div>}
     </div>
     <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>{record.candidates.every(c=>c.shanten>=2)?"打点傾向":trends.size?"打点・傾向":"平均打点"}</span></div>

@@ -150,7 +150,7 @@ const comparable=(a:Candidate,b:Candidate)=>a.shanten===b.shanten&&a.averagePoin
 const significantValue=(a:Candidate,b:Candidate)=>comparable(a,b)&&a.averagePoints!-b.averagePoints!>=Math.max(1000,b.averagePoints!*.2);
 const sameTile=(a:Candidate,b:Candidate)=>a.tile===b.tile && a.red===b.red;
 /** Conservative educational grade, not a fully modeled optimal match decision. */
-export function gradeDiscard(selected: Candidate, candidates: Candidate[]): DiscardFeedback {
+export function baseDiscardGrade(selected: Candidate, candidates: Candidate[]): DiscardFeedback {
   const speed=[...candidates].sort((a,b)=>a.shanten-b.shanten||b.ukeireCount-a.ukeireCount||b.dora-a.dora||(b.averagePoints??0)-(a.averagePoints??0)||a.id-b.id);
   const best=speed[0]!;
   const normalTwin=selected.red?speed.find(c=>c.tile===selected.tile&&!c.red):undefined;
@@ -169,6 +169,21 @@ export function gradeDiscard(selected: Candidate, candidates: Candidate[]): Disc
   if(valueAdvantage) return result("near",`受け入れ${loss}牌差、打点・ドラに優位`);
   if(!comparable(best,selected)&&loss>=6&&loss/Math.max(1,best.ukeireCount)>=.35&&best.dora>=selected.dora) return result("poor",`受け入れ${loss}牌減・保有ドラに優位なし`);
   return result("near",`同シャンテンで受け入れ${loss}牌差`);
+}
+/** Keep at least one defensible benchmark in every legal candidate set.
+ * Never promote a poor choice: only an otherwise plausible, speed-leading alternative.
+ * The original score tradeoff and recommendation remain visible. */
+export function gradeDiscard(selected: Candidate, candidates: Candidate[]): DiscardFeedback {
+  const original=baseDiscardGrade(selected,candidates);
+  if(original.grade!=="near")return original;
+  const evaluated=candidates.map(candidate=>({candidate,feedback:baseDiscardGrade(candidate,candidates)}));
+  if(evaluated.some(x=>x.feedback.grade==="good"))return original;
+  const compareReference=(a:Candidate,b:Candidate)=>a.shanten-b.shanten||b.ukeireCount-a.ukeireCount||
+    Math.round(b.averagePoints??-1)-Math.round(a.averagePoints??-1)||b.dora-a.dora;
+  const reference=evaluated.filter(x=>x.feedback.grade==="near").map(x=>x.candidate).sort((a,b)=>compareReference(a,b)||a.id-b.id)[0];
+  // Equally good visible metrics share the benchmark; arbitrary tile identity must not decide a grade.
+  if(!reference||compareReference(selected,reference)!==0)return original;
+  return {...original,grade:"good",reason:"速度優先の基準打牌。打点差も比較"};
 }
 export function finalizeDiscard(state: RoundState, id: PhysicalTile): RoundState {
   if (state.phase !== "choose") throw Error("打牌できる状態ではありません。");

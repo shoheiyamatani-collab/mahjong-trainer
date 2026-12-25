@@ -1,7 +1,7 @@
 import roundBank from "./roundBank.json";
 import { describe,it,expect } from "vitest";
 import { analyzeCheckerBeta, emptyCheckerBetaInput, emptyCounts, analyzeHandProgress, handProgressShanten, tileIndex, type Tile } from "@mahjong-trainer/mahjong-core";
-import { advanceDraw, candidateAnalysis, checkerHref, countTiles, currentDraw, currentHand, dealFor, generateRoundDeal, canonicalStartingHand, ROUND_BANK_SIZE, nextRoundNumber, evaluateCandidateValues, gradeDiscard, finalizeDiscard, isRed, kind, MAX_DRAWS, startRound, totalDora, type RoundState, type Candidate } from "./roundModel";
+import { advanceDraw, candidateAnalysis, checkerHref, countTiles, currentDraw, currentHand, dealFor, generateRoundDeal, canonicalStartingHand, ROUND_BANK_SIZE, nextRoundNumber, evaluateCandidateValues, baseDiscardGrade, gradeDiscard, finalizeDiscard, isRed, kind, MAX_DRAWS, startRound, totalDora, type RoundState, type Candidate } from "./roundModel";
 
 function own(id:number[], property:number[]) {
   return id.every(x=>property.includes(x));
@@ -46,6 +46,30 @@ describe("single-round training model",()=>{
     }
     console.log("PACE AUDIT",{wins,exhausted,scoredTradeoffs,scoredDominations});
     expect(wins).toBeGreaterThan(0);expect(exhausted).toBeGreaterThan(0);expect(wins+exhausted).toBe(10);expect(scoredTradeoffs).toBeGreaterThan(0);expect(scoredDominations).toBeGreaterThan(0);
+  });
+  it("guarantees a circle without changing existing circles or poor classifications across diverse legal routes",{timeout:180000},()=>{
+    let turns=0,promotions=0,checks=0,random=0x3ec28b9d,firstFallback:null|{seed:number;policy:number;turn:number;steps:number[];selected:number}=null;
+    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++) for(let policy=0;policy<4;policy++){
+      let state=startRound(seed);const steps:number[]=[];
+      while(state.phase==="choose"){
+        const raw=candidateAnalysis(state),hand=currentHand(state);random=(Math.imul(random,1664525)+1013904223)>>>0;
+        const chosen=policy===0?raw[0]!.id:policy===1?currentDraw(state):policy===2?hand[random%hand.length]!:raw.at(-1)!.id;
+        const result=finalizeDiscard(state,chosen),record=result.records.at(-1)!;
+        const before=record.candidates.map(c=>baseDiscardGrade(c,record.candidates)),after=record.candidates.map(c=>gradeDiscard(c,record.candidates));
+        const originalGood=before.some(x=>x.grade==="good"),circles=after.filter(x=>x.grade==="good");expect(circles.length).toBeGreaterThan(0);
+        if(originalGood)expect(after.map(x=>x.grade)).toEqual(before.map(x=>x.grade));
+        else{
+          const i=after.findIndex(x=>x.grade==="good");expect(before[i]!.grade).toBe("near");promotions++;
+          after.forEach((g,j)=>{if(g.grade==="good"){expect(before[j]!.grade).toBe("near");expect(record.candidates[j]!.shanten).toBe(record.candidates[i]!.shanten);expect(record.candidates[j]!.ukeireCount).toBe(record.candidates[i]!.ukeireCount);expect(Math.round(record.candidates[j]!.averagePoints??-1)).toBe(Math.round(record.candidates[i]!.averagePoints??-1));expect(record.candidates[j]!.dora).toBe(record.candidates[i]!.dora);}});
+          const promoted=record.candidates[i]!;const eligible=record.candidates.filter((_,j)=>before[j]!.grade==="near");expect(promoted.shanten).toBe(Math.min(...eligible.map(c=>c.shanten)));expect(promoted.ukeireCount).toBe(Math.max(...eligible.filter(c=>c.shanten===promoted.shanten).map(c=>c.ukeireCount)));
+          if(!firstFallback)firstFallback={seed,policy,turn:record.drawIndex+1,steps:[...steps,hand.indexOf(promoted.id)],selected:promoted.id};
+        }
+        before.forEach((g,i)=>{if(g.grade==="poor")expect(after[i]!.grade).toBe("poor");checks++;});
+        const representative=record.candidates.find(c=>c.tile===record.selected.tile&&c.red===record.selected.red)!;expect(record.feedback.grade).toBe(gradeDiscard(representative,record.candidates).grade);
+        steps.push(hand.indexOf(chosen));state=advanceDraw(result);turns++;
+      }
+    }
+    expect(turns).toBeGreaterThan(600);expect(promotions).toBeGreaterThan(0);expect(checks).toBeGreaterThan(6000);console.log("GRADE INVARIANT",{turns,promotions,checks,firstFallback});
   });
   it("never changes the fixed draw sequence, conserves physical identities through 18 draws, rejects wrong-phase actions",()=>{
     let s=startRound(2);
@@ -163,9 +187,24 @@ describe("three-level discard feedback",()=>{
   });
   it("shows both directions of a speed/value tradeoff as triangle",()=>{
     const value=row(9,1,15,2,9000);
-    expect(gradeDiscard(fastest,[fastest,value])).toMatchObject({grade:"near",recommended:value});
+    expect(baseDiscardGrade(fastest,[fastest,value])).toMatchObject({grade:"near",recommended:value});
+    expect(gradeDiscard(fastest,[fastest,value])).toMatchObject({grade:"good",recommended:value});
     expect(gradeDiscard(value,[fastest,value])).toMatchObject({grade:"near",recommended:fastest});
     expect(gradeDiscard(row(13,2,30,3),[fastest,row(13,2,30,3)]).grade).toBe("near");
+  });
+  it("adds only one speed benchmark when all plausible answers would be triangles, retaining the opposing option",()=>{
+    const value=row(9,1,15,2,9000),sameSpeedLower=row(13,1,22,1,5300),poor=row(21,1,12,0,4000);
+    const rows=[sameSpeedLower,value,poor,fastest];
+    expect(rows.every(c=>baseDiscardGrade(c,rows).grade!=="good")).toBe(true);
+    expect(rows.filter(c=>gradeDiscard(c,rows).grade==="good")).toEqual([fastest]);
+    expect(gradeDiscard(fastest,rows)).toMatchObject({grade:"good",recommended:value});
+    expect(gradeDiscard(value,rows).grade).toBe("near");expect(gradeDiscard(poor,rows).grade).toBe("poor");
+  });
+  it("keeps a speed benchmark when only retained dora are known, and preserves existing circles/ties",()=>{
+    const faster=row(1,3,30,1),value=row(5,3,18,2);expect(baseDiscardGrade(faster,[faster,value]).grade).toBe("near");
+    expect(gradeDiscard(faster,[faster,value])).toMatchObject({grade:"good",recommended:value});expect(gradeDiscard(value,[faster,value]).grade).toBe("near");
+    const higher=row(9,1,15,2,9000);expect(gradeDiscard(fastest,[fastest,equal,higher]).grade).toBe("good");expect(gradeDiscard(equal,[fastest,equal,higher]).grade).toBe("good");expect(gradeDiscard(higher,[fastest,equal,higher]).grade).toBe("near");
+    expect(gradeDiscard(equal,[fastest,equal]).grade).toBe("good");expect(gradeDiscard(fastest,[fastest,equal]).grade).toBe("good");
   });
   it("marks clear dominated speed/score or equivalent speed/lower score as poor",()=>{
     for(const bad of [row(9,1,12,0,4000),row(9,1,22,0,4000)]) expect(gradeDiscard(bad,[fastest,bad])).toMatchObject({grade:"poor",recommended:fastest});
