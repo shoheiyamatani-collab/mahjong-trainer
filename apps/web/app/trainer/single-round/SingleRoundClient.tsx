@@ -4,7 +4,7 @@ import Link from "next/link";
 import { analyzeHandProgress, doraFromIndicator, type Tile } from "@mahjong-trainer/mahjong-core";
 import { getTileName, tileAssetName, tileImagePath } from "../../components/TileFigures";
 import { advanceDraw, checkerHref, countTiles, currentDraw, currentHand, finalizeDiscard, isRed, kind, MAX_DRAWS, ROUND_BANK_SIZE, nextRoundNumber, GRADE_SYMBOL, gradeDiscard, startRound, totalDora, type Candidate, type DiscardGrade, type PhysicalTile, type TurnRecord } from "./roundModel";
-import { trendsForRound, trendForCandidate, trendCompactRole, trendReason, TREND_LABEL, type ValueTrend } from "./roundValueTrend";
+import { trendsForRound, trendForCandidate, trendReason, TREND_LABEL, type ValueTrend } from "./roundValueTrend";
 import styles from "./singleRound.module.css";
 
 const name = (id:PhysicalTile) => getTileName(tileAssetName(kind(id),isRed(id)));
@@ -22,7 +22,7 @@ function GradeMark({grade}:{grade:DiscardGrade}) {
 }
 function CandidateValue({candidate,trend}:{candidate:Candidate;trend?:ValueTrend}) {
   if(!trend)return <>{averageLabel(candidate)}</>;
-  return <span className={styles.trendValue} data-trend={trend.direction} title={trendReason(trend)} aria-label={`打点傾向 ${TREND_LABEL[trend.direction]}、${trendReason(trend)}`}><strong>{TREND_LABEL[trend.direction]}</strong><small>{trendCompactRole(trend)}</small></span>;
+  return <span className={styles.trendValue} data-trend={trend.direction} title={trendReason(trend)} aria-label={`打点傾向 ${TREND_LABEL[trend.direction]}、${trendReason(trend)}`}><strong>{TREND_LABEL[trend.direction]}</strong></span>;
 }
 function CandidateRow({candidate, selected, speed, grade, trend}: {candidate:Candidate; selected:boolean; speed:boolean; grade:DiscardGrade; trend?:ValueTrend}) {
   return <div className={styles.compareRow} data-selected={selected || undefined} data-best={speed || undefined} data-candidate-grade={grade} data-candidate-id={candidate.id}>
@@ -55,7 +55,7 @@ function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}
     <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>{trends.size===record.candidates.length?"打点傾向":trends.size?"打点・傾向":"平均打点"}</span></div>
     <div>{rows.map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)} trend={trendForCandidate(trends,c)}/>)}</div>
     {record.candidates.length>rows.length && <details className={styles.details}><summary>ほかの打牌候補を比較</summary>{record.candidates.filter(c=>!rows.some(r=>r.tile===c.tile&&r.red===c.red)).map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)} trend={trendForCandidate(trends,c)}/>)}</details>}
-    <p className={styles.hint}>平均打点：門前ツモ（リーチ・裏ドラなし）の条件付き平均。2向聴以上の打点傾向は同向聴間のドラ・手役距離（+0/+1）の相対目安で、役成立や点数を保証しません。</p>
+    <p className={styles.hint}>平均打点：門前ツモ（リーチ・裏ドラなし）の条件付き平均。2向聴以上の打点傾向は同向聴内のドラ・手役距離の目安です。点数は未算出です。</p>
     <Link className={styles.link} href={checkerHref(record,indicator)} target="_blank" rel="noopener">この打牌を牌理チェッカー改で比較 ↗</Link>
   </section>;
 }
