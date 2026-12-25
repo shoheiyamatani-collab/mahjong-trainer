@@ -1,8 +1,10 @@
 import { SUITS, type Suit } from "./tiles";
 
+import extendedBank from "./sevenShapeExtendedBank.json";
+
 export type SevenShapeCategory = "三枚使い0個" | "三枚使い1個" | "三枚使い2個" | "四枚使い1個";
 export type SevenShapeDifficulty = "basic" | "standard" | "hard";
-export type SevenShapeMode = "basic" | "all";
+export type SevenShapeMode = "basic" | "all" | "extended";
 
 export interface SevenShapePattern {
   id: number;
@@ -200,8 +202,11 @@ export const SEVEN_SHAPE_PATTERNS: SevenShapePattern[] = [
   }
 ];
 
+export const EXTENDED_SEVEN_SHAPE_PATTERNS: SevenShapePattern[] = [...SEVEN_SHAPE_PATTERNS, ...(extendedBank as SevenShapePattern[])];
+
 export function getSevenShapePatterns(mode: SevenShapeMode = "basic"): SevenShapePattern[] {
   if (mode === "basic") return SEVEN_SHAPE_PATTERNS.filter((pattern) => pattern.id <= 16);
+  if (mode === "extended") return EXTENDED_SEVEN_SHAPE_PATTERNS.slice();
   return SEVEN_SHAPE_PATTERNS.slice();
 }
 
@@ -269,8 +274,8 @@ export function validateSevenShapePattern(pattern: SevenShapePattern): void {
   if (calculated.join(",") !== normalizeRanks(pattern.waits).join(",")) {
     throw new Error(`Seven-shape pattern ${pattern.id} has invalid waits.`);
   }
-  if (pattern.id < 1 || pattern.id > 19) {
-    throw new Error("Seven-shape pattern id must be between 1 and 19.");
+  if (pattern.id < 1 || pattern.id > EXTENDED_SEVEN_SHAPE_PATTERNS.length) {
+    throw new Error("Unknown seven-shape pattern id.");
   }
 }
 
@@ -371,4 +376,11 @@ function normalizeRanks(ranks: number[]): number[] {
 
 function randomSuit(rng: () => number): Suit {
   return SUITS[Math.floor(rng() * SUITS.length)]!;
+}
+
+/** Numbered extended course keeps the original 19-pattern course intact. */
+export function buildSevenShapeTrainingQuestion(patternId: number, suit: Suit = randomSuit(Math.random)): SevenShapeQuestion {
+  const pattern = EXTENDED_SEVEN_SHAPE_PATTERNS.find((candidate) => candidate.id === patternId);
+  if (!pattern) throw new Error(`Seven-shape pattern ${patternId} was not found.`);
+  return toQuestion(pattern, pattern.tiles, pattern.waits, suit);
 }

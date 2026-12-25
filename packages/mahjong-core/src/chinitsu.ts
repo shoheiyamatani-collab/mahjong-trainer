@@ -1,6 +1,9 @@
 import { normalShanten } from "./shanten";
 import { SUITS, type Counts34, type Suit, type Tile, tileName } from "./tiles";
 
+import trainingBank from "./chinitsuTrainingBank.json";
+
+export const CHINITSU_TRAINING_BANK_SIZE = trainingBank.length;
 export type ChinitsuCounts = number[];
 export type ChinitsuSuit = Suit;
 
@@ -189,4 +192,23 @@ function normalizeRanks(ranks: number[]): number[] {
 
 function sumChinitsuCounts(counts: ChinitsuCounts): number {
   return counts.reduce((sum, count) => sum + count, 0);
+}
+
+/** A stratified bank of 1,000 mathematically verified hands. Suit changes do not add to its count. */
+export function generateVettedChinitsuQuestion(
+  rng: () => number = Math.random,
+  suit: ChinitsuSuit = randomChinitsuSuit(rng),
+  recentHands: string[] = []
+): ChinitsuWaitQuestion {
+  const recent = new Set(recentHands);
+  const available = trainingBank.filter((entry) => !recent.has(entry.hand));
+  const pool = available.length ? available : trainingBank;
+  const entry = pool[Math.floor(rng() * pool.length)]!;
+  const counts = parseChinitsuHand(entry.hand, 13);
+  return {
+    counts,
+    suit,
+    waits: entry.waits.slice(),
+    remainingTiles: remainingTilesForChinitsuWaits(counts, entry.waits)
+  };
 }

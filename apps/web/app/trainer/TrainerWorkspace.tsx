@@ -22,9 +22,10 @@ import {
   addTile,
   analyzeDiscards,
   bestDiscardsForReview,
-  beginnerIishantenProblems,
+  beginnerIishantenTrainingProblems,
   buildBeginnerIishantenQuestion,
   buildSevenShapeQuestion,
+  buildSevenShapeTrainingQuestion,
   chinitsuHandKey,
   chinitsuTile,
   chinitsuTiles,
@@ -36,13 +37,16 @@ import {
   evaluateChinitsuWaitAnswer,
   evaluateSevenShapeAnswer,
   evaluateUkeireMaxAnswer,
-  generateChinitsuWaitQuestion,
+  generateVettedChinitsuQuestion,
+  CHINITSU_TRAINING_BANK_SIZE,
+  UKEIRE_TRAINING_BANK_SIZE,
+  generateVettedUkeireMaxQuestion,
   generateHardUkeireMaxQuestion,
   generateSevenShapeQuestion,
   nextChinitsuSuit,
   parseHand,
   parseBeginnerIishantenTile,
-  SEVEN_SHAPE_PATTERNS,
+  getSevenShapePatterns,
   normalShanten,
   removeTile,
   sevenShapeQuestionKey,
@@ -1262,15 +1266,15 @@ function UkeireMaxMode() {
     setCorrectCount(nextCorrectCount);
     setMistakes(nextMistakes);
 
+    const recent = [...recentQuestionKeys, ukeireQuestionKey(question)].slice(-(UKEIRE_TRAINING_BANK_SIZE - 1));
+    setRecentQuestionKeys(recent);
     if (nextAnsweredCount >= PRACTICE_SESSION_SIZE) {
       setShowResult(true);
       setReviewIndex(null);
       return;
     }
 
-    const recent = [...recentQuestionKeys, ukeireQuestionKey(question)].slice(-12);
     setQuestion(generateUkeireQuestion(recent));
-    setRecentQuestionKeys(recent);
     setSelected([]);
     setChecked(false);
   }
@@ -1311,6 +1315,7 @@ function UkeireMaxMode() {
           <h2>🔥 受け入れMAX星人何切る</h2>
           <Link className="toolInlineHelpLink" href="/trainer/ukeire-max/help"><CircleHelp aria-hidden="true" />遊び方</Link>
         </div>
+        <p className="modeLead">検証済み {UKEIRE_TRAINING_BANK_SIZE} 問</p>
         <ProblemTileStrip counts={question.counts} selected={selectedSet} onTileClick={toggle} />
         <div className="actions">
           <button disabled={selected.length === 0} onClick={() => setChecked(true)} type="button">決定</button>
@@ -1349,13 +1354,7 @@ function UkeireMaxMode() {
 }
 
 function generateUkeireQuestion(recentKeys: string[]): UkeireMaxQuestion {
-  let fallback = generateHardUkeireMaxQuestion();
-  for (let attempt = 0; attempt < 24; attempt += 1) {
-    const question = generateHardUkeireMaxQuestion();
-    if (!recentKeys.includes(ukeireQuestionKey(question))) return question;
-    fallback = question;
-  }
-  return fallback;
+  return generateVettedUkeireMaxQuestion(Math.random, recentKeys);
 }
 
 function ukeireQuestionKey(question: UkeireMaxQuestion): string {
@@ -1459,9 +1458,18 @@ function BeginnerIishantenMode() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<Tile | null>(null);
   const [checked, setChecked] = useState(false);
-  const problem = beginnerIishantenProblems[questionIndex]!;
+  const problem = beginnerIishantenTrainingProblems[questionIndex]!;
   const question = useMemo(() => buildBeginnerIishantenQuestion(problem), [problem]);
   const correctTile = useMemo(() => parseBeginnerIishantenTile(problem.answer), [problem]);
+  // The old hand-authored seven retain their stored choice order; only their
+  // displayed answer slot is varied, so A is not always correct in the first lessons.
+  const choices = useMemo(() => {
+    if (questionIndex >= 7) return question.choices;
+    const answer = question.choices.find((choice) => choice.isAnswer)!;
+    const ordered = question.choices.filter((choice) => !choice.isAnswer);
+    ordered.splice([0, 2, 1, 0, 1, 2, 0][questionIndex]!, 0, answer);
+    return ordered;
+  }, [question, questionIndex]);
   const selectedResult = selected ? question.choices.find((choice) => choice.discard === selected) ?? null : null;
   const isCorrect = checked && selected === correctTile;
 
@@ -1475,7 +1483,7 @@ function BeginnerIishantenMode() {
       setChecked(true);
       return;
     }
-    setQuestionIndex((current) => (current + 1) % beginnerIishantenProblems.length);
+    setQuestionIndex((current) => (current + 1) % beginnerIishantenTrainingProblems.length);
     setSelected(null);
     setChecked(false);
   }
@@ -1485,7 +1493,7 @@ function BeginnerIishantenMode() {
       <section className="panel handPanel learningPanel">
         <div className="panelHeader">
           <h2>🔰 イーシャンテン何切る</h2>
-          <span>{questionIndex + 1} / {beginnerIishantenProblems.length}</span>
+          <span>{questionIndex + 1} / {beginnerIishantenTrainingProblems.length}</span>
         </div>
         <div className="questionCard">
           <div className="smallLabel">問題</div>
@@ -1500,7 +1508,7 @@ function BeginnerIishantenMode() {
           <h2>打牌選択</h2>
         </div>
         <div className="beginnerChoiceGrid">
-          {question.choices.map((choice) => (
+          {choices.map((choice) => (
             <button
               className={selected === choice.discard ? "tileButton selected" : "tileButton"}
               disabled={checked}
@@ -1551,7 +1559,7 @@ function BeginnerIishantenMode() {
         </div>
         {checked ? (
           <div className="beginnerComparisonList">
-            {question.choices.map((choice) => {
+            {choices.map((choice) => {
               const isAnswer = choice.discard === correctTile;
               const isSelected = selectedResult?.discard === choice.discard;
               return (
@@ -1583,7 +1591,7 @@ function BeginnerIishantenMode() {
 }
 
 function ChinitsuMode() {
-  const [question, setQuestion] = useState<ChinitsuWaitQuestion>(() => generateChinitsuWaitQuestion(Math.random, "m"));
+  const [question, setQuestion] = useState<ChinitsuWaitQuestion>(() => generateVettedChinitsuQuestion(createSeededRandom(20261225), "m"));
   const [selected, setSelected] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
   const [recentKeys, setRecentKeys] = useState<string[]>([]);
@@ -1600,8 +1608,8 @@ function ChinitsuMode() {
   }
 
   function moveToNextQuestion() {
-    const recent = [...recentKeys, chinitsuHandKey(question.counts)].slice(-80);
-    const next = generateChinitsuWaitQuestion(Math.random, nextChinitsuSuit(question.suit), recent);
+    const recent = [...recentKeys, chinitsuHandKey(question.counts)].slice(-(CHINITSU_TRAINING_BANK_SIZE - 1));
+    const next = generateVettedChinitsuQuestion(Math.random, nextChinitsuSuit(question.suit), recent);
     setRecentKeys(recent);
     setQuestion(next);
     setSelected([]);
@@ -1609,7 +1617,7 @@ function ChinitsuMode() {
   }
 
   function resetSession() {
-    setQuestion(generateChinitsuWaitQuestion(Math.random, nextChinitsuSuit(question.suit), recentKeys));
+    setQuestion(generateVettedChinitsuQuestion(Math.random, nextChinitsuSuit(question.suit), recentKeys));
     setSelected([]);
     setChecked(false);
     setAnsweredCount(0);
@@ -1630,6 +1638,7 @@ function ChinitsuMode() {
     setMistakes(nextMistakes);
 
     if (nextAnsweredCount >= PRACTICE_SESSION_SIZE) {
+      setRecentKeys([...recentKeys, chinitsuHandKey(question.counts)].slice(-(CHINITSU_TRAINING_BANK_SIZE - 1)));
       setShowResult(true);
       setReviewIndex(null);
       return;
@@ -1673,6 +1682,7 @@ function ChinitsuMode() {
       <section className="panel handPanel">
         <div className="panelHeader">
           <h2>清一色待ち当て特訓</h2>
+          <span>全 {CHINITSU_TRAINING_BANK_SIZE} 問</span>
         </div>
         <TileStrip tiles={chinitsuTiles(question.counts, question.suit)} />
       </section>
@@ -1756,12 +1766,14 @@ function SevenShapeTrainingMode() {
   const [courseFinished, setCourseFinished] = useState(false);
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const isCorrect = checked ? evaluateSevenShapeAnswer(question.waits, selected) : false;
-  const isAllCourse = trainingMode === "all";
-  const hardPatternCount = SEVEN_SHAPE_PATTERNS.filter((pattern) => pattern.difficulty === "hard").length;
+  const isAllCourse = trainingMode !== "basic";
+  const coursePatterns = getSevenShapePatterns(trainingMode);
+  const courseSize = coursePatterns.length;
+  const hardPatternCount = coursePatterns.filter((pattern) => pattern.difficulty === "hard").length;
   const hardMistakeCount = courseMistakes.filter((mistake) => mistake.question.difficulty === "hard").length;
 
   function changeTrainingMode(nextMode: SevenShapeMode) {
-    const next = nextMode === "all" ? buildSevenShapeQuestion(1) : generateSevenShapeQuestion("basic");
+    const next = nextMode !== "basic" ? buildSevenShapeTrainingQuestion(1) : generateSevenShapeQuestion("basic");
     setTrainingMode(nextMode);
     setQuestion(next);
     setSelected([]);
@@ -1781,8 +1793,8 @@ function SevenShapeTrainingMode() {
 
   function nextQuestion() {
     if (isAllCourse) {
-      const nextPatternId = Math.min(question.patternId + 1, 19);
-      setQuestion(buildSevenShapeQuestion(nextPatternId));
+      const nextPatternId = Math.min(question.patternId + 1, courseSize);
+      setQuestion(buildSevenShapeTrainingQuestion(nextPatternId));
       setSelected([]);
       setChecked(false);
       setShowHint(false);
@@ -1806,7 +1818,7 @@ function SevenShapeTrainingMode() {
       if (!correct) {
         setCourseMistakes((current) => [...current, { question, selected: [...selected] }]);
       }
-      if (question.patternId === 19) {
+      if (question.patternId === courseSize) {
         setCourseFinished(true);
       }
     }
@@ -1836,14 +1848,15 @@ function SevenShapeTrainingMode() {
             mistake={mistake}
             index={index}
             total={courseMistakes.length}
+            courseSize={courseSize}
             onNext={() => setReviewIndex((current) => (current == null ? 0 : Math.min(current + 1, courseMistakes.length - 1)))}
             onPrevious={() => setReviewIndex((current) => (current == null ? 0 : Math.max(current - 1, 0)))}
           />
         )}
         reviewIndex={reviewIndex}
-        totalCount={19}
-        resultDescription={`全19パターン終了です。難問は ${hardPatternCount - hardMistakeCount} / ${hardPatternCount} 問正解でした。間違えた問題は答えと解説を表示した状態で確認できます。`}
-        resetLabel="もう一度19問"
+        totalCount={courseSize}
+        resultDescription={`全${courseSize}パターン終了です。難問は ${hardPatternCount - hardMistakeCount} / ${hardPatternCount} 問正解でした。間違えた問題は答えと解説を表示した状態で確認できます。`}
+        resetLabel={`もう一度${courseSize}問`}
       />
     );
   }
@@ -1853,19 +1866,21 @@ function SevenShapeTrainingMode() {
       <section className="panel handPanel learningPanel">
         <div className="panelHeader">
           <h2>🔰 7枚形トレーニング</h2>
-          {isAllCourse ? <span>{question.patternId} / 19</span> : null}
+          {isAllCourse ? <span>{question.patternId} / {courseSize}</span> : null}
         </div>
         <p className="modeLead">メンチン・多面待ちの基礎になる7枚形を覚える練習です</p>
-        <SegmentPair
-          leftLabel="基本モード"
-          rightLabel="全19パターン"
-          rightActive={trainingMode === "all"}
-          onLeft={() => changeTrainingMode("basic")}
-          onRight={() => changeTrainingMode("all")}
-        />
+        <div className="scoreSegments" role="group" aria-label="7枚形のモード" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+          {([
+            { mode: "basic", label: "基本モード" },
+            { mode: "all", label: "全19パターン" },
+            { mode: "extended", label: "応用47形" }
+          ] as const).map(({ mode, label }) => (
+            <button key={mode} type="button" className={trainingMode === mode ? "scoreSegment active" : "scoreSegment"} aria-pressed={trainingMode === mode} onClick={() => changeTrainingMode(mode)}>{label}</button>
+          ))}
+        </div>
         {isAllCourse ? (
           <div className="questionMeta singleMeta">
-            <Stat label="問題番号" value={`${question.patternId}/19`} />
+            <Stat label="問題番号" value={`${question.patternId}/${courseSize}`} />
           </div>
         ) : null}
         <TileStrip tiles={question.tiles.map((rank) => chinitsuTile(rank, question.suit))} />
@@ -1926,12 +1941,14 @@ function SevenShapeMistakeReview({
   mistake,
   index,
   total,
+  courseSize,
   onNext,
   onPrevious
 }: {
   mistake: SevenShapePracticeMistake;
   index: number;
   total: number;
+  courseSize: number;
   onNext: () => void;
   onPrevious: () => void;
 }) {
@@ -1941,7 +1958,7 @@ function SevenShapeMistakeReview({
         <h2>間違えた問題 {index + 1} / {total}</h2>
       </div>
       <div className="questionMeta singleMeta">
-        <Stat label="問題番号" value={`${mistake.question.patternId}/19`} />
+        <Stat label="問題番号" value={`${mistake.question.patternId}/${courseSize}`} />
         <Stat label="難度" value={mistake.question.difficulty} />
       </div>
       <div className="answerDetail compactAnswerDetail">
