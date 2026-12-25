@@ -17,7 +17,7 @@ describe("learning-first home presentation", () => {
   it("keeps the review-mode primary navigation focused on original tools", () => {
     const html = renderToStaticMarkup(createElement(HomeLearningHub));
     expect(html).toContain("計算する");
-    expect(html).not.toContain("<h2>Mリーグ</h2>");
+    expect(html).not.not.toContain("<h2>Mリーグ</h2>");
     expect(html).toContain('action="/toolbox"');
     expect(html).toContain('name="q"');
     expect(html).toContain('href="/analysis/mahjong-tool"');
@@ -31,13 +31,13 @@ describe("learning-first home presentation", () => {
     expect(related).toContain('href="/tools/help"');
   });
 
-  it("restores M League and video discovery without changing their URLs", () => {
+  it("keeps M League discovery hidden while restoring video discovery", () => {
     reviewState.mode = false;
-    expect(renderToStaticMarkup(createElement(HomeLearningHub))).toContain("<h2>Mリーグ</h2>");
+    expect(renderToStaticMarkup(createElement(HomeLearningHub))).not.toContain("<h2>Mリーグ</h2>");
     const related = renderToStaticMarkup(createElement(HomeLearningPaths));
     expect(related).toContain("学びを広げる");
     expect(related).toContain("<h3>動画で学ぶ</h3>");
-    expect(related).toContain("<h3>Mリーグ</h3>");
+    expect(related).not.toContain("<h3>Mリーグ</h3>");
     expect(related).toContain('href="/learn/guides"');
   });
 

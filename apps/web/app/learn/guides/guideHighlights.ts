@@ -2,6 +2,11 @@ import type { ArticleEmphasis } from "../../components/ArticleHighlights";
 
 // Author-selected phrases; keep article text and emphasis separate.
 export const guideArticleEmphasis: Record<string, ArticleEmphasis[]> = {
+  "beta-score-vs-ukeire": [
+    { text: "いずれも一向聴を維持する候補だけを比べます", tone: "caution" },
+    { text: "平均打点は780点高く、良形率も16ポイント上がります", tone: "key" },
+    { text: "5索切りがバランスのよい選択肢の一つです", tone: "key" }
+  ],
   "combo-theory": [
     { text: "32コンボは32%を意味しません", tone: "caution" },
     { text: "他家の河を本人のフリテンとして使ってはいけません", tone: "caution" },
