@@ -138,7 +138,7 @@ export function evaluateCandidateValues(state: RoundState, candidates: Candidate
   if (!candidates.some(c=>c.shanten<=1)) return candidates;
   const hand=currentHand(state), river=state.river, indicators=[state.deal.indicator];
   const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),river:countTiles(river),indicators:countTiles(indicators),
-    roundWind:"東",seatWind:"南",draws:Math.max(0,MAX_DRAWS-state.drawIndex-1),estimateUra:false,
+    roundWind:"東",seatWind:"南",draws:Math.max(0,MAX_DRAWS-state.drawIndex-1),estimateUra:true,
     redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:countTiles(river,true),indicators:countTiles(indicators,true)}});
   return candidates.map(c=>{const b=beta.find(x=>x.discard===c.tile && Boolean(x.discardRed)===c.red);
     return {...c,averagePoints:c.shanten===0?b?.redAverages?.withRed.tsumoDama??null:c.shanten===1?b?.oneShanten?.withRedDamaAverage??null:null};});

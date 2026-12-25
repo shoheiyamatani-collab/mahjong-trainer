@@ -184,7 +184,7 @@ describe("three-level discard feedback",()=>{
     const state:RoundState={deal:{seed:1,concealed,indicator,draws:[draw,...remain.slice(0,17)],hidden:remain.slice(17)},concealed,river:[],drawIndex:0,phase:"choose",records:[],win:null};
     const rows=candidateAnalysis(state);expect(rows.every(c=>c.averagePoints===undefined)).toBe(true);
     const valued=evaluateCandidateValues(state,rows);const hand=currentHand(state);
-    const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),indicators:countTiles([indicator]),roundWind:"東",seatWind:"南",draws:17,estimateUra:false,redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:emptyCounts(),indicators:countTiles([indicator],true)}});
+    const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),indicators:countTiles([indicator]),roundWind:"東",seatWind:"南",draws:17,estimateUra:true,redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:emptyCounts(),indicators:countTiles([indicator],true)}});
     for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoDama??null:c.shanten===1?b.oneShanten?.withRedDamaAverage??null:null);}
     expect(valued.some(c=>c.shanten===0&&c.averagePoints!=null)).toBe(true);
     expect(valued.some(c=>c.shanten===1&&c.averagePoints!=null)).toBe(true);
