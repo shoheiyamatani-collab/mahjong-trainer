@@ -6,6 +6,7 @@ export type ToolTone = "analysis" | "learning" | "efficiency" | "waits" | "scori
 export type ToolCatalogItem = { id: string; title: string; href: string; description: string; category: string; tone: ToolTone; level: string; training: boolean; keywords: string[]; screenshot?: ToolPreviewScreenshot; badge?: "NEW" };
 export const trainingTone = { 牌効率: "efficiency", 待ち: "waits", 点数計算: "scoring", 実戦判断: "decisions" } as const;
 const keywords: Record<string, string[]> = {
+  "single-round": ["一局", "一人麻雀", "手作り", "ツモ", "何切る", "受け入れ", "ドラ"],
   "skill-diagnosis": ["実力診断", "麻雀診断", "レーダーチャート", "牌効率", "打点", "待ち", "点数計算"],
   "highest-score": ["最高打点", "平均打点", "何切る", "イーシャンテン", "受け入れ", "ドラ"],
   "combo-theory": ["コンボ", "危険牌", "守備", "スジ", "カベ", "フリテン", "組み合わせ", "シミュレーター"],
@@ -23,7 +24,7 @@ export function getToolCatalog(includeTedashi = false): ToolCatalogItem[] {
   const trainers: ToolCatalogItem[] = [...trainerDefinitions, ...standaloneTrainerDefinitions].map(item => ({
     id: item.slug, title: item.title, href: `/trainer/${item.slug}`, category: item.category, tone: trainingTone[item.category], level: item.level, training: true,
     description: trainerPresentation[item.slug]?.summary ?? item.description, keywords: keywords[item.slug] ?? [],
-    badge: item.slug === "highest-score" ? "NEW" as const : undefined, screenshot: { ...item.screenshot, crop: trainerPresentation[item.slug]?.crop }
+    badge: ["highest-score", "single-round", "skill-diagnosis"].includes(item.slug) ? "NEW" as const : undefined, screenshot: { ...item.screenshot, crop: trainerPresentation[item.slug]?.crop }
   }));
   return [
     { id: "checker", title: "牌理チェッカー", href: "/analysis/mahjong-tool", description: "切る牌ごとのシャンテン数・受け入れ枚数・良形率を比較。", category: "解析・計算", tone: "analysis", level: "初級〜上級", training: false, keywords: ["牌理", "牌効率", "何切る", "有効牌", "受け入れ", "良形率"], screenshot: { src: "/tool-screenshots/analysis-checker.jpg", alt: "牌理チェッカーの打牌比較", width: 1217, height: 420, crop: { x: 8, y: 52, width: 350, height: 220 } } },

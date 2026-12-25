@@ -23,6 +23,15 @@ describe("shared tool catalog", () => {
       expect(existsSync(fileURLToPath(new URL(`..${item.href}/page.tsx`, import.meta.url))), item.href).toBe(true);
     }
   });
+  it("lists both new trainers with searchable titles, accessible cards and NEW badges", () => {
+    for (const [id, title] of [["single-round", "一局何切る"], ["skill-diagnosis", "麻雀実力診断"]]) {
+      const item = items.find(entry => entry.id === id)!;
+      expect(item).toMatchObject({ title, href: `/trainer/${id}`, training: true, badge: "NEW" });
+      expect(filterTools(items, title)).toContain(item);
+      expect(existsSync(fileURLToPath(new URL(`../../public${item.screenshot!.src}`, import.meta.url)))).toBe(true);
+      expect(renderToStaticMarkup(React.createElement(ToolCard, { item }))).toContain('data-new="true"');
+    }
+  });
   it("shows both checker editions and distinguishes the beta in analysis search", () => {
     const entries = filterTools(items, "牌理チェッカー", "analysis");
     expect(entries.map(item => item.id)).toEqual(["checker", "checker-beta"]);
