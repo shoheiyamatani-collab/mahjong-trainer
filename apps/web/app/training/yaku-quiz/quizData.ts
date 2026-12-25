@@ -1,4 +1,5 @@
 import type { HandScoreInput } from "@mahjong-trainer/mahjong-core";
+import quizAdditions from "./quizAdditions.json";
 
 export type YakuQuizQuestion = {
   id: string;
@@ -12,9 +13,10 @@ export type YakuQuizQuestion = {
   condition: Pick<HandScoreInput, "winningTile" | "winMethod" | "riichi">;
   choiceFeedback: Record<string, string>;
   relatedRuleHref: string;
+  oracleYaku?: [string, number][];
 };
 
-export const yakuQuizQuestions: YakuQuizQuestion[] = [
+export const yakuQuizLegacyQuestions: YakuQuizQuestion[] = [
   {
     id: "reach",
     title: "門前テンパイからリーチしてアガった手",
@@ -149,4 +151,9 @@ export const yakuQuizQuestions: YakuQuizQuestion[] = [
     choiceFeedback: { "混一色": "字牌を含まず萬子だけなので、混一色ではなく清一色です。", "七対子": "7種類を2枚ずつ持つ形ではありません。数牌の種類と、アガリ形を分けて確認します。" },
     relatedRuleHref: "/rules/chinitsu"
   }
+];
+
+export const yakuQuizQuestions: YakuQuizQuestion[] = [
+  ...yakuQuizLegacyQuestions,
+  ...quizAdditions as unknown as YakuQuizQuestion[]
 ];

@@ -16,7 +16,7 @@ export default function YakuQuizPage() {
       <PageHero
         eyebrow="Yaku Quiz"
         title="役判定クイズ"
-        description="牌姿を見て、どの役が成立しているかを選ぶ練習です。基本役11問を解きながら、間違えた役だけをすぐ復習できます。"
+        description={`牌姿を見て、どの役が成立しているかを選ぶ練習です。基本役${yakuQuizQuestions.length}問を解きながら、間違えた役だけをすぐ復習できます。`}
         primaryLink={{ label: "役一覧で復習する", href: "/rules/yaku" }}
         secondaryLink={{ label: "初心者ロードマップへ戻る", href: "/learn/roadmap" }}
       />

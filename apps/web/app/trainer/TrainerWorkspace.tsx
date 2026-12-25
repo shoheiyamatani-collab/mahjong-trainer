@@ -11,6 +11,7 @@ import { AnalysisToolPreviews } from "../analysis/mahjong-tool/AnalysisToolPrevi
 import { CHECKER_SAMPLE_HAND, SCORE_SAMPLE_HAND, scoreLearningExamples } from "../tools/toolLearningExamples";
 import { trainerScoreExamples } from "./trainerScoreExamples";
 import { calculateScoreDoraIndicators } from "./scoreDoraIndicators";
+import scoreQuestionAdditions from "./scoreQuestionAdditions.json";
 import { TrainerLearningContent, TrainerPortal } from "./TrainerLearningContent";
 import {
   getTrainerDefinition,
@@ -29,6 +30,7 @@ import {
   chinitsuTiles,
   calculateVisibleUkeire,
   calculateHandScore,
+  calculateScore,
   countsToTiles,
   emptyCounts,
   evaluateChinitsuWaitAnswer,
@@ -129,6 +131,7 @@ interface ScoreQuizQuestion {
   expectedFu?: number | null;
   expectedLimitName?: ScoreResult["limitName"];
   choicePool?: string[];
+  oracle?: { yaku: [string, number][]; total: number; payments: number[]; indicators: string[] };
   explanation: string;
 }
 
@@ -174,7 +177,7 @@ const SCORE_SOUTH = TILE_NAMES[28]!;
 const SCORE_WEST = TILE_NAMES[29]!;
 const SCORE_WHITE = TILE_NAMES[31]!;
 
-const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
+export const BEGINNER_SCORE_LEGACY_QUESTIONS: ScoreQuizQuestion[] = [
   {
     id: "pinfu-ron-child",
     title: "平和ロン",
@@ -251,24 +254,24 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
   },
   {
     id: "chanta-closed",
-    title: "チャンタ 門前",
-    lesson: "すべての面子と雀頭に端牌・字牌が絡む形です。",
+    title: "純チャン 門前",
+    lesson: "すべての面子と雀頭に端牌が絡み、字牌を使わない純チャンです。",
     handText: "123789m123789p99s",
     winningTile: "3p",
     isDealer: false,
     winMethod: "ron",
-    explanation: "門前チャンタは2翻。ペンチャン待ちの符がつきやすく、子の2翻40符は2,600点です。"
+    explanation: "門前純チャン（純全帯么九）は3翻。ペンチャン待ちの2符と門前ロン10符で40符、子のロンは5,200点です。"
   },
   {
     id: "chanta-open",
-    title: "チャンタ 副露",
-    lesson: "チャンタも副露すると1翻に下がります。",
+    title: "純チャン 副露",
+    lesson: "純チャンは副露すると3翻から2翻に下がります。",
     handText: "789m123789p99s",
     melds: [{ kind: "chi", tiles: ["1m", "2m", "3m"] }],
     winningTile: "3p",
     isDealer: false,
     winMethod: "ron",
-    explanation: "副露チャンタは1翻。副露ロンの30符で、子の1翻30符は1,000点です。"
+    explanation: "副露純チャンは2翻。副露ロンの30符で、子の2翻30符は2,000点です。"
   },
   {
     id: "honitsu-closed",
@@ -280,7 +283,7 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
     winMethod: "ron",
     roundWind: SCORE_SOUTH,
     seatWind: SCORE_WEST,
-    explanation: "混一色3翻＋白1翻。4翻40符は満貫になり、子のロンは8,000点です。"
+    explanation: "混一色3翻＋一気通貫2翻＋白1翻。6翻40符は跳満、子のロンは12,000点です。"
   },
   {
     id: "honitsu-open",
@@ -293,7 +296,7 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
     winMethod: "ron",
     roundWind: SCORE_SOUTH,
     seatWind: SCORE_WEST,
-    explanation: "副露混一色2翻＋白1翻。子の3翻30符は3,900点です。"
+    explanation: "副露混一色2翻＋一気通貫1翻＋白1翻。子の4翻30符は7,700点です。"
   },
   {
     id: "chinitsu-closed",
@@ -303,7 +306,7 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
     winningTile: "2m",
     isDealer: false,
     winMethod: "ron",
-    explanation: "門前清一色は6翻。子のロンは跳満で12,000点です。"
+    explanation: "門前清一色6翻と一気通貫2翻で8翻40符。子の倍満ロンは16,000点です。"
   },
   {
     id: "chinitsu-open",
@@ -314,7 +317,7 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
     winningTile: "2m",
     isDealer: false,
     winMethod: "ron",
-    explanation: "副露清一色は5翻。子のロンは満貫で8,000点です。"
+    explanation: "副露清一色5翻と一気通貫1翻で6翻30符。子の跳満ロンは12,000点です。"
   },
   {
     id: "riichi-pinfu-dora",
@@ -348,6 +351,11 @@ const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
     winMethod: "tsumo",
     explanation: "親の平和ツモは2翻20符で700オールです。"
   }
+];
+
+export const BEGINNER_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
+  ...BEGINNER_SCORE_LEGACY_QUESTIONS,
+  ...scoreQuestionAdditions.beginner as ScoreQuizQuestion[]
 ];
 
 const HARD_SCORE_CHOICES_RON = ["1,300点", "1,600点", "2,300点", "2,600点", "3,200点", "3,400点", "4,800点", "5,200点", "6,400点", "7,700点", "8,000点"];
@@ -565,14 +573,14 @@ const HARD_SCORE_SUIT_MAPS: Array<Record<NumberSuit, NumberSuit>> = [
   { m: "s", p: "p", s: "m" }
 ];
 const HARD_SCORE_DRAGONS = TILE_NAMES.slice(31, 34) as Tile[];
-const HARD_SCORE_QUESTION_COUNT = 500;
+const HARD_SCORE_LEGACY_QUESTION_COUNT = 500;
 
-const HARD_SCORE_QUESTIONS: ScoreQuizQuestion[] = buildHardScoreQuestions(
+export const HARD_SCORE_LEGACY_QUESTIONS: ScoreQuizQuestion[] = buildHardScoreQuestions(
   HARD_SCORE_BASE_QUESTIONS,
-  HARD_SCORE_QUESTION_COUNT
+  HARD_SCORE_LEGACY_QUESTION_COUNT
 );
 const HARD_SCORE_VARIATION_STATS = summarizeHardScoreVariations(
-  HARD_SCORE_QUESTIONS,
+  HARD_SCORE_LEGACY_QUESTIONS,
   HARD_SCORE_BASE_QUESTIONS
 );
 
@@ -580,14 +588,19 @@ if (HARD_SCORE_VARIATION_STATS.duplicateTilePoseCount > 0) {
   throw new Error("Hard score questions contain duplicate tile poses.");
 }
 if (
-  HARD_SCORE_VARIATION_STATS.total !== HARD_SCORE_QUESTION_COUNT
+  HARD_SCORE_VARIATION_STATS.total !== HARD_SCORE_LEGACY_QUESTION_COUNT
   || HARD_SCORE_VARIATION_STATS.baseArchetypeCount !== HARD_SCORE_BASE_QUESTIONS.length
 ) {
   throw new Error("Hard score question count or archetype coverage is incomplete.");
 }
 if (typeof window === "undefined") {
-  validateHardScoreQuestionSet(HARD_SCORE_QUESTIONS, HARD_SCORE_BASE_QUESTIONS);
+  validateHardScoreQuestionSet(HARD_SCORE_LEGACY_QUESTIONS, HARD_SCORE_BASE_QUESTIONS);
 }
+
+export const HARD_SCORE_QUESTIONS: ScoreQuizQuestion[] = [
+  ...HARD_SCORE_LEGACY_QUESTIONS,
+  ...scoreQuestionAdditions.hard as ScoreQuizQuestion[]
+];
 
 function buildHardScoreQuestions(baseQuestions: ScoreQuizQuestion[], total: number): ScoreQuizQuestion[] {
   const questions: ScoreQuizQuestion[] = [];
@@ -1990,6 +2003,7 @@ function ScoreQuizPracticeMode({
   showAnswerExplanation = true,
   allowRevealWithoutSelection = false
 }: ScoreQuizPracticeModeProps) {
+  const [startIndex, setStartIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
@@ -2035,6 +2049,7 @@ function ScoreQuizPracticeMode({
   }
 
   function resetQuiz() {
+    setStartIndex(0);
     setQuestionIndex(0);
     setSelected(null);
     setChecked(false);
@@ -2052,7 +2067,7 @@ function ScoreQuizPracticeMode({
           </div>
           <div className="resultCard">
             <div className="smallLabel">今回の成績</div>
-            <div className="resultScore">{correctCount} / {questions.length}</div>
+            <div className="resultScore">{correctCount} / {questions.length - startIndex}</div>
             <p>{resultDescription}</p>
           </div>
           <div className="actions">
@@ -2068,10 +2083,13 @@ function ScoreQuizPracticeMode({
             <div className="scoreQuizMistakes">
               {mistakes.map((mistake) => (
                 <article className="answerDetail compactAnswerDetail" key={mistake.question.id}>
-                  <div className="smallLabel">{mistake.question.title}</div>
+                  <ScoreQuizConditionBadges question={mistake.question} />
                   <TileStrip tiles={scoreQuizVisibleHandTiles(mistake.question)} />
+                  {mistake.question.melds?.length ? <MeldList melds={mistake.question.melds} /> : null}
+                  <div className="smallLabel">和了牌</div>
+                  <TileStrip tiles={[mistake.question.winningTile]} />
                   <p>選択: {mistake.selected ?? "未選択"} / 正解: {mistake.correctAnswer}</p>
-                  <p>{mistake.question.explanation}</p>
+                  <HandScoreResultCard result={scoreQuizResult(mistake.question)} />
                 </article>
               ))}
             </div>
@@ -2094,6 +2112,11 @@ function ScoreQuizPracticeMode({
           <div className="questionTitleBlock">
             <div className="smallLabel">{question.title}</div>
           </div>
+        ) : null}
+        {questionIndex === startIndex && !selected && !checked ? (
+          <label className="smallLabel">開始問題 <select aria-label="開始問題" value={startIndex} onChange={(event) => { const next = Number(event.target.value); setStartIndex(next); setQuestionIndex(next); }}>
+            {[...new Set([0, questions === BEGINNER_SCORE_QUESTIONS ? BEGINNER_SCORE_LEGACY_QUESTIONS.length : HARD_SCORE_LEGACY_QUESTIONS.length, ...Array.from({ length: Math.ceil(questions.length / 100) }, (_, i) => i * 100), questions.length - 1])].filter(i => i < questions.length).sort((a,b)=>a-b).map(i => <option key={i} value={i}>{i + 1}問目</option>)}
+          </select></label>
         ) : null}
         <ScoreQuizConditionBadges question={question} />
         <div className="smallLabel">手牌</div>
@@ -2170,16 +2193,19 @@ function ScoreQuizPracticeMode({
 function ScoreQuizConditionBadges({ question }: { question: ScoreQuizQuestion }) {
   const dora = question.dora ?? 0;
   return (
+    <>
     <div className="scoreQuizConditions">
       <span className={question.isDealer ? "dealerBadge" : "childBadge"}>{question.isDealer ? "\u89aa" : "\u5b50"}</span>
       <span className={question.winMethod === "ron" ? "ronBadge" : "tsumoBadge"}>{question.winMethod === "ron" ? "\u30ed\u30f3" : "\u30c4\u30e2"}</span>
-      <span className={question.riichi ? "riichiBadge" : undefined}>{question.riichi ? "リーチ" : "リーチなし"}</span>
+      <span className={question.riichi ? "riichiBadge" : undefined} style={{ whiteSpace: "normal", paddingInline: 2 }}>{question.riichi ? "リーチ" : "リーチなし"}</span>
       <span className={dora > 0 ? "doraBadge" : undefined}>ドラ {dora}</span>
     </div>
+    <div className="smallLabel" aria-label="場風と自風">{question.roundWind ?? SCORE_EAST}場・{question.seatWind ?? (question.isDealer ? SCORE_EAST : SCORE_SOUTH)}家</div>
+    </>
   );
 }
 
-function scoreQuizResult(question: ScoreQuizQuestion): HandScoreResult {
+export function scoreQuizResult(question: ScoreQuizQuestion): HandScoreResult {
   const result = calculateHandScore({
     counts: scoreQuizCounts(question),
     melds: question.melds ?? [],
@@ -2234,13 +2260,13 @@ function scoreQuizAnswerLabel(score: ScoreResult, question: ScoreQuizQuestion): 
   return `子${score.payments[0]!.points.toLocaleString()} / 親${score.payments[1]!.points.toLocaleString()}`;
 }
 
-function scoreQuizReadableAnswerLabel(score: ScoreResult, question: ScoreQuizQuestion): string {
+export function scoreQuizReadableAnswerLabel(score: ScoreResult, question: ScoreQuizQuestion): string {
   if (question.winMethod === "ron") return `${score.totalPoints.toLocaleString()}点`;
   if (question.isDealer) return `${score.payments[0]!.points.toLocaleString()}オール`;
   return `子${score.payments[0]!.points.toLocaleString()} / 親${score.payments[1]!.points.toLocaleString()}`;
 }
 
-function scoreQuizChoices(correctAnswer: string, question: ScoreQuizQuestion): string[] {
+export function scoreQuizChoices(correctAnswer: string, question: ScoreQuizQuestion): string[] {
   const pool = scoreQuizChoicePool(question);
   const uniquePool = Array.from(new Set([...pool, correctAnswer]));
   const correctIndex = uniquePool.indexOf(correctAnswer);
@@ -2252,13 +2278,20 @@ function scoreQuizChoices(correctAnswer: string, question: ScoreQuizQuestion): s
 
 function scoreQuizChoicePool(question: ScoreQuizQuestion): string[] {
   if (question.choicePool) return question.choicePool;
-  if (question.winMethod === "ron") {
-    return ["1,000点", "1,300点", "1,500点", "1,600点", "2,000点", "2,600点", "3,900点", "5,200点", "7,700点", "8,000点", "12,000点"];
+  if (question.oracle) {
+    // Keep distractors near the true payment and within the same parent/child
+    // and Ron/Tsumo table, rather than using obviously wrong fixed values.
+    const labels = new Map<string, number>();
+    for (let han = 1; han <= 12; han++) {
+      for (const fu of [20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 110]) {
+        if (fu === 20 && (question.winMethod !== "tsumo" || han < 2)) continue;
+        if (fu === 25 && (han < 2 || (question.winMethod === "tsumo" && han < 3))) continue;
+        const score = calculateScore({ han, fu, isDealer: question.isDealer, winMethod: question.winMethod });
+        labels.set(scoreQuizReadableAnswerLabel(score, question), score.totalPoints);
+      }
+    }
+    return [...labels].sort((a, b) => a[1] - b[1]).map(([label]) => label);
   }
-  if (question.isDealer) {
-    return ["500オール", "700オール", "1,000オール", "1,300オール", "2,000オール", "4,000オール"];
-  }
-  return ["子300 / 親500", "子400 / 親700", "子500 / 親1,000", "子700 / 親1,300", "子1,000 / 親2,000", "子2,000 / 親4,000"];
   if (question.winMethod === "ron") {
     return ["1,000点", "1,300点", "1,500点", "1,600点", "2,000点", "2,600点", "3,900点", "5,200点", "7,700点", "8,000点", "12,000点"];
   }
