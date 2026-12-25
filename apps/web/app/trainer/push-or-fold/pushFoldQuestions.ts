@@ -1,3 +1,4 @@
+import pushExtra from "../strategicPractice/pushExtra.json";
 import type { CallDifficulty } from "../call-or-pass/callModel";
 import { makePushFoldQuestion, type PushFoldSpec } from "./pushFoldFactory";
 
@@ -27,7 +28,7 @@ function lesson(level: CallDifficulty, id: number, shape: keyof typeof shapes, o
 }
 
 // Fixed, authored comparisons. Only public information is used in the recommendation.
-export const pushFoldSpecs: PushFoldSpec[] = [
+export const originalPushFoldSpecs: PushFoldSpec[] = [
   lesson("beginner", 1, "ryanmen", { title: "良形テンパイとドラ2", action: "push", turn: 7, indicator: "6s", riichi: true, reason: "リーチする枝は良形の満貫テンパイ。まだアガリを狙う時間があり、今回は平場で手を進める価値を優先します。", change: "大きなトップ目や残り枚数が減った条件なら、同じ満貫でも守備の価値を見直します。" }),
   lesson("beginner", 2, "two", { title: "中盤の2シャンテン", action: "fold", turn: 10, category: "distance", reason: "アガリまで複数の進行が必要で、今押す北も現物ではありません。今回は役・打点も未確定なので、現物の1索から守備を優先します。", change: "良形テンパイまで進んでいた場合は、アガリの機会を取りに行く価値が増します。" }),
   lesson("beginner", 3, "ryanmen", { title: "現物でテンパイを保てる", action: "push", turn: 8, category: "defense", riverFacts: { 東: "5p" }, reason: "5筒は攻撃者の現物で、切ってもテンパイを保てます。この一打は手を崩さず継続します。ただし次の危険牌まで押すと決めたわけではありません。", change: "次に現物でない牌を引いたら、テンパイ維持と守備を改めて比較します。" }),
@@ -91,5 +92,7 @@ export const pushFoldSpecs: PushFoldSpec[] = [
   lesson("advanced", 19, "ryanmen", { title: "供託と自分のリーチ棒", action: "push", turn: 10, attackSeats: ["東", "西"], indicator: "6s", riichi: true, round: "南", roundNumber: 4, scores: [32000, 19000, 23000, 26000], target: 3, category: "conditions", strength: "debatable", alternative: true, reason: "既存の供託はアガった人が受け取ります。自分がリーチしてアガれば自分の棒も戻るため、点数から毎回1000点を差し引きません。高打点を狙う押しと複数攻撃への守備を比較します。" }),
   lesson("advanced", 20, "pairsOne", { title: "終盤の安全牌を残す", action: "fold", turn: 15, round: "南", roundNumber: 4, scores: [30000, 33000, 21000, 16000], category: "endgame", reason: "まだ七対子の1シャンテンで、白を押してからも進行が必要です。現物の1萬を対子で使えるため、今回はトップを守る目的で守備を優先します。" })
 ];
+
+export const pushFoldSpecs: PushFoldSpec[] = [...originalPushFoldSpecs, ...(pushExtra as PushFoldSpec[])];
 
 export function buildPushFoldCorpus() { return pushFoldSpecs.map(makePushFoldQuestion); }

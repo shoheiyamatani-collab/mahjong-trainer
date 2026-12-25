@@ -15,7 +15,7 @@ import shared from "../call-or-pass/call.module.css";
 
 const path = "/trainer/push-or-fold";
 const title = "麻雀 押す？オリる？トレーニング | 手牌価値・安全牌・着順を比べる | 雀フォリオ";
-const description = "他家のリーチや仕掛けに対し、手牌価値・安全牌・巡目・点棒を比較する麻雀トレーニング。初級・中級・上級60問で、役・受け入れ・現物・スジ・カベ・オーラス条件を復習できます。";
+const description = "他家のリーチや仕掛けに対し、手牌価値・安全牌・巡目・点棒を比較する麻雀トレーニング。初級・中級・上級120問で、役・受け入れ・現物・スジ・カベ・オーラス条件を復習できます。";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
 
 const sections = [

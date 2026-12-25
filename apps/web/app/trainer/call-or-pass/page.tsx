@@ -13,7 +13,7 @@ import { callQuestions, callRepresentativeIds } from "./callQuestions";
 import styles from "./call.module.css";
 
 const title = "麻雀 鳴く？鳴かない？トレーニング | ポン・チー判断を練習 | 雀フォリオ";
-const description = "鳴くかスルーするかを初級・中級・上級の30問で練習。シャンテン数、受け入れ、役、打点、巡目、守備を実際の牌姿で比較する雀フォリオ独自の麻雀教材です。";
+const description = "鳴くかスルーするかを初級・中級・上級の120問で練習。シャンテン数、受け入れ、役、打点、巡目、守備を実際の牌姿で比較する雀フォリオ独自の麻雀教材です。";
 const path = "/trainer/call-or-pass";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
 

@@ -158,7 +158,7 @@ export function makePushFoldQuestion(spec: PushFoldSpec): { question: PushFoldQu
     foldBenefits: ["示した現物候補は、今回攻撃している相手全員に対してロンされない牌です。"],
     foldCosts: ["手を崩すとアガリ機会を減らします。流局時のノーテン支払いと親の連荘も別に確認します。"],
     sources: ["https://tenhou.net/man/index.html", "https://m-league.jp/about/", "/learn/guides/betaori-basics", "/learn/guides/genbutsu-suji-kabe"],
-    review: { status: "verified", method: "136枚の配分・リーチ成立可能性・計算を自動検証。公開情報だけによる推奨理由を編集確認。全手順の牌譜再生や外部プロ監修ではありません。", at: "2026-10-08" },
+    review: spec.id.startsWith("practice-push-") ? { status: "verified", method: "合成局面。136枚とリーチ成立可能性、公開河から現物・テンパイを検証。明示した条件に限る判断で、実牌譜・実戦期待値・外部プロ監修ではありません。", at: "2026-12-25" } : { status: "verified", method: "136枚の配分・リーチ成立可能性・計算を自動検証。公開情報だけによる推奨理由を編集確認。全手順の牌譜再生や外部プロ監修ではありません。", at: "2026-10-08" },
     expected: { pushShanten: spec.shanten }
   };
   validatePushFoldAudit(question, audit);

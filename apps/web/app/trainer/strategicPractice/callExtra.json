@@ -1,0 +1,3922 @@
+[
+  {
+    "id": "practice-call-beginner-001",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 6m 4p 5p 6p 1s 2s 3s 4s 北 北 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3s",
+    "offered": "白",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "1s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして1索を切るとテンパイで、見えていない待ちの上限は4枚です。5萬（最大4枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-002",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1p 1p 3p 6s 6s 6s 7s 7s 8s 8s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6p",
+    "offered": "9s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7s",
+          "8s"
+        ],
+        "discard": "3p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3筒を切るとテンパイで、見えていない待ちの上限は6枚です。1筒（最大2枚・1300点）、6索（最大1枚・1300点）、9索（最大3枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-003",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 9m 5p 1s 2s 3s 3s 4s 5s 8s 8s 8s 8s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "北",
+    "offered": "8m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7m",
+          "9m"
+        ],
+        "discard": "8s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして8索を切るとテンパイで、見えていない待ちの上限は3枚です。5筒（最大3枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-004",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 3m 8m 6p 7p 8p 4s 5s 6s 6s 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "南",
+    "offered": "中",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして8萬を切るとテンパイで、見えていない待ちの上限は6枚です。3索（最大4枚・1000点）、6索（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-005",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 7m 7m 7m 9m 2p 3p 4p 3s 4s 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1p",
+    "offered": "2s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3s",
+          "4s"
+        ],
+        "discard": "1m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして1萬を切るとテンパイで、見えていない待ちの上限は7枚です。8萬（最大4枚・2000点）、9萬（最大3枚・2600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-006",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 6m 7p 7p 8p 2s 3s 5s 6s 7s 西 西",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1s",
+    "offered": "9p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7p",
+          "8p"
+        ],
+        "discard": "7p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして7筒を切るとテンパイで、見えていない待ちの上限は7枚です。1索（最大3枚・ロン不可）、4索（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-007",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 3m 7p 8p 8p 8p 8p 白 發 發 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2p",
+    "offered": "中",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして白を切るとテンパイで、見えていない待ちの上限は8枚です。6筒（最大4枚・1000点）、9筒（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-008",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 5m 7p 7p 8p 8p 8p 5s 6s 9s 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5s",
+    "offered": "7s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5s",
+          "6s"
+        ],
+        "discard": "9s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9索を切るとテンパイで、見えていない待ちの上限は4枚です。5萬（最大2枚・2600点）、7筒（最大2枚・2600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-009",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 1m 1m 3m 4m 9m 2s 3s 3s 3s 4s 4s 5s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5m",
+    "offered": "5m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3m",
+          "4m"
+        ],
+        "discard": "9m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9萬を切るとテンパイで、見えていない待ちの上限は5枚です。3索（最大1枚・ロン不可）、6索（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-010",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1p 2p 3p 5p 6p 6p 6p 7p 7p 8p 南 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1p",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "南",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして南を切るとテンパイで、見えていない待ちの上限は5枚です。6筒（最大1枚・11600点）、9筒（最大4枚・11600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-011",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 5m 6m 4p 6p 7p 8p 6s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "西",
+    "offered": "7m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5m",
+          "6m"
+        ],
+        "discard": "6s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして6索を切るとテンパイで、見えていない待ちの上限は3枚です。4筒（最大3枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-012",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1p 2p 2p 2p 5p 6p 7p 6s 6s 6s 7s 8s 東",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "發",
+    "offered": "3p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1p",
+          "2p"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして東を切るとテンパイで、見えていない待ちの上限は6枚です。2筒（最大1枚・ロン不可）、6索（最大1枚・ロン不可）、9索（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-013",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 4m 5m 7m 8m 9m 2p 2p 5s 5s 白 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5m",
+    "offered": "中",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして白を切るとテンパイで、見えていない待ちの上限は4枚です。2筒（最大2枚・1000点）、5索（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-014",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 7m 7m 3p 4p 5p 7p 白 白 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "發",
+    "offered": "3m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4m",
+          "5m"
+        ],
+        "discard": "7p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして7筒を切るとテンパイで、見えていない待ちの上限は4枚です。7萬（最大2枚・8000点）、白（最大2枚・8000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-015",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 4m 5m 5m 5m 6m 7m 8m 9m 9m 2p 4p 6p",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "東",
+    "offered": "5p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4p",
+          "6p"
+        ],
+        "discard": "2p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして2筒を切るとテンパイで、見えていない待ちの上限は7枚です。2萬（最大4枚・ロン不可）、5萬（最大1枚・ロン不可）、9萬（最大2枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-016",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 8m 9m 2s 3s 4s 5s 6s 6s 南 南 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8s",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "2s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして2索を切るとテンパイで、見えていない待ちの上限は4枚です。6索（最大2枚・1000点）、南（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-017",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1p 2p 6p 6p 2s 2s 2s 7s 8s 北 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "發",
+    "offered": "9s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7s",
+          "8s"
+        ],
+        "discard": "北",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして北を切るとテンパイで、見えていない待ちの上限は4枚です。3筒（最大4枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-018",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2p 3p 3p 3p 3p 5p 5p 6p 7p 7s 8s 9s 9s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1m",
+    "offered": "6s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7s",
+          "8s"
+        ],
+        "discard": "2p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして2筒を切るとテンパイで、見えていない待ちの上限は4枚です。4筒（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-019",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1p 1p 4p 5p 6p 1s 2s 3s 9s 9s 西 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6p",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "西",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして西を切るとテンパイで、見えていない待ちの上限は4枚です。1筒（最大2枚・1000点）、9索（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-020",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 3m 4m 5m 6m 8m 8p 9p 3s 4s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3s",
+    "offered": "7p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "8p",
+          "9p"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして8萬を切るとテンパイで、見えていない待ちの上限は8枚です。2索（最大4枚・2000点）、5索（最大4枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-021",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 6m 7m 8m 9m 3p 4p 6p 6p 6p 3s 5s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9p",
+    "offered": "2p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "3s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3索を切るとテンパイで、見えていない待ちの上限は3枚です。5索（最大3枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-022",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 7m 7m 8m 9m 4p 5p 6p 7p 6s 8s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "南",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "4p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして4筒を切るとテンパイで、見えていない待ちの上限は4枚です。7索（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-023",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 5m 7m 1p 2p 2p 2p 3p 4p 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7s",
+    "offered": "3m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4m",
+          "5m"
+        ],
+        "discard": "4p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして4筒を切るとテンパイで、見えていない待ちの上限は4枚です。6萬（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-024",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 6m 7m 8m 1p 2p 2p 3p 3p 4p 5p 北 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3m",
+    "offered": "6p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4p",
+          "5p"
+        ],
+        "discard": "5m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5萬を切るとテンパイで、見えていない待ちの上限は6枚です。1筒（最大3枚・ロン不可）、4筒（最大3枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-025",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3s 3s 3s 5s 6s 7s 7s 東 北 北 北 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1s",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして東を切るとテンパイで、見えていない待ちの上限は6枚です。4索（最大4枚・8000点）、7索（最大2枚・8000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-026",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "8m 9m 5p 5p 7p 8p 9p 3s 9s 9s 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "中",
+    "offered": "7m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "8m",
+          "9m"
+        ],
+        "discard": "3s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3索を切るとテンパイで、見えていない待ちの上限は4枚です。5筒（最大2枚・11600点）、9索（最大2枚・12000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-027",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 5m 6m 6m 6m 7m 1p 3p 1s 2s 3s 5s 6s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6p",
+    "offered": "2p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1p",
+          "3p"
+        ],
+        "discard": "2m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして2萬を切るとテンパイで、見えていない待ちの上限は8枚です。4索（最大4枚・ロン不可）、7索（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-028",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 4m 5m 2p 3p 4p 5p 6p 7p 7p 北 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5s",
+    "offered": "中",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "北",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして北を切るとテンパイで、見えていない待ちの上限は9枚です。1筒（最大4枚・1500点）、4筒（最大3枚・1500点）、7筒（最大2枚・1500点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-029",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 8m 9m 5p 5p 1s 1s 5s 7s 發 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7p",
+    "offered": "6s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5s",
+          "7s"
+        ],
+        "discard": "發",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして發を切るとテンパイで、見えていない待ちの上限は4枚です。5筒（最大2枚・1000点）、1索（最大2枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-beginner-030",
+    "difficulty": "beginner",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 5m 6p 7p 1s 2s 3s 3s 3s 6s 6s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 8,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5m",
+    "offered": "5p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6p",
+          "7p"
+        ],
+        "discard": "5m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5萬を切るとテンパイで、見えていない待ちの上限は3枚です。3索（最大1枚・ロン不可）、6索（最大2枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-001",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 6m 5p 5p 1s 3s 4s 5s 北 北 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2m",
+    "offered": "中",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "1s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして1索を切るとテンパイで、見えていない待ちの上限は4枚です。5筒（最大2枚・1000点）、北（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-002",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 7m 6p 7p 7p 8p 8p 1s 1s 2s 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7p",
+    "offered": "5m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6m",
+          "7m"
+        ],
+        "discard": "2s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして2索を切るとテンパイで、見えていない待ちの上限は7枚です。6筒（最大3枚・3900点）、9筒（最大4枚・3900点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-003",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 6m 7m 8m 9m 2p 2p 2p 3s 4s 5s 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7s",
+    "offered": "1m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2m",
+          "3m"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして白を切るとテンパイで、見えていない待ちの上限は6枚です。6萬（最大3枚・ロン不可）、9萬（最大3枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-004",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 2m 2m 2m 5m 5m 5m 3p 4p 7s 7s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8p",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "2m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして2萬を切るとテンパイで、見えていない待ちの上限は8枚です。2筒（最大4枚・1300点）、5筒（最大4枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-005",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 6p 7p 8p 4s 6s 東 東 東 東 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1m",
+    "offered": "5s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4s",
+          "6s"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして東を切るとテンパイで、見えていない待ちの上限は3枚です。6萬（最大3枚・2600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-006",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 5m 6m 6p 7p 6s 7s 8s 東 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9p",
+    "offered": "7m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5m",
+          "6m"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして東を切るとテンパイで、見えていない待ちの上限は8枚です。5筒（最大4枚・ロン不可）、8筒（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-007",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 1m 3m 4m 5m 4p 6p 9p 9p 9p 5s 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "發",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "5s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして5索を切るとテンパイで、見えていない待ちの上限は4枚です。5筒（最大4枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-008",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 3m 3m 9p 1s 2s 北 北 北 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "中",
+    "offered": "3s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1s",
+          "2s"
+        ],
+        "discard": "3m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3萬を切るとテンパイで、見えていない待ちの上限は3枚です。9筒（最大3枚・5200点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-009",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 3p 4p 2s 3s 3s 3s 4s 4s 5s 5s 北 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6s",
+    "offered": "5p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "5m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5萬を切るとテンパイで、見えていない待ちの上限は6枚です。1索（最大4枚・ロン不可）、4索（最大2枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-010",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 6p 6p 7s 7s 7s 7s 8s 8s 9s 9s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3s",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "7m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして7萬を切るとテンパイで、見えていない待ちの上限は2枚です。6筒（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-011",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 8m 1s 6s 7s 7s 8s 9s 南 南 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5s",
+    "offered": "6m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7m",
+          "8m"
+        ],
+        "discard": "1s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして1索を切るとテンパイで、見えていない待ちの上限は6枚です。5索（最大3枚・2000点）、8索（最大3枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-012",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 2p 3p 4p 6p 7p 8p 1s 3s 6s 7s 北 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3p",
+    "offered": "5s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6s",
+          "7s"
+        ],
+        "discard": "3m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3萬を切るとテンパイで、見えていない待ちの上限は4枚です。2索（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-013",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 3s 3s 6s 6s 7s 7s 8s 8s 8s 9s 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6s",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "6m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして6萬を切るとテンパイで、見えていない待ちの上限は2枚です。7索（最大2枚・12000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-014",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 3m 3m 4p 4p 4p 4p 4s 5s 發 發 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7s",
+    "offered": "6s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4s",
+          "5s"
+        ],
+        "discard": "4p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして4筒を切るとテンパイで、見えていない待ちの上限は4枚です。發（最大2枚・2000点）、中（最大2枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-015",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 3m 7m 9m 1p 2p 2p 3p 4p 5p 6p 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "4p",
+    "offered": "8m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7m",
+          "9m"
+        ],
+        "discard": "北",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして北を切るとテンパイで、見えていない待ちの上限は2枚です。2筒（最大2枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-016",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 7m 8m 4p 4p 1s 2s 3s 3s 4s 7s 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7s",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "7s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして7索を切るとテンパイで、見えていない待ちの上限は7枚です。2索（最大3枚・1000点）、5索（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-017",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 5p 6p 7p 1s 1s 3s 4s 4s 5s 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2p",
+    "offered": "3s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4s",
+          "5s"
+        ],
+        "discard": "3m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3萬を切るとテンパイで、見えていない待ちの上限は7枚です。2索（最大4枚・1500点）、5索（最大3枚・1500点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-018",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2p 2p 2p 5p 6p 2s 2s 3s 5s 6s 7s 北 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "西",
+    "offered": "1s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2s",
+          "3s"
+        ],
+        "discard": "2s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして2索を切るとテンパイで、見えていない待ちの上限は8枚です。4筒（最大4枚・ロン不可）、7筒（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-019",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 5p 7p 8p 9p 5s 5s 5s 北 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6m",
+    "offered": "發",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "5p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして5筒を切るとテンパイで、見えていない待ちの上限は3枚です。北（最大3枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-020",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 2p 3p 6s 7s 8s 9s 9s 西 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3p",
+    "offered": "4p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2p",
+          "3p"
+        ],
+        "discard": "西",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして西を切るとテンパイで、見えていない待ちの上限は8枚です。3萬（最大4枚・2000点）、6萬（最大4枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-021",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 6m 6m 7m 8p 9p 8s 8s 8s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8p",
+    "offered": "7p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "8p",
+          "9p"
+        ],
+        "discard": "6m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして6萬を切るとテンパイで、見えていない待ちの上限は8枚です。5萬（最大4枚・ロン不可）、8萬（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-022",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 6m 7m 8m 2p 2p 3p 4p 白 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9p",
+    "offered": "發",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして白を切るとテンパイで、見えていない待ちの上限は6枚です。2筒（最大2枚・1500点）、5筒（最大4枚・1500点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-023",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 5m 5m 5m 4s 8s 8s 8s 中 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2p",
+    "offered": "3m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4m",
+          "5m"
+        ],
+        "discard": "中",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして中を切るとテンパイで、見えていない待ちの上限は3枚です。4索（最大3枚・5200点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-024",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 9m 9m 9m 5p 6p 1s 1s 1s 2s 3s 9s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6s",
+    "offered": "1m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2m",
+          "3m"
+        ],
+        "discard": "9s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9索を切るとテンパイで、見えていない待ちの上限は8枚です。4筒（最大4枚・ロン不可）、7筒（最大4枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-025",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 2m 6p 7p 8p 3s 4s 5s 6s 8s 西 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "白",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "西",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして西を切るとテンパイで、見えていない待ちの上限は4枚です。7索（最大4枚・7700点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-026",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 6m 6m 1p 2p 2s 4s 9s 9s 9s 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2m",
+    "offered": "3p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1p",
+          "2p"
+        ],
+        "discard": "6m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして6萬を切るとテンパイで、見えていない待ちの上限は4枚です。3索（最大4枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-027",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 5m 6m 6m 7m 7m 9p 9p 1s 5s 6s 7s 7s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1s",
+    "offered": "4s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5s",
+          "6s"
+        ],
+        "discard": "1s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして1索を切るとテンパイで、見えていない待ちの上限は4枚です。9筒（最大2枚・ロン不可）、7索（最大2枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-028",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "9m 9m 2p 6p 7p 8p 2s 3s 4s 4s 6s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "中",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "2p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして2筒を切るとテンパイで、見えていない待ちの上限は4枚です。5索（最大4枚・11600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-029",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 4m 4m 3p 4p 6p 7p 8p 8s 南 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9p",
+    "offered": "2p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "南",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして南を切るとテンパイで、見えていない待ちの上限は3枚です。8索（最大3枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-intermediate-030",
+    "difficulty": "intermediate",
+    "category": "noYaku",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 4m 4m 8m 2p 3p 1s 5s 6s 7s 7s 8s 9s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 11,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5p",
+    "offered": "1p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2p",
+          "3p"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして8萬を切るとテンパイで、見えていない待ちの上限は3枚です。1索（最大3枚・ロン不可）。生きた待ちに通常ロン役がありません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-001",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 3m 1p 2p 6p 6p 6p 東 東 東 北 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9s",
+    "offered": "白",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "北",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして北を切るとテンパイで、見えていない待ちの上限は4枚です。3筒（最大4枚・2600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-002",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 7m 7m 7m 8m 3p 4p 7p 8p 中 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6s",
+    "offered": "5p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "中",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして中を切るとテンパイで、見えていない待ちの上限は8枚です。6筒（最大4枚・1000点）、9筒（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-003",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 8m 9m 9m 3p 4p 4s 5s 6s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9s",
+    "offered": "5p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "9m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9萬を切るとテンパイで、見えていない待ちの上限は3枚です。7萬（最大3枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "7m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-004",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2s 2s 2s 4s 5s 5s 6s 6s 西 西 發 發 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2p",
+    "offered": "發",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "中",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして中を切るとテンパイで、見えていない待ちの上限は7枚です。4索（最大3枚・5800点）、7索（最大4枚・5800点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-005",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 5m 6m 8m 3p 4p 6p 7p 2s 2s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "發",
+    "offered": "2p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3p",
+          "4p"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして8萬を切るとテンパイで、見えていない待ちの上限は8枚です。5筒（最大4枚・1500点）、8筒（最大4枚・1500点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-006",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 6m 7m 8m 8m 9m 6p 6p 6p 7p 8p 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "6p",
+    "offered": "4m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2m",
+          "3m"
+        ],
+        "discard": "北",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして北を切るとテンパイで、見えていない待ちの上限は2枚です。7萬（最大2枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "7m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-007",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "4m 7m 8m 9m 8p 8p 8p 8s 南 南 南 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1m",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "8s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして8索を切るとテンパイで、見えていない待ちの上限は3枚です。4萬（最大3枚・1300点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-008",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 4m 5m 5m 4p 5p 3s 4s 5s 5s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7m",
+    "offered": "2s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3s",
+          "4s"
+        ],
+        "discard": "5m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5萬を切るとテンパイで、見えていない待ちの上限は8枚です。3筒（最大4枚・1000点）、6筒（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-009",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 9m 1p 3p 6p 6p 7p 8p 9p 3s 北 北 北",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2p",
+    "offered": "8m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7m",
+          "9m"
+        ],
+        "discard": "3s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして3索を切るとテンパイで、見えていない待ちの上限は2枚です。2筒（最大2枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "2p"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-010",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 8m 8m 9m 3s 4s 5s 9s 東 東 東 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8p",
+    "offered": "中",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして8萬を切るとテンパイで、見えていない待ちの上限は3枚です。9索（最大3枚・7700点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-011",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "7m 8m 8m 1p 1p 1s 2s 6s 7s 8s 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2s",
+    "offered": "3s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1s",
+          "2s"
+        ],
+        "discard": "8m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして8萬を切るとテンパイで、見えていない待ちの上限は8枚です。6萬（最大4枚・2000点）、9萬（最大4枚・2000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-012",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 7m 7m 7m 6p 7p 8p 2s 2s 2s 4s 5s 西",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "白",
+    "offered": "6s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4s",
+          "5s"
+        ],
+        "discard": "5m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5萬を切るとテンパイで、見えていない待ちの上限は2枚です。西（最大2枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "西"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-013",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 2m 4m 3p 3p 3p 4s 5s 6s 6s 8s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9s",
+    "offered": "白",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "4m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして4萬を切るとテンパイで、見えていない待ちの上限は4枚です。7索（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-014",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5p 6s 7s 8s 8s 北 北 白 白 白 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7m",
+    "offered": "7s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6s",
+          "8s"
+        ],
+        "discard": "5p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして5筒を切るとテンパイで、見えていない待ちの上限は7枚です。6索（最大3枚・8000点）、9索（最大4枚・8000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-015",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3p 4p 5p 7p 8p 8p 9p 1s 3s 9s 白 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3p",
+    "offered": "2s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "1s",
+          "3s"
+        ],
+        "discard": "9s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9索を切るとテンパイで、見えていない待ちの上限は1枚です。8筒（最大1枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "8p"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-016",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 4m 5m 5m 6m 8m 3p 4p 5p 東 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1s",
+    "offered": "發",
+    "offeredBy": "shimocha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして東を切るとテンパイで、見えていない待ちの上限は4枚です。7萬（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-017",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 3m 8m 8m 7p 9p 5s 6s 7s 9s 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1p",
+    "offered": "8p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7p",
+          "9p"
+        ],
+        "discard": "9s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして9索を切るとテンパイで、見えていない待ちの上限は4枚です。2萬（最大4枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-018",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "5m 5m 6m 7m 9m 9m 9m 1p 1p 1p 1p 4p 5p",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "4m",
+    "offered": "6p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "4p",
+          "5p"
+        ],
+        "discard": "1p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして1筒を切るとテンパイで、見えていない待ちの上限は5枚です。5萬（最大1枚・ロン不可）、8萬（最大4枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "5m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-019",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 2m 2m 3s 4s 4s 5s 5s 6s 6s 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "4m",
+    "offered": "中",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "中",
+          "中"
+        ],
+        "discard": "1m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして1萬を切るとテンパイで、見えていない待ちの上限は5枚です。3索（最大3枚・1000点）、6索（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-020",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 1m 5m 6m 3p 4p 4p 6s 7s 8s 中 中 中",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8m",
+    "offered": "4m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5m",
+          "6m"
+        ],
+        "discard": "4p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして4筒を切るとテンパイで、見えていない待ちの上限は8枚です。2筒（最大4枚・1500点）、5筒（最大4枚・1500点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-021",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "2m 3m 3m 3m 3m 4m 5m 7p 8p 2s 3s 4s 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "1s",
+    "offered": "6p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "7p",
+          "8p"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして白を切るとテンパイで、見えていない待ちの上限は12枚です。1萬（最大4枚・ロン不可）、2萬（最大3枚・ロン不可）、4萬（最大2枚・ロン不可）、5萬（最大3枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "4m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-022",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 1m 3m 3m 3m 6m 7m 8m 5p 5p 7p 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "南",
+    "offered": "白",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "7p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして7筒を切るとテンパイで、見えていない待ちの上限は4枚です。1萬（最大2枚・1300点）、5筒（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-023",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 1m 2m 3m 8m 8m 8m 3p 5p 白 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "3m",
+    "offered": "4m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "2m",
+          "3m"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして白を切るとテンパイで、見えていない待ちの上限は4枚です。4筒（最大4枚・2600点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-024",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 4m 5m 6m 6p 6p 7p 7p 8p 4s 9s 9s 9s",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "東",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8m",
+    "offered": "8p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6p",
+          "7p"
+        ],
+        "discard": "4s",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして4索を切るとテンパイで、見えていない待ちの上限は2枚です。1萬（最大2枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "1m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-025",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3p 3p 3p 5p 6p 7p 1s 2s 3s 8s 東 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "2m",
+    "offered": "白",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "白",
+          "白"
+        ],
+        "discard": "東",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして東を切るとテンパイで、見えていない待ちの上限は3枚です。8索（最大3枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-026",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 3m 4m 5m 5m 5m 1p 2p 3p 4p 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "北",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "7p",
+    "offered": "2m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3m",
+          "4m"
+        ],
+        "discard": "4p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして4筒を切るとテンパイで、見えていない待ちの上限は5枚です。3萬（最大2枚・1300点）、4萬（最大3枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-027",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "3m 4m 5m 5m 6m 7p 3s 3s 4s 4s 5s 白 白",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "9p",
+    "offered": "2s",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "3s",
+          "4s"
+        ],
+        "discard": "7p",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして7筒を切るとテンパイで、見えていない待ちの上限は6枚です。4萬（最大2枚・ロン不可）、7萬（最大4枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "4m"
+      ]
+    }
+  },
+  {
+    "id": "practice-call-advanced-028",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 9m 7p 8p 9p 4s 5s 6s 6s 7s 8s 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "5s",
+    "offered": "發",
+    "offeredBy": "toimen",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "pon",
+        "consumed": [
+          "發",
+          "發"
+        ],
+        "discard": "9m",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pon",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。ポンして9萬を切るとテンパイで、見えていない待ちの上限は3枚です。1萬（最大3枚・3900点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-029",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "6m 7m 4p 5p 6p 7p 8p 9p 9p 白 發 發 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "南",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "中",
+    "offered": "8m",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "6m",
+          "7m"
+        ],
+        "discard": "白",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "通常ロン可能な形になります。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "chi",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして白を切るとテンパイで、見えていない待ちの上限は9枚です。3筒（最大4枚・1000点）、6筒（最大3枚・1000点）、9筒（最大2枚・1000点）。生きた待ちに通常ロン役があります。指定した条件では鳴く方を選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。"
+  },
+  {
+    "id": "practice-call-advanced-030",
+    "difficulty": "advanced",
+    "category": "defense",
+    "title": "鳴き後の通常ロン条件",
+    "hand": "1m 2m 3m 5p 6p 2s 2s 4s 4s 4s 南 南 發",
+    "roundWind": "東",
+    "roundNumber": 2,
+    "seatWind": "西",
+    "turn": 13,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "doraIndicator": "8m",
+    "offered": "4p",
+    "offeredBy": "kamicha",
+    "context": "条件比較：他家の攻撃はないとします。表示された鳴き方と直後の打牌を比較し、今すぐ通常ロン可能な待ちが1種類以上ある生きたテンパイを取れる場合だけ鳴き、取れないならスルーします。これは一般的な実戦期待値の最適解を問うものではありません。",
+    "options": [
+      {
+        "action": "chi",
+        "consumed": [
+          "5p",
+          "6p"
+        ],
+        "discard": "發",
+        "merit": "面子を確定し、指定の打牌で形を進めます。",
+        "risk": "鳴くとリーチできず、組み替えの自由も減ります。",
+        "valuePlan": "生きた待ちに通常ロンできません。"
+      }
+    ],
+    "pass": {
+      "merit": "門前を維持して、次のツモで手を変えられます。",
+      "risk": "今の鳴きで進める機会を見送ります。",
+      "valuePlan": "完成した形とその時点の役・待ちを確認します。"
+    },
+    "recommendedAction": "pass",
+    "confidence": "high",
+    "explanation": "スルーは1シャンテン。チーして發を切るとテンパイで、見えていない待ちの上限は3枚です。2索（最大2枚・ロン不可）、南（最大1枚・ロン不可）。自分の捨て牌によるフリテンで、通常ロンできません。指定した条件ではスルーを選びます。",
+    "checkpoint": "形だけでなく、公開枚数・役・フリテンを確認します。",
+    "rivers": {
+      "self": [
+        "南"
+      ]
+    }
+  }
+]

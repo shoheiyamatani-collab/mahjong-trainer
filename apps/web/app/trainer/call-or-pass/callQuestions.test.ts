@@ -4,10 +4,10 @@ import { callQuestions } from "./callQuestions";
 import { applyCall, callSessionStats, compareCallQuestion, doraFromIndicator, forbiddenCallDiscards, knownQuestionCounts, legalCallForms, parseCallHistory, shuffleCallSession, validateCallQuestion } from "./callModel";
 
 describe("call-or-pass authored questions", () => {
-  it("has ten problems per difficulty and varied judgments", () => {
-    expect(callQuestions).toHaveLength(30);
-    expect(new Set(callQuestions.map((q) => q.id)).size).toBe(30);
-    for (const level of ["beginner", "intermediate", "advanced"] as const) expect(callQuestions.filter((q) => q.difficulty === level)).toHaveLength(10);
+  it("has 40 problems per difficulty and varied judgments", () => {
+    expect(callQuestions).toHaveLength(120);
+    expect(new Set(callQuestions.map((q) => q.id)).size).toBe(120);
+    for (const level of ["beginner", "intermediate", "advanced"] as const) expect(callQuestions.filter((q) => q.difficulty === level)).toHaveLength(40);
     expect(new Set(callQuestions.map((q) => q.category)).size).toBe(7);
     expect(callQuestions.filter((q) => q.category === "yakuhai").length).toBeLessThan(10);
   });

@@ -15,7 +15,7 @@ const relativeSeat = (seat: string, opponent: string) => winds[(winds.indexOf(se
 export function CallTrainingClient({ prepared }: { prepared: PreparedCallQuestion[] }) {
   const questions = useMemo(() => prepared.map((item) => item.question), [prepared]);
   const [difficulty, setDifficulty] = useState<CallDifficulty>("beginner");
-  const [session, setSession] = useState(() => questions.filter((q) => q.difficulty === "beginner"));
+  const [session, setSession] = useState(() => questions.filter((q) => q.difficulty === "beginner").slice(0, 10));
   const [answers, setAnswers] = useState<CallAnswer[]>([]);
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
@@ -80,7 +80,7 @@ export function CallTrainingClient({ prepared }: { prepared: PreparedCallQuestio
       <div className={styles.questionBody}><h2 id="call-question-title" ref={focusRef} tabIndex={-1}>この牌を鳴く？</h2><p className={styles.small}>自分の手牌 {data.comparison.pass.hand.length}枚{current.melds?.length ? ` + 副露${current.melds.length}組` : ""}</p><CallHand hand={data.comparison.pass.hand} melds={current.melds} />
       {current.rivers ? <div className={styles.rivers}><h3>判断に関係する河（抜粋）</h3>{Object.entries(current.rivers).map(([who, river]) => <div key={who}><span>{who === "self" ? "自分" : opponentLabels[who as keyof typeof opponentLabels]}{current.riichiBy === who ? "・リーチ" : ""}</span><TileStrip tiles={river!.map((tile) => tileAssetName(tile))} compact /></div>)}</div> : null}
       <div className={styles.offered}><TileStrip tiles={[tileAssetName(current.offered)]} /><p><strong>{opponentLabels[current.offeredBy]}</strong>が<strong>{callTileName(current.offered)}</strong>を切りました</p></div>
-      {data.multipleChiForms ? <p className={styles.small}>比較するチー：{[...current.options.find((o) => o.action === "chi")!.consumed, current.offered].sort().map(callTileName).join("・")} / 打牌：{callTileName(current.options.find((o) => o.action === "chi")!.discard)}</p> : null}
+      {current.id.startsWith("practice-call-") ? <div className={styles.small}>{current.options.map((o) => <p key={o.action}>比較する{actionLabels[o.action]}：{[...o.consumed, current.offered].map(callTileName).join("・")} / 打牌：{callTileName(o.discard)}</p>)}</div> : data.multipleChiForms ? <p className={styles.small}>比較するチー：{[...current.options.find((o) => o.action === "chi")!.consumed, current.offered].sort().map(callTileName).join("・")} / 打牌：{callTileName(current.options.find((o) => o.action === "chi")!.discard)}</p> : null}
       <div className={styles.answerActions} role="group" aria-label="鳴き判断">{(["pon", "chi", "pass"] as const).map((action) => {
         const available = action === "pass" || current.options.some((option) => option.action === action);
         return <button key={action} type="button" disabled={!ready || Boolean(answer) || !available} aria-pressed={answer?.action === action} title={!available ? "この牌・位置からは鳴けません" : actionLabels[action]} onClick={() => submit(action)}>{action === "pass" ? <Minus aria-hidden="true" /> : <Layers aria-hidden="true" />}{actionLabels[action]}</button>;

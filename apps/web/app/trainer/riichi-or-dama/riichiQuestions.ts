@@ -1,3 +1,4 @@
+import riichiExtra from "../strategicPractice/riichiExtra.json";
 import type { RiichiQuestion } from "./riichiModel";
 
 export const riichiHands = {
@@ -17,7 +18,7 @@ type RequiredQuestion = Pick<RiichiQuestion, "id" | "difficulty" | "category" | 
 const question = (data: RequiredQuestion & Partial<RiichiQuestion>): RiichiQuestion => ({ discard: "中", roundWind: "東", roundNumber: 2, seatWind: "南", turn: 7, wallTilesRemaining: 40, scores: [25000, 25000, 25000, 25000], doraIndicator: "白", riichiSticks: 0, confidence: "medium", context: "平場で打点も欲しい局面。他家のリーチ・副露はありません。宣言候補の牌は、現時点では危険と判断する情報がないものとします。", ...data });
 
 // Original teaching positions. Scoring is calculated; recommendations are editorial, not EV estimates.
-export const riichiQuestions: readonly RiichiQuestion[] = [
+export const originalRiichiQuestions: readonly RiichiQuestion[] = [
   question({ id: "b-ryanmen", difficulty: "beginner", category: "value", title: "良形で打点を上げる", hand: riichiHands.ryanmen, turn: 6, recommendedAction: "riichi",
     explanation: "3萬・6萬待ちで、ダマはタンヤオ・平和の2,000点。リーチで3,900点に上がります。まだ6巡目で大きな打点条件もないので、良形の攻撃手としてリーチ寄りです。", checkpoint: "待ちの広さと、リーチで増える点数をセットで見ます。" }),
   question({ id: "b-no-yaku", difficulty: "beginner", category: "yaku", title: "役なしテンパイはロンできない", hand: riichiHands.kanchan, turn: 9, recommendedAction: "riichi", confidence: "high",
@@ -100,5 +101,7 @@ export const riichiQuestions: readonly RiichiQuestion[] = [
     context: "子の大きなトップ。親リーチを受け、候補の中は親の現物です。失点回避を優先します。",
     explanation: "2筒・8萬のどちらにもタンヤオがあり、ダマでロンできます。今は大きなリードを守る局面なので、1,300点を2,600点にするために手を固定せず、次の危険牌に対応できるダマ寄りです。", checkpoint: "役牌シャンポンの片アガリと、タンヤオの両アガリを区別します。" })
 ];
+
+export const riichiQuestions: readonly RiichiQuestion[] = [...originalRiichiQuestions, ...(riichiExtra as RiichiQuestion[])];
 
 export const riichiRepresentativeIds = ["b-ryanmen", "b-partial-yaku", "m-early-change", "a-direct", "a-furiten"];

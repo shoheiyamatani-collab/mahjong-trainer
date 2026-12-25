@@ -15,7 +15,7 @@ import shared from "../call-or-pass/call.module.css";
 
 const path = "/trainer/riichi-or-dama";
 const title = "麻雀 リーチ？ダマ？トレーニング | 待ち・打点・点棒で判断を練習 | 雀フォリオ";
-const description = "リーチかダマかを初級・中級・上級の30問で練習。実際の13枚の牌姿で役、待ち、ロン・ツモ点数、フリテン、オーラス条件を比較する雀フォリオ独自の麻雀教材です。";
+const description = "リーチかダマかを初級・中級・上級の120問で練習。実際の13枚の牌姿で役、待ち、ロン・ツモ点数、フリテン、オーラス条件を比較する雀フォリオ独自の麻雀教材です。";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
 
 const sections: { heading: string; paragraphs: string[]; emphasis: ArticleEmphasis[] }[] = [
@@ -62,7 +62,7 @@ const sections: { heading: string; paragraphs: string[]; emphasis: ArticleEmphas
   {
     heading: "教材の前提と限界",
     paragraphs: [
-      "雀フォリオが作成した4人打ちの門前テンパイ30問です。宣言候補の1枚を切った後に残る13枚を表示し、打牌候補は別に示します。何切るそのものや相手の待ちを当てる問題ではありません。赤牌・カン・本場なし、通常の1翻縛り、持ち点1,000点以上かつツモ巡が残る条件を使います。",
+      "雀フォリオが作成した4人打ちの門前テンパイ120問です。宣言候補の1枚を切った後に残る13枚を表示し、打牌候補は別に示します。何切るそのものや相手の待ちを当てる問題ではありません。赤牌・カン・本場なし、通常の1翻縛り、持ち点1,000点以上かつツモ巡が残る条件を使います。",
       "河は判断に必要な部分だけで、他家の手牌は未知です。表示した現物以外の宣言牌は、危険と判断する情報がない前提です。数値は既存の待ち・点数計算による確定値、推奨は問題の目的に沿った編集判断です。期待値や相手の心理を推定するAIではありません。成績はこのブラウザだけに保存し、外部へ送信しません。"
     ],
     emphasis: [{ text: "推奨は問題の目的に沿った編集判断です", tone: "key" }, { text: "期待値や相手の心理を推定するAIではありません", tone: "caution" }]

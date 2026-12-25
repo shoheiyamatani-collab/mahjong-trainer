@@ -14,12 +14,12 @@ const prepared = (id: string) => prepareRiichiQuestion(find(id));
 const branch = (id: string, action: "riichi" | "dama") => prepared(id).branches.find((b) => b.action === action)!;
 
 describe("Riichi or dama teaching positions", () => {
-  it("has 30 unique, legal original positions and 10 questions per difficulty", () => {
-    expect(riichiQuestions).toHaveLength(30);
-    expect(new Set(riichiQuestions.map((q) => q.id)).size).toBe(30);
+  it("has 120 unique, legal positions and 40 per difficulty", () => {
+    expect(riichiQuestions).toHaveLength(120);
+    expect(new Set(riichiQuestions.map((q) => q.id)).size).toBe(120);
     for (const difficulty of ["beginner", "intermediate", "advanced"] as const) {
       const rows = riichiQuestions.filter((q) => q.difficulty === difficulty);
-      expect(rows).toHaveLength(10);
+      expect(rows).toHaveLength(40);
       expect(rows.some((q) => q.recommendedAction === "riichi")).toBe(true);
       expect(rows.some((q) => q.recommendedAction === "dama")).toBe(true);
     }

@@ -1,3 +1,4 @@
+import callExtra from "../strategicPractice/callExtra.json";
 import type { CallOption, CallQuestion, Tradeoff } from "./callModel";
 
 const pass = (merit: string, risk: string, valuePlan: string): Tradeoff => ({ merit, risk, valuePlan });
@@ -6,7 +7,7 @@ const chi = (consumed: CallOption["consumed"], discard: CallOption["discard"], m
 const question = (data: Pick<CallQuestion, "id" | "difficulty" | "category" | "title" | "hand" | "offered" | "options" | "pass" | "recommendedAction" | "explanation" | "checkpoint"> & Partial<CallQuestion>): CallQuestion => ({ roundWind: "東", roundNumber: 2, seatWind: "南", turn: 7, scores: [25000, 25000, 25000, 25000], doraIndicator: "8s", offeredBy: "kamicha", confidence: "high", context: "4人打ち・喰いタンあり・喰い替えなし。赤牌・本場・供託なし。誰もリーチしていません。", ...data });
 
 // Original teaching positions, not scraped game records. Recommendations are editorial judgments.
-export const callQuestions: readonly CallQuestion[] = [
+export const originalCallQuestions: readonly CallQuestion[] = [
   question({ id: "b-white-tenpai", difficulty: "beginner", category: "yakuhai", title: "役を作って両面テンパイ", hand: "456m34588p45s白白中", offered: "白", offeredBy: "toimen", turn: 9,
     options: [pon("白", "中", "白の役を確保し、両面テンパイに進めます。", "リーチはできなくなり、守備に使える手牌も減ります。", "白1翻。アガリ牌ごとの実点数は下で確認できます。")],
     pass: pass("門前を保ち、リーチで打点を上げられます。", "白がもう一度出る保証はなく、テンパイが遅れます。", "白とリーチを狙えますが、まだテンパイしていません。"), recommendedAction: "pon",
@@ -137,5 +138,7 @@ export const callQuestions: readonly CallQuestion[] = [
     pass: pass("リーチを加えて満貫以上を狙えます。", "十分な打点のある即テンパイを逃します。", "ダブ南・ドラ2・リーチなら5翻を狙えます。"), recommendedAction: "pon",
     explanation: "南場の南家なので、南は2翻の役牌です。ドラ8筒を2枚持ち、ポンしても4翻の両面テンパイになるため、今回は速度を優先するポン寄りです。4翻30符は7,700点で、常に満貫とは限らない点も確認しましょう。", checkpoint: "役の翻数、ドラの枚数、符を分けて数えます。" })
 ];
+
+export const callQuestions: readonly CallQuestion[] = [...originalCallQuestions, ...(callExtra as CallQuestion[])];
 
 export const callRepresentativeIds = ["b-white-tenpai", "b-no-yaku", "m-white-early", "m-white-late", "a-defense"];

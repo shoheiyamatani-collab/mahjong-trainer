@@ -90,7 +90,7 @@ export const practicalLearningGuides: LearningGuide[] = [
       { prompt: "下家だけがリーチ。下家の河には東がある", tiles: tiles(practicalGuideHands.defense), conditions: "他家のリーチはなし。下家の河の抜粋は1萬・8萬・9筒・4索・東。", answer: "東を、下家への現物として切れます", explanation: "東はリーチ者が捨てた牌です。手牌に2枚あるので、もう1枚を次巡の守備に残せます。ただし他の2人に対する安全は保証していません。" },
       { prompt: "対面もリーチし、両者の河に東がある", tiles: tiles(practicalGuideHands.defense), conditions: "下家と対面がリーチ。両者がそれぞれ東を1枚捨てています。自分の東2枚を含めて計4枚です。", answer: "東は2人のリーチ者に対する共通の現物です", explanation: "相手を一人ずつ確認すると、東は両者にロンされない牌です。自分の牌と2人の河で計4枚となり、牌の枚数にも矛盾はありません。" }
     ] },
-    toolLink: { href: "/trainer/push-or-fold", label: "押す？オリる？を60問で練習", description: "手牌価値と失点リスクを比べた後、守備の最初の一打を相手ごとの安全情報で確認できます。" },
+    toolLink: { href: "/trainer/push-or-fold", label: "押す？オリる？を120問で練習", description: "手牌価値と失点リスクを比べた後、守備の最初の一打を相手ごとの安全情報で確認できます。" },
     relatedSlugs: ["genbutsu-suji-kabe", "suji-defense", "kabe-defense", "furiten-basics"]
   },
   {
@@ -115,7 +115,7 @@ export const practicalLearningGuides: LearningGuide[] = [
       { prompt: "この両面手は、ダマでもロンできる？", tiles: tiles(practicalGuideHands.ryanmen), conditions: "東場・南家、門前、ドラなし。捨て牌・見逃しによるフリテンはありません。", answer: "できます。ロンはダマ2000点、リーチ3900点", explanation: "3萬または6萬でタンヤオ・平和が成立します。リーチの1翻による打点上昇と、以後手を固定する制約を比べます。" },
       { prompt: "このカンチャン手は、役なしのままダマロンできる？", tiles: tiles(practicalGuideHands.kanchan), conditions: "東場・南家、門前、ドラなし。4萬待ち。海底・河底などの偶然役はないものとします。", answer: "通常のロンはできません。リーチなら1翻40符1300点", explanation: "789索があるのでタンヤオではなく、カンチャンなので平和もありません。ダマのままでもツモなら門前清自摸和が付きますが、ロンとは条件が違います。" }
     ] },
-    toolLink: { href: "/trainer/riichi-or-dama", label: "リーチ？ダマ？を30問で練習", description: "役・待ち・巡目・点棒から選び、回答後にリーチとダマのロン・ツモ点数を比較できます。" },
+    toolLink: { href: "/trainer/riichi-or-dama", label: "リーチ？ダマ？を120問で練習", description: "役・待ち・巡目・点棒から選び、回答後にリーチとダマのロン・ツモ点数を比較できます。" },
     relatedSlugs: ["furiten-basics", "good-shape-rate", "orasu-score-conditions", "fu-calculation"]
   },
   {

@@ -1,6 +1,6 @@
 import { calculateTileCombos, comboMetricValue, comboVisibleCountsFromIds, createSeededRandom, emptyCounts, tileIndex, validateComboInput, type ComboInput, type ComboMetric, type ComboModel, type ComboResult } from "@mahjong-trainer/mahjong-core";
 import { makePushFoldQuestion } from "../push-or-fold/pushFoldFactory";
-import { pushFoldSpecs } from "../push-or-fold/pushFoldQuestions";
+import { originalPushFoldSpecs as pushFoldSpecs } from "../push-or-fold/pushFoldQuestions";
 import type { PushFoldQuestion } from "../push-or-fold/pushFoldTypes";
 import { seats } from "../push-or-fold/pushFoldTypes";
 

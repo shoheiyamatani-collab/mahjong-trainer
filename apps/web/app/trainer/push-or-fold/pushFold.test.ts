@@ -31,9 +31,9 @@ describe("push or fold corpus", () => {
       expect(push.values.every((wait) => wait.ron && wait.ron.totalPoints >= (question.seatWind === "東" ? 12000 : 8000))).toBe(true);
     }
   });
-  it("has 20 reviewed, unique questions per level and deterministic snapshots", () => {
-    expect(new Set(pushFoldSpecs.map((q) => q.id)).size).toBe(60);
-    for (const level of ["beginner", "intermediate", "advanced"]) expect(pushFoldSpecs.filter((q) => q.difficulty === level)).toHaveLength(20);
+  it("has 40 reviewed, unique questions per level and deterministic snapshots", () => {
+    expect(new Set(pushFoldSpecs.map((q) => q.id)).size).toBe(120);
+    for (const level of ["beginner", "intermediate", "advanced"]) expect(pushFoldSpecs.filter((q) => q.difficulty === level)).toHaveLength(40);
     expect(make("beginner-01")).toEqual(make("beginner-01"));
   });
   it("is discoverable from the trainer catalogue and stays indexed in review mode", () => {
