@@ -129,7 +129,7 @@ describe("single-round training model",()=>{
     expect(p.get("redhand")).toBe(countTiles(record.hand,true).join(","));
     expect(p.get("redriver")).toBe(countTiles(first.river,true).join(","));
     expect(p.get("redindicators")).toBe(countTiles([next.deal.indicator],true).join(","));
-    expect(p.get("draws")).toBe("16");expect(p.get("strategy")).toBe("dama");
+    expect(p.get("draws")).toBe("16");expect(p.get("strategy")).toBe("riichi");
   });
   it("ends on a closed tsumo and calculates the real nondealer payments",()=>{
     const used=new Set<number>();
@@ -177,7 +177,7 @@ describe("three-level discard feedback",()=>{
     expect(gradeDiscard(poor,[base,poor]).grade).toBe("poor");
     const red=row(16,2,20,0),regular=row(17,2,20,1);expect(gradeDiscard(red,[red,regular])).toMatchObject({grade:"poor",recommended:regular});
   });
-  it("uses beta actual conditional dama scores only after discard, with exact physical known tiles",()=>{
+  it("uses beta actual conditional riichi/ura scores only after discard, with exact physical known tiles",()=>{
     const used=new Set<number>();const physical=(t:Tile)=>{const id=[1,2,3,0].map(n=>tileIndex(t)*4+n).find(x=>!used.has(x))!;used.add(id);return id;};
     const concealed=(["1m","2m","3m","4m","5m","1p","2p","3p","5p","5p","1s","2s","3s"] as Tile[]).map(physical),indicator=physical("4m"),draw=physical("東");
     const remain=Array.from({length:136},(_,i)=>i).filter(i=>!used.has(i));
@@ -185,8 +185,9 @@ describe("three-level discard feedback",()=>{
     const rows=candidateAnalysis(state);expect(rows.every(c=>c.averagePoints===undefined)).toBe(true);
     const valued=evaluateCandidateValues(state,rows);const hand=currentHand(state);
     const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),indicators:countTiles([indicator]),roundWind:"東",seatWind:"南",draws:17,estimateUra:true,redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:emptyCounts(),indicators:countTiles([indicator],true)}});
-    for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoDama??null:c.shanten===1?b.oneShanten?.withRedDamaAverage??null:null);}
+    for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b.oneShanten?.withRedAverage??null:null);}
     expect(valued.some(c=>c.shanten===0&&c.averagePoints!=null)).toBe(true);
+    expect(beta.some(b=>b.redAverages?.withRed.tsumoRiichi!=null&&b.redAverages.withRed.tsumoDama!=null&&b.redAverages.withRed.tsumoRiichi>b.redAverages.withRed.tsumoDama)).toBe(true);
     expect(valued.some(c=>c.shanten===1&&c.averagePoints!=null)).toBe(true);
     const r=finalizeDiscard(state,draw).records[0]!;expect(r.feedback.grade).toBeDefined();expect(r.selected.averagePoints).not.toBeNull();
   });

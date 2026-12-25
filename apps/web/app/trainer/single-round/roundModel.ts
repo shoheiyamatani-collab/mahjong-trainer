@@ -132,7 +132,7 @@ export function candidateAnalysis(state: RoundState): Candidate[] {
     return {id, tile:kind(id), red:isRed(id), shanten:p.shanten, ukeireCount:p.ukeireCount, ukeire:p.ukeire, dora:totalDora(after, state.deal.indicator)};
   }).sort((a,b) => a.shanten-b.shanten || b.ukeireCount-a.ukeireCount || b.dora-a.dora || a.id-b.id);
 }
-/** Conditional hand value, not EV: closed self-draw, no riichi/ura, known tiles only.
+/** Conditional hand value, not EV: beta default red/riichi self-draw with expected ura; known tiles only.
  * Same-shanten tenpai and one-shanten scores are available; farther from tenpai stays unestimated. */
 export function evaluateCandidateValues(state: RoundState, candidates: Candidate[]): Candidate[] {
   if (!candidates.some(c=>c.shanten<=1)) return candidates;
@@ -141,7 +141,7 @@ export function evaluateCandidateValues(state: RoundState, candidates: Candidate
     roundWind:"東",seatWind:"南",draws:Math.max(0,MAX_DRAWS-state.drawIndex-1),estimateUra:true,
     redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:countTiles(river,true),indicators:countTiles(indicators,true)}});
   return candidates.map(c=>{const b=beta.find(x=>x.discard===c.tile && Boolean(x.discardRed)===c.red);
-    return {...c,averagePoints:c.shanten===0?b?.redAverages?.withRed.tsumoDama??null:c.shanten===1?b?.oneShanten?.withRedDamaAverage??null:null};});
+    return {...c,averagePoints:c.shanten===0?b?.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b?.oneShanten?.withRedAverage??null:null};});
 }
 export type DiscardGrade = "good" | "near" | "poor";
 export interface DiscardFeedback { grade: DiscardGrade; reason: string; recommended: Candidate }
@@ -193,7 +193,7 @@ export function checkerHref(record: TurnRecord, indicator: PhysicalTile) {
   return "/analysis/mahjong-tool/beta?" + new URLSearchParams({
     hand:countTiles(hand).join(","), river:countTiles(river).join(","), indicators:countTiles(indicators).join(","),
     redhand:countTiles(hand,true).join(","), redriver:countTiles(river,true).join(","), redindicators:countTiles(indicators,true).join(","),
-    round:"東", seat:"南", draws:String(MAX_DRAWS - record.drawIndex - 1), strategy:"dama",
+    round:"東", seat:"南", draws:String(MAX_DRAWS - record.drawIndex - 1), strategy:"riichi",
   });
 }
 export function speedStatus(r: TurnRecord) {

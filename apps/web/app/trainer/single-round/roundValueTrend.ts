@@ -1,5 +1,5 @@
 import { chiitoitsuShanten, tanyaoShanten, toitoiShanten, sanshokuShanten, ikkitsuukanShanten, flushTargetShanten, normalShanten, tileIndex, type Counts34, type FlushSuit } from "@mahjong-trainer/mahjong-core";
-import { countTiles, type Candidate, type PhysicalTile, type TurnRecord } from "./roundModel";
+import { countTiles, gradeDiscard, type Candidate, type PhysicalTile, type TurnRecord } from "./roundModel";
 
 export type TrendDirection="high"|"normal"|"low";
 export type RoleDistance={name:string;han:number;shanten:number;gap:number};
@@ -34,11 +34,17 @@ export function valueTrendEvidence(counts:Counts34,available:Counts34,candidate:
   // This integer is an internal ordinal index, not a number of han, points, or likelihood.
   return {dora:candidate.dora,role,rankIndex:2*candidate.dora+(role?units(role):0)};
 }
+/** The ordinal difference of two units is the weight of one retained dora.
+ * A single-unit change (e.g. a close minor yaku route) is deliberately not graded as a trend. */
+export const TREND_MIN_GAP=2;
 export function rankTrendGroup(items:readonly TrendEvidence[]):ValueTrend[]{
+  const scores=items.map(x=>x.rankIndex).sort((a,b)=>a-b);
+  const middle=Math.floor(scores.length/2);
+  const baseline=scores.length%2?scores[middle]!:((scores[middle-1]??0)+(scores[middle]??0))/2;
   return items.map(item=>{
     const tied=items.filter(x=>x.rankIndex===item.rankIndex).length>1;
-    const sameOrSingle=items.length<=1||items.every(x=>x.rankIndex===item.rankIndex);
-    const direction:TrendDirection=sameOrSingle?"normal":items.every(x=>x.rankIndex<=item.rankIndex)?"high":items.every(x=>x.rankIndex>=item.rankIndex)?"low":"normal";
+    const delta=item.rankIndex-baseline;
+    const direction:TrendDirection=items.length<=1||tied||Math.abs(delta)<TREND_MIN_GAP?"normal":delta>0?"high":"low";
     return {...item,direction,groupSize:items.length,tied};
   });
 }
@@ -49,7 +55,7 @@ export function trendsForRound(record:TurnRecord,indicator:PhysicalTile):Map<str
   const available=known.map(n=>4-n);
   const groups=new Map<number,Array<{candidate:Candidate;evidence:TrendEvidence}>>();
   for(const c of record.candidates){
-    if(c.shanten<2||c.averagePoints!=null)continue;
+    if(c.shanten<2||c.averagePoints!=null||gradeDiscard(c,record.candidates).grade==="poor")continue;
     const after=countTiles(record.hand.filter(id=>id!==c.id));
     const group=groups.get(c.shanten)??[];
     group.push({candidate:c,evidence:valueTrendEvidence(after,available,c)});groups.set(c.shanten,group);
