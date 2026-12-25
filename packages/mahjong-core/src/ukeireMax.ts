@@ -1,10 +1,6 @@
 import { analyzeDiscards, bestDiscardsForReview, type DiscardAnalysis } from "./analyzer";
-import { type Counts34, type Tile, countsToTiles, parseHand, sortedHandText, tileIndex, validateCounts } from "./tiles";
+import { type Counts34, type Tile, countsToTiles, parseHand, tileIndex, validateCounts } from "./tiles";
 
-import trainingBank from "./ukeireTrainingBank.json";
-
-export const UKEIRE_TRAINING_BANK_SIZE = trainingBank.length;
-let keyedTrainingBank: Array<{ counts: Counts34; key: string }> | undefined;
 const NUMBER_TILE_COUNT = 27;
 const MIN_BEST_UKEIRE_TYPES = 6;
 const DEFAULT_MAX_ATTEMPTS = 1000;
@@ -535,22 +531,4 @@ function shuffleStrings(values: string[], rng: () => number): string[] {
     [seeds[i], seeds[j]] = [seeds[j]!, seeds[i]!];
   }
   return seeds;
-}
-
-/** Verified bank for the public training mode. Other callers retain the legacy free generator. */
-export function generateVettedUkeireMaxQuestion(
-  rng: () => number = Math.random,
-  recentHands: string[] = []
-): UkeireMaxQuestion {
-  const recent = new Set(recentHands);
-  const keyed = keyedTrainingBank ??= trainingBank.map((entry) => {
-    const counts = parseHand(entry.hand);
-    return { counts, key: sortedHandText(counts) };
-  });
-  const available = keyed.filter((entry) => !recent.has(entry.key));
-  const pool = available.length ? available : keyed;
-  const entry = pool[Math.floor(rng() * pool.length)]!;
-  const question = buildUkeireMaxQuestion(entry.counts.slice());
-  if (!question) throw new Error("Invalid vetted ukeire training question.");
-  return question;
 }

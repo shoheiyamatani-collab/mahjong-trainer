@@ -12,6 +12,7 @@ import { CHECKER_SAMPLE_HAND, SCORE_SAMPLE_HAND, scoreLearningExamples } from ".
 import { trainerScoreExamples } from "./trainerScoreExamples";
 import { calculateScoreDoraIndicators } from "./scoreDoraIndicators";
 import scoreQuestionAdditions from "./scoreQuestionAdditions.json";
+import { beginnerIishantenTrainingProblems, generateVettedChinitsuQuestion, CHINITSU_TRAINING_BANK_SIZE, UKEIRE_TRAINING_BANK_SIZE, generateVettedUkeireMaxQuestion } from "@mahjong-trainer/mahjong-core/training-banks";
 import { TrainerLearningContent, TrainerPortal } from "./TrainerLearningContent";
 import {
   getTrainerDefinition,
@@ -22,7 +23,6 @@ import {
   addTile,
   analyzeDiscards,
   bestDiscardsForReview,
-  beginnerIishantenTrainingProblems,
   buildBeginnerIishantenQuestion,
   buildSevenShapeQuestion,
   buildSevenShapeTrainingQuestion,
@@ -37,10 +37,6 @@ import {
   evaluateChinitsuWaitAnswer,
   evaluateSevenShapeAnswer,
   evaluateUkeireMaxAnswer,
-  generateVettedChinitsuQuestion,
-  CHINITSU_TRAINING_BANK_SIZE,
-  UKEIRE_TRAINING_BANK_SIZE,
-  generateVettedUkeireMaxQuestion,
   generateHardUkeireMaxQuestion,
   generateSevenShapeQuestion,
   nextChinitsuSuit,

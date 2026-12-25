@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
-  analyzeDiscards, beginnerIishantenProblems, beginnerIishantenTrainingProblems,
+  analyzeDiscards, beginnerIishantenProblems,
   buildUkeireMaxQuestion, chinitsuHandKey, evaluateDifficultUkeireQuestion,
-  EXTENDED_SEVEN_SHAPE_PATTERNS, generateVettedChinitsuQuestion, generateVettedUkeireMaxQuestion,
+  EXTENDED_SEVEN_SHAPE_PATTERNS,
   getSevenShapePatterns, HARD_UKEIRE_QUESTION_CONFIG, isObviousIsolatedTile,
   normalShanten, parseBeginnerIishantenHand, parseBeginnerIishantenTile, parseChinitsuHand,
   parseHand, SEVEN_SHAPE_PATTERNS, sortedHandText, tileIndex, tileName,
   validateSevenShapePattern, type Counts34,
 } from "../src";
+import { beginnerIishantenTrainingProblems, generateVettedChinitsuQuestion, generateVettedUkeireMaxQuestion } from "../src/trainingBanks";
 import ukeireBank from "../src/ukeireTrainingBank.json";
 import beginnerBank from "../src/beginnerIishantenBank.json";
 import chinitsuBank from "../src/chinitsuTrainingBank.json";
