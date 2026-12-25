@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { analyzeHandProgress, doraFromIndicator, type Tile } from "@mahjong-trainer/mahjong-core";
 import { getTileName, tileAssetName, tileImagePath } from "../../components/TileFigures";
 import { advanceDraw, checkerHref, countTiles, currentDraw, currentHand, finalizeDiscard, isRed, kind, MAX_DRAWS, ROUND_BANK_SIZE, nextRoundNumber, GRADE_SYMBOL, gradeDiscard, startRound, totalDora, type Candidate, type DiscardGrade, type PhysicalTile, type TurnRecord } from "./roundModel";
+import { trendsForRound, trendForCandidate, trendCompactRole, trendReason, TREND_LABEL, type ValueTrend } from "./roundValueTrend";
 import styles from "./singleRound.module.css";
 
 const name = (id:PhysicalTile) => getTileName(tileAssetName(kind(id),isRed(id)));
@@ -19,18 +20,23 @@ const GRADE_LABEL:Record<DiscardGrade,string>={good:"良い打牌",near:"比較�
 function GradeMark({grade}:{grade:DiscardGrade}) {
   return <span className={styles.gradeMark} data-grade={grade} aria-label={GRADE_LABEL[grade]}>{GRADE_SYMBOL[grade]}</span>;
 }
-function CandidateRow({candidate, selected, speed, grade}: {candidate:Candidate; selected:boolean; speed:boolean; grade:DiscardGrade}) {
+function CandidateValue({candidate,trend}:{candidate:Candidate;trend?:ValueTrend}) {
+  if(!trend)return <>{averageLabel(candidate)}</>;
+  return <span className={styles.trendValue} data-trend={trend.direction} title={trendReason(trend)} aria-label={`打点傾向 ${TREND_LABEL[trend.direction]}、${trendReason(trend)}`}><strong>{TREND_LABEL[trend.direction]}</strong><small>{trendCompactRole(trend)}</small></span>;
+}
+function CandidateRow({candidate, selected, speed, grade, trend}: {candidate:Candidate; selected:boolean; speed:boolean; grade:DiscardGrade; trend?:ValueTrend}) {
   return <div className={styles.compareRow} data-selected={selected || undefined} data-best={speed || undefined} data-candidate-grade={grade} data-candidate-id={candidate.id}>
     <div className={styles.rowTile}><GradeMark grade={grade}/><Picture id={candidate.id}/><span className={styles.rowRole}>{selected ? "選択" : ""}</span></div>
-    <strong>{shantenLabel(candidate.shanten)}</strong><span>{candidate.ukeire.length}種 <b>{candidate.ukeireCount}牌</b></span><span>{candidate.dora}枚</span><span>{averageLabel(candidate)}</span>
+    <strong>{shantenLabel(candidate.shanten)}</strong><span>{candidate.ukeire.length}種 <b>{candidate.ukeireCount}牌</b></span><span>{candidate.dora}枚</span><span><CandidateValue candidate={candidate} trend={trend}/></span>
   </div>;
 }
 const averageLabel=(c:Candidate)=>c.averagePoints==null?"未算出":`${Math.round(c.averagePoints).toLocaleString("ja-JP")}点`;
-function ComparePick({candidate,label,grade}:{candidate:Candidate;label:string;grade:DiscardGrade}) {
+function ComparePick({candidate,label,grade,trend}:{candidate:Candidate;label:string;grade:DiscardGrade;trend?:ValueTrend}) {
   return <div className={styles.pickCard} data-candidate-grade={grade}><div className={styles.pickHeading}><span>{label}</span><GradeMark grade={grade}/></div><div className={styles.picked}><Picture id={candidate.id}/><strong>{name(candidate.id)}</strong></div>
-    <dl><div><dt>シャンテン</dt><dd>{shantenLabel(candidate.shanten)}</dd></div><div><dt>受け入れ</dt><dd>{candidate.ukeire.length}種 {candidate.ukeireCount}牌</dd></div><div><dt>保有ドラ</dt><dd>{candidate.dora}枚</dd></div><div><dt>平均打点</dt><dd>{averageLabel(candidate)}</dd></div></dl></div>;
+    <dl><div><dt>シャンテン</dt><dd>{shantenLabel(candidate.shanten)}</dd></div><div><dt>受け入れ</dt><dd>{candidate.ukeire.length}種 {candidate.ukeireCount}牌</dd></div><div><dt>保有ドラ</dt><dd>{candidate.dora}枚</dd></div><div><dt>{trend?"打点傾向":"平均打点"}</dt><dd><CandidateValue candidate={candidate} trend={trend}/></dd></div></dl></div>;
 }
 function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}) {
+  const trends=useMemo(()=>trendsForRound(record,indicator),[record,indicator]);
   const best=(c:Candidate)=>c.shanten===record.bestShanten && c.ukeireCount===record.bestUkeire;
   const same=(c:Candidate)=>c.tile===record.selected.tile && c.red===record.selected.red;
   const rows = record.candidates.slice(0,3);
@@ -43,13 +49,13 @@ function Review({record, indicator}: {record:TurnRecord; indicator:PhysicalTile}
       <div className={styles.gradeBadge} data-grade={grade}><strong>{GRADE_SYMBOL[grade]}</strong><span>{grade==="good"?"良い打牌":grade==="near"?"比較したい打牌":"改善したい打牌"}</span></div>
       <h2>第{record.drawIndex+1}巡の打牌</h2>
       <p className={styles.gradeReason}>{record.feedback.reason}</p>
-      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade}/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)}/>}</div>
+      <div className={styles.pickGrid} aria-label="打牌候補の比較"><ComparePick candidate={record.selected} label="あなたの打牌" grade={grade} trend={trendForCandidate(trends,record.selected)}/>{grade!=="good"&&<ComparePick candidate={record.feedback.recommended} label="こちらも比較" grade={gradeOf(record.feedback.recommended)} trend={trendForCandidate(trends,record.feedback.recommended)}/>}</div>
       {record.selected.ukeire.length > 0 && <div className={styles.waitLine}><span>{record.selected.shanten===0 ? "和了牌" : "有効牌"}</span><div>{record.selected.ukeire.map(e=><span key={e.tile}><TypePicture tile={e.tile}/><small>{e.remaining}</small></span>)}</div></div>}
     </div>
-    <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>平均打点</span></div>
-    <div>{rows.map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)}/>)}</div>
-    {record.candidates.length>rows.length && <details className={styles.details}><summary>ほかの打牌候補を比較</summary>{record.candidates.filter(c=>!rows.some(r=>r.tile===c.tile&&r.red===c.red)).map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)}/>)}</details>}
-    <p className={styles.hint}>平均打点：門前ツモ（リーチ・裏ドラなし）の条件付き平均。2シャンテン以上は未算出。</p>
+    <div className={styles.compareHead}><span>打牌</span><span>向聴数</span><span>有効牌</span><span>ドラ</span><span>{trends.size===record.candidates.length?"打点傾向":trends.size?"打点・傾向":"平均打点"}</span></div>
+    <div>{rows.map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)} trend={trendForCandidate(trends,c)}/>)}</div>
+    {record.candidates.length>rows.length && <details className={styles.details}><summary>ほかの打牌候補を比較</summary>{record.candidates.filter(c=>!rows.some(r=>r.tile===c.tile&&r.red===c.red)).map(c=><CandidateRow key={c.tile+String(c.red)} candidate={c} selected={same(c)} speed={best(c)} grade={gradeOf(c)} trend={trendForCandidate(trends,c)}/>)}</details>}
+    <p className={styles.hint}>平均打点：門前ツモ（リーチ・裏ドラなし）の条件付き平均。2向聴以上の打点傾向は同向聴間のドラ・手役距離（+0/+1）の相対目安で、役成立や点数を保証しません。</p>
     <Link className={styles.link} href={checkerHref(record,indicator)} target="_blank" rel="noopener">この打牌を牌理チェッカー改で比較 ↗</Link>
   </section>;
 }
