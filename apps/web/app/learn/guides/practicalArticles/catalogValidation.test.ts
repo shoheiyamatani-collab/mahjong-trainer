@@ -57,7 +57,7 @@ describe("30 practical article catalog and release gating", () => {
 
   it("connects every complete article to the existing library and valid destinations", () => {
     const library = buildGuideLibrary(guides);
-    expect(library).toHaveLength(53 + fieldGuides.length);
+    expect(library).toHaveLength(54 + fieldGuides.length);
     for (const guide of practicalLearningGuides) {
       expect(library.some((item) => item.slug === guide.slug)).toBe(true);
       expect(guide.relatedSlugs.length).toBeGreaterThanOrEqual(2);
