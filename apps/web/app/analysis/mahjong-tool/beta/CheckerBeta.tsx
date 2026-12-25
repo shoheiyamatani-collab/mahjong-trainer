@@ -209,6 +209,7 @@ export default function CheckerBeta() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const hand = decodeCounts(q.get("hand"));
+    if (q.get("strategy") === "dama") setStrategy("dama");
     if (hand) {
       const base = emptyCheckerBetaInput();
       const restore = (part: "hand" | "visible" | "river" | "indicators", counts: number[]) => {
@@ -238,7 +239,7 @@ export default function CheckerBeta() {
       next.onmessage = (event: MessageEvent<{ results?: BetaCandidate[]; error?: string }>) => {
         setBusy(false); next?.terminate();
         if (event.data.error) setError(event.data.error);
-        else { setResults(event.data.results ?? []); setSubmitted(input); window.history.replaceState(null, "", `?${queryFor(input)}`); }
+        else { setResults(event.data.results ?? []); setSubmitted(input); const restored = new URLSearchParams(queryFor(input)); if (new URLSearchParams(window.location.search).get("strategy") === "dama") restored.set("strategy", "dama"); window.history.replaceState(null, "", `?${restored.toString()}`); }
       };
       next.onerror = () => { setBusy(false); setError("解析処理を開始できませんでした。"); next?.terminate(); };
       next.postMessage(input);

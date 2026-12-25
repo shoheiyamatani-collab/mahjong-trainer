@@ -129,7 +129,7 @@ describe("single-round training model",()=>{
     expect(p.get("redhand")).toBe(countTiles(record.hand,true).join(","));
     expect(p.get("redriver")).toBe(countTiles(first.river,true).join(","));
     expect(p.get("redindicators")).toBe(countTiles([next.deal.indicator],true).join(","));
-    expect(p.get("draws")).toBe("16");
+    expect(p.get("draws")).toBe("16");expect(p.get("strategy")).toBe("dama");
   });
   it("ends on a closed tsumo and calculates the real nondealer payments",()=>{
     const used=new Set<number>();

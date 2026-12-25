@@ -193,7 +193,7 @@ export function checkerHref(record: TurnRecord, indicator: PhysicalTile) {
   return "/analysis/mahjong-tool/beta?" + new URLSearchParams({
     hand:countTiles(hand).join(","), river:countTiles(river).join(","), indicators:countTiles(indicators).join(","),
     redhand:countTiles(hand,true).join(","), redriver:countTiles(river,true).join(","), redindicators:countTiles(indicators,true).join(","),
-    round:"東", seat:"南", draws:String(MAX_DRAWS - record.drawIndex - 1),
+    round:"東", seat:"南", draws:String(MAX_DRAWS - record.drawIndex - 1), strategy:"dama",
   });
 }
 export function speedStatus(r: TurnRecord) {
