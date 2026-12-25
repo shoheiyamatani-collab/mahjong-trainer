@@ -41,15 +41,15 @@ export type TrainerDefinition = {
 };
 
 export const standaloneTrainerDefinitions = [{
-  slug: "single-round", category: "牌効率" as const, title: "一局何切る",
+  slug: "single-round", category: "牌効率" as const, title: "一局何切る β版",
   level: "初級〜上級", focus: "ツモごとの打牌で、和了までの手作りを練習",
   description: "固定の10局で毎巡の打牌を○△×で評価し、受け入れと平均打点を比べながらツモ和了を目指します。",
-  screenshot: { src: "/tool-screenshots/trainer-single-round.png", alt: "一局何切るの打牌評価と受け入れ・平均打点比較", width: 720, height: 450 }
+  screenshot: { src: "/tool-screenshots/trainer-single-round.png", alt: "一局何切る β版の打牌評価と受け入れ・平均打点比較", width: 720, height: 450 }
 }, {
-  slug: "skill-diagnosis", category: "牌効率" as const, title: "麻雀実力診断",
+  slug: "skill-diagnosis", category: "牌効率" as const, title: "麻雀実力診断 β版",
   level: "全レベル", focus: "4分野の得意・苦手を確認",
   description: "24問で牌効率・打点・待ち・点数計算の理解度を測り、レーダーチャートと復習で次の課題を見つけます。",
-  screenshot: { src: "/tool-screenshots/trainer-skill-diagnosis.png", alt: "麻雀実力診断のレーダーチャートと分野別スコア", width: 717, height: 653 }
+  screenshot: { src: "/tool-screenshots/trainer-skill-diagnosis.png", alt: "麻雀実力診断 β版のレーダーチャートと分野別スコア", width: 717, height: 653 }
 }, {
   slug: "highest-score", category: "牌効率" as const, title: "最高打点何切る",
   level: "中級〜上級", focus: "同じシャンテン数で平均打点を比較",

@@ -24,7 +24,7 @@ describe("shared tool catalog", () => {
     }
   });
   it("lists both new trainers with searchable titles, accessible cards and NEW badges", () => {
-    for (const [id, title] of [["single-round", "一局何切る"], ["skill-diagnosis", "麻雀実力診断"]]) {
+    for (const [id, title] of [["single-round", "一局何切る β版"], ["skill-diagnosis", "麻雀実力診断 β版"]]) {
       const item = items.find(entry => entry.id === id)!;
       expect(item).toMatchObject({ title, href: `/trainer/${id}`, training: true, badge: "NEW" });
       expect(filterTools(items, title)).toContain(item);
