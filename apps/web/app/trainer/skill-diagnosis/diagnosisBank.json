@@ -1,0 +1,6156 @@
+[
+  {
+    "id": "efficiency-11115m67778999p8s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "11115m67778999p8s",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "1m",
+      "5m",
+      "6p",
+      "7p",
+      "7p",
+      "7p",
+      "8p",
+      "9p",
+      "9p",
+      "9p",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8s",
+      "1m",
+      "5m"
+    ],
+    "correct": [
+      "1m"
+    ],
+    "multi": false,
+    "explanation": "1萬切り：10種35枚、5萬切り：7種24枚、8索切り：7種24枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-111157m67778899p",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "111157m67778899p",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "1m",
+      "5m",
+      "7m",
+      "6p",
+      "7p",
+      "7p",
+      "7p",
+      "8p",
+      "8p",
+      "9p",
+      "9p"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "7m",
+      "6p",
+      "1m"
+    ],
+    "correct": [
+      "1m"
+    ],
+    "multi": false,
+    "explanation": "1萬切り：8種22枚、6筒切り：4種9枚、7萬切り：3種9枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-1235678m3455p889s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "1235678m3455p889s",
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "8s",
+      "8s",
+      "9s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "5m",
+      "5p",
+      "9s"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：14種45枚、5筒切り：10種32枚、5萬切り：9種29枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-666m46789p444478s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "666m46789p444478s",
+    "hand": [
+      "6m",
+      "6m",
+      "6m",
+      "4p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "4s",
+      "4s",
+      "4s",
+      "4s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "4s",
+      "6p",
+      "4p"
+    ],
+    "correct": [
+      "4s"
+    ],
+    "multi": false,
+    "explanation": "4索切り：8種27枚、4筒切り：4種14枚、6筒切り：3種11枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-55677m244457p789s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "55677m244457p789s",
+    "hand": [
+      "5m",
+      "5m",
+      "6m",
+      "7m",
+      "7m",
+      "2p",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "7p",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "2p",
+      "7p",
+      "5m"
+    ],
+    "correct": [
+      "2p"
+    ],
+    "multi": false,
+    "explanation": "2筒切り：9種29枚、5萬切り：5種17枚、7筒切り：5種17枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-2222456789m56p45s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "2222456789m56p45s",
+    "hand": [
+      "2m",
+      "2m",
+      "2m",
+      "2m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m",
+      "5p",
+      "6p",
+      "4s",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "5s",
+      "5p",
+      "2m"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：8種28枚、5筒切り：3種11枚、5索切り：3種11枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-23m78p2455666778s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "23m78p2455666778s",
+    "hand": [
+      "2m",
+      "3m",
+      "7p",
+      "8p",
+      "2s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "7p",
+      "2m",
+      "2s"
+    ],
+    "correct": [
+      "2s"
+    ],
+    "multi": false,
+    "explanation": "2索切り：8種28枚、2萬切り：4種14枚、7筒切り：4種14枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-23345m5679p35666s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "23345m5679p35666s",
+    "hand": [
+      "2m",
+      "3m",
+      "3m",
+      "4m",
+      "5m",
+      "5p",
+      "6p",
+      "7p",
+      "9p",
+      "3s",
+      "5s",
+      "6s",
+      "6s",
+      "6s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3s",
+      "2m",
+      "9p"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：10種33枚、3索切り：6種21枚、2萬切り：4種13枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-1223567m4589p456s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "1223567m4589p456s",
+    "hand": [
+      "1m",
+      "2m",
+      "2m",
+      "3m",
+      "5m",
+      "6m",
+      "7m",
+      "4p",
+      "5p",
+      "8p",
+      "9p",
+      "4s",
+      "5s",
+      "6s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "9p",
+      "8p",
+      "2m"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：7種24枚、8筒切り：4種13枚、9筒切り：4種13枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-123m78p245566678s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "123m78p245566678s",
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "7p",
+      "8p",
+      "2s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "6s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "5s",
+      "7p",
+      "2s"
+    ],
+    "correct": [
+      "2s"
+    ],
+    "multi": false,
+    "explanation": "2索切り：11種34枚、7筒切り：8種23枚、5索切り：6種20枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-455678m1333789p5s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "455678m1333789p5s",
+    "hand": [
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "1p",
+      "3p",
+      "3p",
+      "3p",
+      "7p",
+      "8p",
+      "9p",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "1p",
+      "4m",
+      "5s"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：12種42枚、5索切り：10種31枚、4萬切り：9種29枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-13888m34567p1113s",
+    "category": "efficiency",
+    "difficulty": "basic",
+    "source": "beginner-iishanten",
+    "sourceKey": "13888m34567p1113s",
+    "hand": [
+      "1m",
+      "3m",
+      "8m",
+      "8m",
+      "8m",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "1s",
+      "1s",
+      "1s",
+      "3s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3s",
+      "7p",
+      "1m"
+    ],
+    "correct": [
+      "3s"
+    ],
+    "multi": false,
+    "explanation": "3索切り：10種33枚、1萬切り：6種21枚、7筒切り：5種17枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "value-7m 1p 3p 4p 5p 5p 6p 7p 8p 9p 2s 2s 3s 4s-5m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "7m 1p 3p 4p 5p 5p 6p 7p 8p 9p 2s 2s 3s 4s/5m",
+    "hand": [
+      "7m",
+      "1p",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "2s",
+      "3s",
+      "4s"
+    ],
+    "indicator": "5m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "5p",
+      "7m",
+      "2s"
+    ],
+    "correct": [
+      "5p"
+    ],
+    "multi": false,
+    "explanation": "5筒切り：約8,678点（受け入れ13枚）、7萬切り：約5,510点（受け入れ21枚）、2索切り：約4,906点（受け入れ18枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-4m 2p 3p 4p 5p 6p 6p 7p 4s 5s 7s 8s 9s 9s-3m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "4m 2p 3p 4p 5p 6p 6p 7p 4s 5s 7s 8s 9s 9s/3m",
+    "hand": [
+      "4m",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "6p",
+      "7p",
+      "4s",
+      "5s",
+      "7s",
+      "8s",
+      "9s",
+      "9s"
+    ],
+    "indicator": "3m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "6p",
+      "4m"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約7,665点（受け入れ13枚）、6筒切り：約4,953点（受け入れ13枚）、4萬切り：約3,631点（受け入れ12枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 1p 3p 3p 3p 3p 4p 6p 7p 8p 4s 6s 7s 8s-3m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "5m 1p 3p 3p 3p 3p 4p 6p 7p 8p 4s 6s 7s 8s/3m",
+    "hand": [
+      "5m",
+      "1p",
+      "3p",
+      "3p",
+      "3p",
+      "3p",
+      "4p",
+      "6p",
+      "7p",
+      "8p",
+      "4s",
+      "6s",
+      "7s",
+      "8s"
+    ],
+    "indicator": "3m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1p",
+      "4s",
+      "5m"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：約6,264点（受け入れ14枚）、4索切り：約3,765点（受け入れ17枚）、5萬切り：約3,595点（受け入れ17枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 6m 9m 4p 4p 4p 5p 6p 7p 7p 6s 7s 8s 9s-中",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "5m 6m 9m 4p 4p 4p 5p 6p 7p 7p 6s 7s 8s 9s/中",
+    "hand": [
+      "5m",
+      "6m",
+      "9m",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "7p",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "indicator": "中",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "9m",
+      "6s"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約4,707点（受け入れ14枚）、9萬切り：約3,236点（受け入れ17枚）、6索切り：約2,824点（受け入れ14枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-4m 5m 6m 6m 8m 3p 4p 1s 1s 2s 3s 3s 3s 4s-中",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "4m 5m 6m 6m 8m 3p 4p 1s 1s 2s 3s 3s 3s 4s/中",
+    "hand": [
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "8m",
+      "3p",
+      "4p",
+      "1s",
+      "1s",
+      "2s",
+      "3s",
+      "3s",
+      "3s",
+      "4s"
+    ],
+    "indicator": "中",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1s",
+      "4s",
+      "3s"
+    ],
+    "correct": [
+      "1s"
+    ],
+    "multi": false,
+    "explanation": "1索切り：約5,834点（受け入れ12枚）、4索切り：約3,433点（受け入れ12枚）、3索切り：約3,384点（受け入れ12枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 3m 5m 5m 5m 1p 2p 3p 4p 6p 7p 1s 2s 3s-6m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "1m 3m 5m 5m 5m 1p 2p 3p 4p 6p 7p 1s 2s 3s/6m",
+    "hand": [
+      "1m",
+      "3m",
+      "5m",
+      "5m",
+      "5m",
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "6p",
+      "7p",
+      "1s",
+      "2s",
+      "3s"
+    ],
+    "indicator": "6m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "5m",
+      "4p",
+      "6p"
+    ],
+    "correct": [
+      "5m"
+    ],
+    "multi": false,
+    "explanation": "5萬切り：約8,761点（受け入れ12枚）、6筒切り：約6,130点（受け入れ13枚）、4筒切り：約5,311点（受け入れ28枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 7m 8m 9m 7p 8p 9p 3s 4s 5s 5s 8s 9s 9s-5m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "5m 7m 8m 9m 7p 8p 9p 3s 4s 5s 5s 8s 9s 9s/5m",
+    "hand": [
+      "5m",
+      "7m",
+      "8m",
+      "9m",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "4s",
+      "5s",
+      "5s",
+      "8s",
+      "9s",
+      "9s"
+    ],
+    "indicator": "5m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "8s",
+      "5m"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約8,894点（受け入れ12枚）、5萬切り：約5,782点（受け入れ25枚）、8索切り：約4,235点（受け入れ39枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 5m 6m 7m 7m 8m 3p 4p 5p 8p 8p 8p 9p 3s-9m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "1m 5m 6m 7m 7m 8m 3p 4p 5p 8p 8p 8p 9p 3s/9m",
+    "hand": [
+      "1m",
+      "5m",
+      "6m",
+      "7m",
+      "7m",
+      "8m",
+      "3p",
+      "4p",
+      "5p",
+      "8p",
+      "8p",
+      "8p",
+      "9p",
+      "3s"
+    ],
+    "indicator": "9m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9p",
+      "3s",
+      "1m"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：約7,210点（受け入れ12枚）、3索切り：約4,010点（受け入れ16枚）、1萬切り：約3,210点（受け入れ16枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-4m 4m 5m 3p 4p 5p 6p 7p 1s 1s 2s 2s 2s 3s-9m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "4m 4m 5m 3p 4p 5p 6p 7p 1s 1s 2s 2s 2s 3s/9m",
+    "hand": [
+      "4m",
+      "4m",
+      "5m",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "1s",
+      "1s",
+      "2s",
+      "2s",
+      "2s",
+      "3s"
+    ],
+    "indicator": "9m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "2s",
+      "3s",
+      "5m"
+    ],
+    "correct": [
+      "2s"
+    ],
+    "multi": false,
+    "explanation": "2索切り：約5,543点（受け入れ14枚）、5萬切り：約3,847点（受け入れ19枚）、3索切り：約3,051点（受け入れ23枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-7m 8m 8m 9m 7p 8p 9p 3s 5s 5s 5s 8s 9s 9s-4p",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "7m 8m 8m 9m 7p 8p 9p 3s 5s 5s 5s 8s 9s 9s/4p",
+    "hand": [
+      "7m",
+      "8m",
+      "8m",
+      "9m",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "5s",
+      "5s",
+      "5s",
+      "8s",
+      "9s",
+      "9s"
+    ],
+    "indicator": "4p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "8s",
+      "8m"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約8,114点（受け入れ13枚）、8萬切り：約4,483点（受け入れ29枚）、8索切り：約3,381点（受け入れ30枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-7m 1p 3p 4p 5p 6p 6p 7p 8p 8p 3s 3s 3s 4s-發",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "7m 1p 3p 4p 5p 6p 6p 7p 8p 8p 3s 3s 3s 4s/發",
+    "hand": [
+      "7m",
+      "1p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "6p",
+      "7p",
+      "8p",
+      "8p",
+      "3s",
+      "3s",
+      "3s",
+      "4s"
+    ],
+    "indicator": "發",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1p",
+      "7m",
+      "4s"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：約8,494点（受け入れ17枚）、4索切り：約4,349点（受け入れ18枚）、7萬切り：約4,067点（受け入れ26枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-2m 3m 3m 3m 5m 2p 3p 3p 4p 5p 8p 3s 4s 5s-4m",
+    "category": "value",
+    "difficulty": "basic",
+    "source": "highest-score",
+    "sourceKey": "2m 3m 3m 3m 5m 2p 3p 3p 4p 5p 8p 3s 4s 5s/4m",
+    "hand": [
+      "2m",
+      "3m",
+      "3m",
+      "3m",
+      "5m",
+      "2p",
+      "3p",
+      "3p",
+      "4p",
+      "5p",
+      "8p",
+      "3s",
+      "4s",
+      "5s"
+    ],
+    "indicator": "4m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "2m",
+      "8p",
+      "5m"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：約9,093点（受け入れ16枚）、8筒切り：約5,951点（受け入れ20枚）、5萬切り：約3,969点（受け入れ20枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "seven-10",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "10",
+    "hand": [
+      "1p",
+      "1p",
+      "1p",
+      "2p",
+      "3p",
+      "3p",
+      "3p"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "2p",
+      "3p",
+      "4p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・2筒・3筒・4筒。1112333は暗刻2つのどちらかを雀頭にする形と、23の連続候補が絡みます。"
+  },
+  {
+    "id": "seven-11",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "11",
+    "hand": [
+      "3s",
+      "3s",
+      "3s",
+      "4s",
+      "5s",
+      "5s",
+      "6s"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "4s",
+      "5s",
+      "7s"
+    ],
+    "multi": true,
+    "explanation": "正解は4索・5索・7索。3334556は333を面子にする形と、5を雀頭にする形を両方見ます。"
+  },
+  {
+    "id": "seven-12",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "12",
+    "hand": [
+      "3m",
+      "3m",
+      "3m",
+      "5m",
+      "6m",
+      "7m",
+      "8m"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "4m",
+      "5m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は4萬・5萬・8萬。3335678は333を固定した形と、3を雀頭にして567・678を見る形が重なります。"
+  },
+  {
+    "id": "seven-13",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "13",
+    "hand": [
+      "3p",
+      "3p",
+      "3p",
+      "4p",
+      "4p",
+      "5p",
+      "5p"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "3p",
+      "4p",
+      "5p",
+      "6p"
+    ],
+    "multi": true,
+    "explanation": "正解は3筒・4筒・5筒・6筒。3334455は333を面子にするだけでなく、4・5の対子も雀頭候補になります。"
+  },
+  {
+    "id": "seven-5",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "5",
+    "hand": [
+      "1s",
+      "1s",
+      "1s",
+      "2s",
+      "2s",
+      "3s",
+      "4s"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "2s",
+      "3s",
+      "5s"
+    ],
+    "multi": true,
+    "explanation": "正解は2索・3索・5索。111の面子固定だけでなく、22を雀頭にした連続形も確認します。"
+  },
+  {
+    "id": "seven-4",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "4",
+    "hand": [
+      "1p",
+      "1p",
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "2p",
+      "3p",
+      "5p",
+      "6p"
+    ],
+    "multi": true,
+    "explanation": "正解は2筒・3筒・5筒・6筒。111を面子に見る形と、1を雀頭候補にする形が重なります。"
+  },
+  {
+    "id": "seven-7",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "7",
+    "hand": [
+      "2p",
+      "3p",
+      "3p",
+      "3p",
+      "4p",
+      "5p",
+      "6p"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "2p",
+      "4p",
+      "7p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・2筒・4筒・7筒。2が来ると22を雀頭にして333と456が完成します。33を雀頭にする見方では、1なら123と456、4なら234と456、7なら234と567です。"
+  },
+  {
+    "id": "seven-6",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "6",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "3m",
+      "3m",
+      "4m",
+      "5m"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "2m",
+      "3m",
+      "6m"
+    ],
+    "multi": true,
+    "explanation": "正解は2萬・3萬・6萬。111を面子、33を雀頭に見ると2・6があり、3でも形が完成します。"
+  },
+  {
+    "id": "seven-1",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "1",
+    "hand": [
+      "1p",
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "4p",
+      "7p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・4筒・7筒。11を雀頭に見ると23456が残り、1・4・7で2面子1雀頭になります。"
+  },
+  {
+    "id": "seven-3",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "3",
+    "hand": [
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "7m"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "2m",
+      "5m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は2萬・5萬・8萬。2345567は55を雀頭に見る形と、456を面子にする形が重なります。待ちは2・5・8です。"
+  },
+  {
+    "id": "seven-2",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "2",
+    "hand": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "1s",
+      "4s",
+      "7s"
+    ],
+    "multi": true,
+    "explanation": "正解は1索・4索・7索。1234567は123+456の形と234+567の形を両方見ます。"
+  },
+  {
+    "id": "seven-9",
+    "category": "waits",
+    "difficulty": "basic",
+    "source": "seven-shape",
+    "sourceKey": "9",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "2m",
+      "2m",
+      "2m",
+      "3m"
+    ],
+    "prompt": "この7枚形の待ち牌をすべて選ぶ",
+    "conditions": [
+      "残りの2面子は完成済み",
+      "2面子＋雀頭が完成する牌の種類"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "2m",
+      "3m",
+      "4m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・2萬・3萬・4萬。1112223は111と222のどちらを面子・雀頭にするかで待ちが広がります。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-127",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-127",
+    "hand": [
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "5p",
+      "2s",
+      "3s",
+      "3s",
+      "3s",
+      "4s",
+      "白",
+      "白"
+    ],
+    "winningTile": "白",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "3,400点",
+      "3,900点",
+      "4,400点",
+      "4,800点"
+    ],
+    "correct": [
+      "3,900点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・役牌 1翻。2翻40符、3,900点。"
+  },
+  {
+    "id": "scoring-score-v2-chiitoitsu-012",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chiitoitsu-012",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "8m",
+      "9p",
+      "9p",
+      "8s",
+      "8s",
+      "東",
+      "東",
+      "南",
+      "南"
+    ],
+    "winningTile": "8m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "4,400点",
+      "4,800点",
+      "5,300点",
+      "5,800点"
+    ],
+    "correct": [
+      "4,800点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・七対子 2翻。3翻25符、4,800点。"
+  },
+  {
+    "id": "scoring-score-v2-sanshoku-053",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-sanshoku-053",
+    "hand": [
+      "7m",
+      "8m",
+      "9m",
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "3s",
+      "4s",
+      "8s",
+      "9s",
+      "東",
+      "東"
+    ],
+    "winningTile": "7s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "6,800点",
+      "7,700点",
+      "8,700点",
+      "9,600点"
+    ],
+    "correct": [
+      "7,700点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・三色同順 2翻。3翻40符、7,700点。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-117",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-117",
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "6p",
+      "8p",
+      "南",
+      "南",
+      "白",
+      "白",
+      "白"
+    ],
+    "winningTile": "7p",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "2,300オール",
+      "2,600オール",
+      "2,900オール",
+      "3,200オール"
+    ],
+    "correct": [
+      "2,600オール"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・役牌 1翻・門前清自摸和 1翻。3翻40符、2,600オール。"
+  },
+  {
+    "id": "scoring-score-v2-chiitoitsu-031",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chiitoitsu-031",
+    "hand": [
+      "5m",
+      "5m",
+      "3p",
+      "2s",
+      "2s",
+      "4s",
+      "4s",
+      "西",
+      "西",
+      "北",
+      "北",
+      "白",
+      "白"
+    ],
+    "winningTile": "3p",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "1,500オール",
+      "1,600オール",
+      "1,800オール",
+      "2,000オール"
+    ],
+    "correct": [
+      "1,600オール"
+    ],
+    "multi": false,
+    "explanation": "七対子 2翻・門前清自摸和 1翻。3翻25符、1,600オール。"
+  },
+  {
+    "id": "scoring-score-v2-sanshoku-052",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-sanshoku-052",
+    "hand": [
+      "4m",
+      "6m",
+      "4p",
+      "5p",
+      "6p",
+      "6p",
+      "7p",
+      "8p",
+      "4s",
+      "5s",
+      "6s",
+      "南",
+      "南"
+    ],
+    "winningTile": "5m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "1,800オール",
+      "2,000オール",
+      "2,300オール",
+      "2,600オール"
+    ],
+    "correct": [
+      "2,000オール"
+    ],
+    "multi": false,
+    "explanation": "三色同順 2翻・門前清自摸和 1翻。3翻30符、2,000オール。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-120",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-120",
+    "hand": [
+      "4m",
+      "5m",
+      "6m",
+      "8p",
+      "8p",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "白",
+      "白",
+      "白"
+    ],
+    "winningTile": "7s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 1",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "2,300点",
+      "2,600点",
+      "2,900点",
+      "3,200点"
+    ],
+    "correct": [
+      "2,600点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 1翻・役牌 1翻。2翻40符、2,600点。"
+  },
+  {
+    "id": "scoring-score-v2-chiitoitsu-016",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chiitoitsu-016",
+    "hand": [
+      "2m",
+      "2m",
+      "9m",
+      "9m",
+      "3p",
+      "3p",
+      "9p",
+      "9p",
+      "2s",
+      "7s",
+      "7s",
+      "南",
+      "南"
+    ],
+    "winningTile": "2s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・南家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "1,300点",
+      "1,600点",
+      "2,000点",
+      "2,300点"
+    ],
+    "correct": [
+      "1,600点"
+    ],
+    "multi": false,
+    "explanation": "七対子 2翻。2翻25符、1,600点。"
+  },
+  {
+    "id": "scoring-score-v2-chanta-052",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chanta-052",
+    "hand": [
+      "2m",
+      "3m",
+      "7m",
+      "8m",
+      "9m",
+      "1s",
+      "2s",
+      "3s",
+      "北",
+      "北",
+      "北",
+      "白",
+      "白"
+    ],
+    "winningTile": "1m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・西家",
+      "子",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "4,500点",
+      "5,200点",
+      "5,800点",
+      "6,400点"
+    ],
+    "correct": [
+      "5,200点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・混全帯么九 2翻。3翻40符、5,200点。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-123",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-123",
+    "hand": [
+      "2m",
+      "2m",
+      "7m",
+      "8m",
+      "9m",
+      "6s",
+      "7s",
+      "7s",
+      "8s",
+      "9s",
+      "中",
+      "中",
+      "中"
+    ],
+    "winningTile": "5s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・南家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子400 / 親800",
+      "子500 / 親1,000",
+      "子600 / 親1,200",
+      "子700 / 親1,300"
+    ],
+    "correct": [
+      "子500 / 親1,000"
+    ],
+    "multi": false,
+    "explanation": "役牌 1翻・門前清自摸和 1翻。2翻30符、子500 / 親1,000。"
+  },
+  {
+    "id": "scoring-score-v2-chiitoitsu-032",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chiitoitsu-032",
+    "hand": [
+      "4m",
+      "4m",
+      "5m",
+      "8m",
+      "8m",
+      "1p",
+      "1p",
+      "東",
+      "東",
+      "西",
+      "西",
+      "北",
+      "北"
+    ],
+    "winningTile": "5m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・南家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子800 / 親1,500",
+      "子800 / 親1,600",
+      "子900 / 親1,800",
+      "子1,000 / 親2,000"
+    ],
+    "correct": [
+      "子800 / 親1,600"
+    ],
+    "multi": false,
+    "explanation": "七対子 2翻・門前清自摸和 1翻。3翻25符、子800 / 親1,600。"
+  },
+  {
+    "id": "scoring-score-v2-iipeikou-040",
+    "category": "scoring",
+    "difficulty": "basic",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-iipeikou-040",
+    "hand": [
+      "1p",
+      "2p",
+      "3s",
+      "3s",
+      "4s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "8s",
+      "8s"
+    ],
+    "winningTile": "3p",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・南家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子400 / 親800",
+      "子500 / 親1,000",
+      "子600 / 親1,200",
+      "子700 / 親1,300"
+    ],
+    "correct": [
+      "子500 / 親1,000"
+    ],
+    "multi": false,
+    "explanation": "一盃口 1翻・門前清自摸和 1翻。2翻30符、子500 / 親1,000。"
+  },
+  {
+    "id": "efficiency-5566667m56789p13s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "5566667m56789p13s",
+    "hand": [
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "6m",
+      "6m",
+      "7m",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "1s",
+      "3s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "5p",
+      "3s",
+      "5m"
+    ],
+    "correct": [
+      "5m"
+    ],
+    "multi": false,
+    "explanation": "5萬切り：9種29枚、5筒切り：7種23枚、3索切り：7種23枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-245556788m12357s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "245556788m12357s",
+    "hand": [
+      "2m",
+      "4m",
+      "5m",
+      "5m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "8m",
+      "1s",
+      "2s",
+      "3s",
+      "5s",
+      "7s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "7m",
+      "8m",
+      "2m"
+    ],
+    "correct": [
+      "8m"
+    ],
+    "multi": false,
+    "explanation": "8萬切り：8種27枚、2萬切り：7種21枚、7萬切り：4種11枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-67899m5p11123347s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "67899m5p11123347s",
+    "hand": [
+      "6m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "5p",
+      "1s",
+      "1s",
+      "1s",
+      "2s",
+      "3s",
+      "3s",
+      "4s",
+      "7s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "5p",
+      "3s",
+      "7s"
+    ],
+    "correct": [
+      "3s"
+    ],
+    "multi": false,
+    "explanation": "3索切り：11種40枚、7索切り：11種34枚、5筒切り：10種30枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-12235m2455667p33s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "12235m2455667p33s",
+    "hand": [
+      "1m",
+      "2m",
+      "2m",
+      "3m",
+      "5m",
+      "2p",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "6p",
+      "7p",
+      "3s",
+      "3s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "2m",
+      "2p",
+      "5m"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：11種37枚、5萬切り：10種31枚、2筒切り：8種25枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-35m2333678p56778s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "35m2333678p56778s",
+    "hand": [
+      "3m",
+      "5m",
+      "2p",
+      "3p",
+      "3p",
+      "3p",
+      "6p",
+      "7p",
+      "8p",
+      "5s",
+      "6s",
+      "7s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8s",
+      "3m",
+      "2p"
+    ],
+    "correct": [
+      "2p"
+    ],
+    "multi": false,
+    "explanation": "2筒切り：9種29枚、3萬切り：6種21枚、8索切り：6種21枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-33457889m477p678s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "33457889m477p678s",
+    "hand": [
+      "3m",
+      "3m",
+      "4m",
+      "5m",
+      "7m",
+      "8m",
+      "8m",
+      "9m",
+      "4p",
+      "7p",
+      "7p",
+      "6s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3m",
+      "4p",
+      "8m"
+    ],
+    "correct": [
+      "8m"
+    ],
+    "multi": false,
+    "explanation": "8萬切り：12種41枚、3萬切り：10種33枚、4筒切り：10種30枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-3347899m78999p45s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "3347899m78999p45s",
+    "hand": [
+      "3m",
+      "3m",
+      "4m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "7p",
+      "8p",
+      "9p",
+      "9p",
+      "9p",
+      "4s",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "4m",
+      "9m",
+      "3m"
+    ],
+    "correct": [
+      "9m"
+    ],
+    "multi": false,
+    "explanation": "9萬切り：7種23枚、3萬切り：4種16枚、4萬切り：5種15枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-3333m237999p3455s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "3333m237999p3455s",
+    "hand": [
+      "3m",
+      "3m",
+      "3m",
+      "3m",
+      "2p",
+      "3p",
+      "7p",
+      "9p",
+      "9p",
+      "9p",
+      "3s",
+      "4s",
+      "5s",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3m",
+      "7p",
+      "5s"
+    ],
+    "correct": [
+      "3m"
+    ],
+    "multi": false,
+    "explanation": "3萬切り：6種21枚、5索切り：4種15枚、7筒切り：4種14枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-779m3444p3333999s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "779m3444p3333999s",
+    "hand": [
+      "7m",
+      "7m",
+      "9m",
+      "3p",
+      "4p",
+      "4p",
+      "4p",
+      "3s",
+      "3s",
+      "3s",
+      "3s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3p",
+      "9m",
+      "3s"
+    ],
+    "correct": [
+      "9m"
+    ],
+    "multi": false,
+    "explanation": "9萬切り：10種34枚、3索切り：8種25枚、3筒切り：7種25枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-6888m1113479p345s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "6888m1113479p345s",
+    "hand": [
+      "6m",
+      "8m",
+      "8m",
+      "8m",
+      "1p",
+      "1p",
+      "1p",
+      "3p",
+      "4p",
+      "7p",
+      "9p",
+      "3s",
+      "4s",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "4p",
+      "6m",
+      "3p"
+    ],
+    "correct": [
+      "6m"
+    ],
+    "multi": false,
+    "explanation": "6萬切り：7種24枚、4筒切り：5種18枚、3筒切り：4種14枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-67889m111223379s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "67889m111223379s",
+    "hand": [
+      "6m",
+      "7m",
+      "8m",
+      "8m",
+      "9m",
+      "1s",
+      "1s",
+      "1s",
+      "2s",
+      "2s",
+      "3s",
+      "3s",
+      "7s",
+      "9s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8m",
+      "1s",
+      "6m"
+    ],
+    "correct": [
+      "1s"
+    ],
+    "multi": false,
+    "explanation": "1索切り：8種25枚、8萬切り：7種19枚、6萬切り：6種15枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-12m336777p567778s",
+    "category": "efficiency",
+    "difficulty": "standard",
+    "source": "beginner-iishanten",
+    "sourceKey": "12m336777p567778s",
+    "hand": [
+      "1m",
+      "2m",
+      "3p",
+      "3p",
+      "6p",
+      "7p",
+      "7p",
+      "7p",
+      "5s",
+      "6s",
+      "7s",
+      "7s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8s",
+      "5s",
+      "6p"
+    ],
+    "correct": [
+      "6p"
+    ],
+    "multi": false,
+    "explanation": "6筒切り：6種18枚、8索切り：4種11枚、5索切り：3種7枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "value-4m 2p 3p 4p 5p 6p 7p 8p 5s 7s 7s 8s 9s 9s-8p",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "4m 2p 3p 4p 5p 6p 7p 8p 5s 7s 7s 8s 9s 9s/8p",
+    "hand": [
+      "4m",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "5s",
+      "7s",
+      "7s",
+      "8s",
+      "9s",
+      "9s"
+    ],
+    "indicator": "8p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "5s",
+      "4m",
+      "5p"
+    ],
+    "correct": [
+      "5s"
+    ],
+    "multi": false,
+    "explanation": "5索切り：約5,308点（受け入れ14枚）、5筒切り：約4,357点（受け入れ15枚）、4萬切り：約3,874点（受け入れ20枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 1m 1m 3m 3m 7p 8p 9p 9p 3s 6s 6s 6s 南-8p",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "1m 1m 1m 3m 3m 7p 8p 9p 9p 3s 6s 6s 6s 南/8p",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "3m",
+      "3m",
+      "7p",
+      "8p",
+      "9p",
+      "9p",
+      "3s",
+      "6s",
+      "6s",
+      "6s",
+      "南"
+    ],
+    "indicator": "8p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "3s",
+      "南",
+      "9p"
+    ],
+    "correct": [
+      "3s"
+    ],
+    "multi": false,
+    "explanation": "3索切り：約11,220点（受け入れ16枚）、南切り：約8,649点（受け入れ32枚）、9筒切り：約7,544点（受け入れ24枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-2m 3m 4m 2p 5p 3s 3s 3s 6s 6s 7s 7s 8s 9s-2s",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "2m 3m 4m 2p 5p 3s 3s 3s 6s 6s 7s 7s 8s 9s/2s",
+    "hand": [
+      "2m",
+      "3m",
+      "4m",
+      "2p",
+      "5p",
+      "3s",
+      "3s",
+      "3s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "indicator": "2s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "2p",
+      "6s"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約13,215点（受け入れ13枚）、6索切り：約10,280点（受け入れ13枚）、2筒切り：約10,000点（受け入れ33枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-4p 5p 6p 7p 8p 8p 8p 2s 3s 3s 5s 5s 5s 8s-東",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "4p 5p 6p 7p 8p 8p 8p 2s 3s 3s 5s 5s 5s 8s/東",
+    "hand": [
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "8p",
+      "8p",
+      "2s",
+      "3s",
+      "3s",
+      "5s",
+      "5s",
+      "5s",
+      "8s"
+    ],
+    "indicator": "東",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "2s",
+      "8s",
+      "7p"
+    ],
+    "correct": [
+      "2s"
+    ],
+    "multi": false,
+    "explanation": "2索切り：約5,899点（受け入れ42枚）、8索切り：約4,929点（受け入れ38枚）、7筒切り：約4,768点（受け入れ28枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 3p 3p 3p 5p 7p 8p 3s 4s 5s 5s 6s 7s 8s-東",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "5m 3p 3p 3p 5p 7p 8p 3s 4s 5s 5s 6s 7s 8s/東",
+    "hand": [
+      "5m",
+      "3p",
+      "3p",
+      "3p",
+      "5p",
+      "7p",
+      "8p",
+      "3s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "7s",
+      "8s"
+    ],
+    "indicator": "東",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "8p",
+      "5m",
+      "5s"
+    ],
+    "correct": [
+      "8p"
+    ],
+    "multi": false,
+    "explanation": "8筒切り：約5,711点（受け入れ16枚）、5索切り：約4,772点（受け入れ21枚）、5萬切り：約4,596点（受け入れ27枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 1m 1m 3m 3m 4m 7p 8p 9p 3s 6s 6s 6s 中-9p",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "1m 1m 1m 3m 3m 4m 7p 8p 9p 3s 6s 6s 6s 中/9p",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "3m",
+      "3m",
+      "4m",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "6s",
+      "6s",
+      "6s",
+      "中"
+    ],
+    "indicator": "9p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "4m",
+      "中",
+      "3s"
+    ],
+    "correct": [
+      "4m"
+    ],
+    "multi": false,
+    "explanation": "4萬切り：約5,477点（受け入れ24枚）、3索切り：約4,635点（受け入れ20枚）、中切り：約4,298点（受け入れ36枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-7m 8m 9m 7p 9p 2s 4s 5s 5s 5s 8s 9s 9s 9s-9p",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "7m 8m 9m 7p 9p 2s 4s 5s 5s 5s 8s 9s 9s 9s/9p",
+    "hand": [
+      "7m",
+      "8m",
+      "9m",
+      "7p",
+      "9p",
+      "2s",
+      "4s",
+      "5s",
+      "5s",
+      "5s",
+      "8s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "indicator": "9p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "4s",
+      "8s",
+      "2s"
+    ],
+    "correct": [
+      "4s"
+    ],
+    "multi": false,
+    "explanation": "4索切り：約5,600点（受け入れ14枚）、2索切り：約4,248点（受け入れ22枚）、8索切り：約3,445点（受け入れ23枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 2s 2s 4s 5s-5p",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "3m 4p 4p 4p 6p 7p 8p 9p 2s 2s 2s 2s 4s 5s/5p",
+    "hand": [
+      "3m",
+      "4p",
+      "4p",
+      "4p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "2s",
+      "2s",
+      "2s",
+      "4s",
+      "5s"
+    ],
+    "indicator": "5p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9p",
+      "3m",
+      "5s"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：約8,527点（受け入れ14枚）、5索切り：約7,191点（受け入れ16枚）、3萬切り：約7,016点（受け入れ20枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 6m 4p 4p 4p 5p 5p 7p 7p 8p 6s 7s 8s 9s-3s",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "5m 6m 4p 4p 4p 5p 5p 7p 7p 8p 6s 7s 8s 9s/3s",
+    "hand": [
+      "5m",
+      "6m",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "5p",
+      "7p",
+      "7p",
+      "8p",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "indicator": "3s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "8p",
+      "9s",
+      "7p"
+    ],
+    "correct": [
+      "8p"
+    ],
+    "multi": false,
+    "explanation": "8筒切り：約5,952点（受け入れ12枚）、9索切り：約4,361点（受け入れ20枚）、7筒切り：約3,963点（受け入れ16枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 6m 6m 3p 4p 5p 5p 1s 1s 1s 3s 4s 5s 南-2m",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "5m 6m 6m 3p 4p 5p 5p 1s 1s 1s 3s 4s 5s 南/2m",
+    "hand": [
+      "5m",
+      "6m",
+      "6m",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "1s",
+      "1s",
+      "1s",
+      "3s",
+      "4s",
+      "5s",
+      "南"
+    ],
+    "indicator": "2m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "5p",
+      "南",
+      "5m"
+    ],
+    "correct": [
+      "5p"
+    ],
+    "multi": false,
+    "explanation": "5筒切り：約5,688点（受け入れ20枚）、南切り：約4,807点（受け入れ37枚）、5萬切り：約4,230点（受け入れ25枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 4m 5m 5m 6m 6m 7m 8m 3p 3p 6p 7p 8p 7s-8s",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "1m 4m 5m 5m 6m 6m 7m 8m 3p 3p 6p 7p 8p 7s/8s",
+    "hand": [
+      "1m",
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "8m",
+      "3p",
+      "3p",
+      "6p",
+      "7p",
+      "8p",
+      "7s"
+    ],
+    "indicator": "8s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1m",
+      "5m",
+      "7s"
+    ],
+    "correct": [
+      "1m"
+    ],
+    "multi": false,
+    "explanation": "1萬切り：約6,392点（受け入れ41枚）、5萬切り：約5,374点（受け入れ31枚）、7索切り：約5,237点（受け入れ30枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-4m 4m 5m 7m 7m 7m 4p 5p 5p 6p 6s 7s 8s 9s-3s",
+    "category": "value",
+    "difficulty": "standard",
+    "source": "highest-score",
+    "sourceKey": "4m 4m 5m 7m 7m 7m 4p 5p 5p 6p 6s 7s 8s 9s/3s",
+    "hand": [
+      "4m",
+      "4m",
+      "5m",
+      "7m",
+      "7m",
+      "7m",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "indicator": "3s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9s",
+      "5m",
+      "5p"
+    ],
+    "correct": [
+      "9s"
+    ],
+    "multi": false,
+    "explanation": "9索切り：約5,939点（受け入れ30枚）、5萬切り：約4,813点（受け入れ38枚）、5筒切り：約4,060点（受け入れ34枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "chinitsu-1234445788889",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1234445788889",
+    "hand": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "4s",
+      "4s",
+      "5s",
+      "7s",
+      "8s",
+      "8s",
+      "8s",
+      "8s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "3s",
+      "5s",
+      "6s"
+    ],
+    "multi": true,
+    "explanation": "正解は3索・5索・6索（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1222333466999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1222333466999",
+    "hand": [
+      "1p",
+      "2p",
+      "2p",
+      "2p",
+      "3p",
+      "3p",
+      "3p",
+      "4p",
+      "6p",
+      "6p",
+      "9p",
+      "9p",
+      "9p"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "4p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・4筒（2種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2222344478889",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "2222344478889",
+    "hand": [
+      "2p",
+      "2p",
+      "2p",
+      "2p",
+      "3p",
+      "4p",
+      "4p",
+      "4p",
+      "7p",
+      "8p",
+      "8p",
+      "8p",
+      "9p"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "4p",
+      "8p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・4筒・8筒（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2233445566799",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "2233445566799",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "4m",
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "4m",
+      "7m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・4萬・7萬（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1144467789999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1144467789999",
+    "hand": [
+      "1m",
+      "1m",
+      "4m",
+      "4m",
+      "4m",
+      "6m",
+      "7m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "5m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は5萬・8萬（2種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-3344445555999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "3344445555999",
+    "hand": [
+      "3p",
+      "3p",
+      "4p",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "5p",
+      "5p",
+      "5p",
+      "9p",
+      "9p",
+      "9p"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "2p",
+      "3p",
+      "6p"
+    ],
+    "multi": true,
+    "explanation": "正解は2筒・3筒・6筒（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2223666778899",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "2223666778899",
+    "hand": [
+      "2s",
+      "2s",
+      "2s",
+      "3s",
+      "6s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "8s",
+      "8s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "1s",
+      "3s",
+      "4s"
+    ],
+    "multi": true,
+    "explanation": "正解は1索・3索・4索（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1345666789999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1345666789999",
+    "hand": [
+      "1m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "6m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "2m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・2萬（2種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2355667778889",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "2355667778889",
+    "hand": [
+      "2s",
+      "3s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "7s",
+      "8s",
+      "8s",
+      "8s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "1s",
+      "4s"
+    ],
+    "multi": true,
+    "explanation": "正解は1索・4索（2種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1123456888999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1123456888999",
+    "hand": [
+      "1m",
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "8m",
+      "8m",
+      "8m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "4m",
+      "7m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・4萬・7萬（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1122233567999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1122233567999",
+    "hand": [
+      "1s",
+      "1s",
+      "2s",
+      "2s",
+      "2s",
+      "3s",
+      "3s",
+      "5s",
+      "6s",
+      "7s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "1s",
+      "2s",
+      "3s"
+    ],
+    "multi": true,
+    "explanation": "正解は1索・2索・3索（3種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1113355577999",
+    "category": "waits",
+    "difficulty": "standard",
+    "source": "chinitsu",
+    "sourceKey": "1113355577999",
+    "hand": [
+      "1s",
+      "1s",
+      "1s",
+      "3s",
+      "3s",
+      "5s",
+      "5s",
+      "5s",
+      "7s",
+      "7s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "3s",
+      "7s"
+    ],
+    "multi": true,
+    "explanation": "正解は3索・7索（2種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "scoring-score-v2-honitsu-017",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-honitsu-017",
+    "hand": [
+      "3m",
+      "4m",
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "7m",
+      "7m",
+      "8m",
+      "北",
+      "北",
+      "北"
+    ],
+    "winningTile": "5m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "11,600点",
+      "12,000点",
+      "18,000点",
+      "24,000点"
+    ],
+    "correct": [
+      "12,000点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・混一色 3翻。4翻40符、12,000点。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-121",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-121",
+    "hand": [
+      "2m",
+      "3m",
+      "4m",
+      "6m",
+      "7m",
+      "8m",
+      "8m",
+      "中",
+      "中",
+      "中"
+    ],
+    "winningTile": "8m",
+    "melds": [
+      {
+        "kind": "chi",
+        "tiles": [
+          "5s",
+          "6s",
+          "7s"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "1,500点",
+      "2,000点",
+      "2,400点",
+      "2,900点"
+    ],
+    "correct": [
+      "1,500点"
+    ],
+    "multi": false,
+    "explanation": "役牌 1翻。1翻30符、1,500点。"
+  },
+  {
+    "id": "scoring-score-v2-chanta-054",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chanta-054",
+    "hand": [
+      "1p",
+      "2p",
+      "3p",
+      "7p",
+      "8p",
+      "9p",
+      "1s",
+      "2s",
+      "3s",
+      "7s",
+      "9s",
+      "白",
+      "白"
+    ],
+    "winningTile": "8s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "11,600点",
+      "12,000点",
+      "18,000点",
+      "24,000点"
+    ],
+    "correct": [
+      "12,000点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・混全帯么九 2翻。4翻40符、12,000点。"
+  },
+  {
+    "id": "scoring-score-v2-honitsu-025",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-honitsu-025",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "4m",
+      "7m",
+      "8m",
+      "8m",
+      "8m",
+      "9m",
+      "發",
+      "發",
+      "發"
+    ],
+    "winningTile": "4m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "4,000オール",
+      "6,000オール",
+      "8,000オール",
+      "12,000オール"
+    ],
+    "correct": [
+      "6,000オール"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・一盃口 1翻・役牌 1翻・混一色 3翻・門前清自摸和 1翻。7翻30符、6,000オール。"
+  },
+  {
+    "id": "scoring-score-v2-chiitoitsu-013",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chiitoitsu-013",
+    "hand": [
+      "7m",
+      "8m",
+      "8m",
+      "4p",
+      "4p",
+      "6p",
+      "6p",
+      "9p",
+      "9p",
+      "西",
+      "西",
+      "北",
+      "北"
+    ],
+    "winningTile": "7m",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ツモ",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "2,900オール",
+      "3,200オール",
+      "3,600オール",
+      "3,900オール"
+    ],
+    "correct": [
+      "3,200オール"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・七対子 2翻・門前清自摸和 1翻。4翻25符、3,200オール。"
+  },
+  {
+    "id": "scoring-score-v2-chanta-050",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chanta-050",
+    "hand": [
+      "9m",
+      "9m",
+      "北",
+      "北"
+    ],
+    "winningTile": "北",
+    "melds": [
+      {
+        "kind": "chi",
+        "tiles": [
+          "1p",
+          "2p",
+          "3p"
+        ]
+      },
+      {
+        "kind": "chi",
+        "tiles": [
+          "7s",
+          "8s",
+          "9s"
+        ]
+      },
+      {
+        "kind": "chi",
+        "tiles": [
+          "7s",
+          "8s",
+          "9s"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "1,800オール",
+      "2,000オール",
+      "2,300オール",
+      "2,600オール"
+    ],
+    "correct": [
+      "2,000オール"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・混全帯么九 1翻。3翻30符、2,000オール。"
+  },
+  {
+    "id": "scoring-score-v2-honitsu-026",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-honitsu-026",
+    "hand": [
+      "7s",
+      "8s",
+      "9s",
+      "9s",
+      "9s",
+      "中",
+      "中"
+    ],
+    "winningTile": "中",
+    "melds": [
+      {
+        "kind": "pon",
+        "tiles": [
+          "發",
+          "發",
+          "發"
+        ]
+      },
+      {
+        "kind": "chi",
+        "tiles": [
+          "1s",
+          "2s",
+          "3s"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 1",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "8,000点",
+      "12,000点",
+      "16,000点",
+      "24,000点"
+    ],
+    "correct": [
+      "12,000点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 1翻・役牌 1翻・役牌 1翻・混一色 2翻・混全帯么九 1翻。6翻30符、12,000点。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-122",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-122",
+    "hand": [
+      "3m",
+      "4m",
+      "5m",
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "2s",
+      "7s",
+      "7s",
+      "發",
+      "發",
+      "發"
+    ],
+    "winningTile": "2s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・西家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 3",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "7,700点",
+      "8,000点",
+      "12,000点",
+      "16,000点"
+    ],
+    "correct": [
+      "8,000点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 3翻・役牌 1翻。4翻40符、8,000点。"
+  },
+  {
+    "id": "scoring-score-v2-chanta-023",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chanta-023",
+    "hand": [
+      "1m",
+      "1m",
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "7p",
+      "8p",
+      "9p",
+      "1s",
+      "1s",
+      "1s",
+      "3s"
+    ],
+    "winningTile": "2s",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "7,700点",
+      "8,000点",
+      "12,000点",
+      "16,000点"
+    ],
+    "correct": [
+      "8,000点"
+    ],
+    "multi": false,
+    "explanation": "一盃口 1翻・純全帯么九 3翻。4翻40符、8,000点。"
+  },
+  {
+    "id": "scoring-score-v2-honitsu-006",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-honitsu-006",
+    "hand": [
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "7m",
+      "8m",
+      "8m",
+      "9m",
+      "南",
+      "南",
+      "西",
+      "西"
+    ],
+    "winningTile": "南",
+    "melds": [],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・西家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子2,000 / 親4,000",
+      "子3,000 / 親6,000",
+      "子4,000 / 親8,000",
+      "子6,000 / 親12,000"
+    ],
+    "correct": [
+      "子3,000 / 親6,000"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・混一色 3翻・門前清自摸和 1翻。6翻40符、子3,000 / 親6,000。"
+  },
+  {
+    "id": "scoring-score-v2-chanta-021",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-chanta-021",
+    "hand": [
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "3s",
+      "7s",
+      "8s",
+      "9s",
+      "南",
+      "南"
+    ],
+    "winningTile": "1s",
+    "melds": [
+      {
+        "kind": "chi",
+        "tiles": [
+          "1p",
+          "2p",
+          "3p"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子900 / 親1,800",
+      "子1,000 / 親2,000",
+      "子1,200 / 親2,300",
+      "子1,300 / 親2,600"
+    ],
+    "correct": [
+      "子1,000 / 親2,000"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・混全帯么九 1翻。3翻30符、子1,000 / 親2,000。"
+  },
+  {
+    "id": "scoring-score-v2-yakuhai-108",
+    "category": "scoring",
+    "difficulty": "standard",
+    "source": "score-beginner",
+    "sourceKey": "score-v2-yakuhai-108",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "7p",
+      "7p",
+      "7p",
+      "發",
+      "發"
+    ],
+    "winningTile": "發",
+    "melds": [
+      {
+        "kind": "chi",
+        "tiles": [
+          "4p",
+          "5p",
+          "6p"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 1",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子600 / 親1,200",
+      "子700 / 親1,300",
+      "子800 / 親1,500",
+      "子800 / 親1,600"
+    ],
+    "correct": [
+      "子700 / 親1,300"
+    ],
+    "multi": false,
+    "explanation": "ドラ 1翻・役牌 1翻。2翻40符、子700 / 親1,300。"
+  },
+  {
+    "id": "efficiency-2456678m2233899p",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "2456678m2233899p",
+    "hand": [
+      "2m",
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "8m",
+      "2p",
+      "2p",
+      "3p",
+      "3p",
+      "8p",
+      "9p",
+      "9p"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8p",
+      "9p",
+      "2m"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：6種18枚、8筒切り：5種14枚、9筒切り：3種8枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-22267799m444457s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "22267799m444457s",
+    "hand": [
+      "2m",
+      "2m",
+      "2m",
+      "6m",
+      "7m",
+      "7m",
+      "9m",
+      "9m",
+      "4s",
+      "4s",
+      "4s",
+      "4s",
+      "5s",
+      "7s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "6m",
+      "7s",
+      "4s"
+    ],
+    "correct": [
+      "7s"
+    ],
+    "multi": false,
+    "explanation": "7索切り：6種20枚、4索切り：5種16枚、6萬切り：4種12枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-4556678m233567p2s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "4556678m233567p2s",
+    "hand": [
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "8m",
+      "2p",
+      "3p",
+      "3p",
+      "5p",
+      "6p",
+      "7p",
+      "2s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "8m",
+      "2s",
+      "2p"
+    ],
+    "correct": [
+      "2p"
+    ],
+    "multi": false,
+    "explanation": "2筒切り：12種38枚、2索切り：11種34枚、8萬切り：8種28枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-3334m23467p22344s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "3334m23467p22344s",
+    "hand": [
+      "3m",
+      "3m",
+      "3m",
+      "4m",
+      "2p",
+      "3p",
+      "4p",
+      "6p",
+      "7p",
+      "2s",
+      "2s",
+      "3s",
+      "4s",
+      "4s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "4s",
+      "4m",
+      "2s"
+    ],
+    "correct": [
+      "4m"
+    ],
+    "multi": false,
+    "explanation": "4萬切り：9種29枚、2索切り：7種25枚、4索切り：7種25枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-12m13345556p6778s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "12m13345556p6778s",
+    "hand": [
+      "1m",
+      "2m",
+      "1p",
+      "3p",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "5p",
+      "6p",
+      "6s",
+      "7s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3p",
+      "7s",
+      "6p"
+    ],
+    "correct": [
+      "7s"
+    ],
+    "multi": false,
+    "explanation": "7索切り：4種11枚、3筒切り：2種8枚、6筒切り：2種8枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-1223m445677p5556s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "1223m445677p5556s",
+    "hand": [
+      "1m",
+      "2m",
+      "2m",
+      "3m",
+      "4p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "7p",
+      "5s",
+      "5s",
+      "5s",
+      "6s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "2m",
+      "7p",
+      "6s"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：13種42枚、6索切り：12種38枚、7筒切り：10種30枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-778899m5778p1277s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "778899m5778p1277s",
+    "hand": [
+      "7m",
+      "7m",
+      "8m",
+      "8m",
+      "9m",
+      "9m",
+      "5p",
+      "7p",
+      "7p",
+      "8p",
+      "1s",
+      "2s",
+      "7s",
+      "7s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "2s",
+      "5p",
+      "8p"
+    ],
+    "correct": [
+      "5p"
+    ],
+    "multi": false,
+    "explanation": "5筒切り：5種16枚、8筒切り：4種12枚、2索切り：2種8枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-3346m446789p3445s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "3346m446789p3445s",
+    "hand": [
+      "3m",
+      "3m",
+      "4m",
+      "6m",
+      "4p",
+      "4p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "4s",
+      "4s",
+      "5s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "4s",
+      "9p",
+      "6p"
+    ],
+    "correct": [
+      "4s"
+    ],
+    "multi": false,
+    "explanation": "4索切り：4種12枚、6筒切り：3種8枚、9筒切り：3種8枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-55666679m116678p",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "55666679m116678p",
+    "hand": [
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "6m",
+      "6m",
+      "7m",
+      "9m",
+      "1p",
+      "1p",
+      "6p",
+      "6p",
+      "7p",
+      "8p"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "9m",
+      "6p",
+      "5m"
+    ],
+    "correct": [
+      "9m"
+    ],
+    "multi": false,
+    "explanation": "9萬切り：12種39枚、5萬切り：11種36枚、6筒切り：7種22枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-1334556778p45s66z",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "1334556778p45s66z",
+    "hand": [
+      "1p",
+      "3p",
+      "3p",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "7p",
+      "7p",
+      "8p",
+      "4s",
+      "5s",
+      "發",
+      "發"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "3p",
+      "7p",
+      "1p"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：5種18枚、3筒切り：4種15枚、7筒切り：4種15枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-789m2233p3556777s",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "789m2233p3556777s",
+    "hand": [
+      "7m",
+      "8m",
+      "9m",
+      "2p",
+      "2p",
+      "3p",
+      "3p",
+      "3s",
+      "5s",
+      "5s",
+      "6s",
+      "7s",
+      "7s",
+      "7s"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "6s",
+      "2p",
+      "3s"
+    ],
+    "correct": [
+      "3s"
+    ],
+    "multi": false,
+    "explanation": "3索切り：8種22枚、6索切り：6種18枚、2筒切り：5種15枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "efficiency-22334m6679p789s22z",
+    "category": "efficiency",
+    "difficulty": "advanced",
+    "source": "beginner-iishanten",
+    "sourceKey": "22334m6679p789s22z",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "4m",
+      "6p",
+      "6p",
+      "7p",
+      "9p",
+      "7s",
+      "8s",
+      "9s",
+      "南",
+      "南"
+    ],
+    "prompt": "聴牌への受け入れ枚数が最も多い打牌は？",
+    "conditions": [
+      "門前・通常形の一向聴",
+      "見えている牌は自分の手牌と打牌のみ"
+    ],
+    "choices": [
+      "9p",
+      "3m",
+      "6p"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：6種19枚、6筒切り：4種15枚、3萬切り：3種8枚。候補はすべて一向聴を維持します。"
+  },
+  {
+    "id": "value-1m 1m 1m 3m 3m 4m 7p 8p 9p 3s 6s 6s 6s 發-白",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "1m 1m 1m 3m 3m 4m 7p 8p 9p 3s 6s 6s 6s 發/白",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "3m",
+      "3m",
+      "4m",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "6s",
+      "6s",
+      "6s",
+      "發"
+    ],
+    "indicator": "白",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "3m",
+      "發",
+      "4m"
+    ],
+    "correct": [
+      "3m"
+    ],
+    "multi": false,
+    "explanation": "3萬切り：約7,506点（受け入れ14枚）、4萬切り：約6,522点（受け入れ24枚）、發切り：約4,298点（受け入れ36枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-2m 6m 6m 6p 7p 8p 9p 1s 2s 3s 4s 5s 5s 6s-西",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "2m 6m 6m 6p 7p 8p 9p 1s 2s 3s 4s 5s 5s 6s/西",
+    "hand": [
+      "2m",
+      "6m",
+      "6m",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "5s",
+      "6s"
+    ],
+    "indicator": "西",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "2m",
+      "9p",
+      "6p"
+    ],
+    "correct": [
+      "2m"
+    ],
+    "multi": false,
+    "explanation": "2萬切り：約3,717点（受け入れ37枚）、9筒切り：約3,596点（受け入れ32枚）、6筒切り：約3,576点（受け入れ32枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 4m 5m 8m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s-2s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "1m 4m 5m 8m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s/2s",
+    "hand": [
+      "1m",
+      "4m",
+      "5m",
+      "8m",
+      "8m",
+      "8m",
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "3s",
+      "4s",
+      "5s",
+      "6s"
+    ],
+    "indicator": "2s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1p",
+      "1m",
+      "4p"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：約8,121点（受け入れ17枚）、1萬切り：約7,696点（受け入れ20枚）、4筒切り：約6,497点（受け入れ17枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 6m 4p 4p 4p 5p 5p 6p 7p 7p 5s 6s 7s 9s-白",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "5m 6m 4p 4p 4p 5p 5p 6p 7p 7p 5s 6s 7s 9s/白",
+    "hand": [
+      "5m",
+      "6m",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "7p",
+      "7p",
+      "5s",
+      "6s",
+      "7s",
+      "9s"
+    ],
+    "indicator": "白",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "4p",
+      "9s",
+      "7p"
+    ],
+    "correct": [
+      "4p"
+    ],
+    "multi": false,
+    "explanation": "4筒切り：約8,176点（受け入れ15枚）、9索切り：約8,012点（受け入れ30枚）、7筒切り：約7,557点（受け入れ24枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 5m 6m 3p 4p 5p 7p 1s 1s 1s 3s 3s 3s 5s-8m",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "5m 5m 6m 3p 4p 5p 7p 1s 1s 1s 3s 3s 3s 5s/8m",
+    "hand": [
+      "5m",
+      "5m",
+      "6m",
+      "3p",
+      "4p",
+      "5p",
+      "7p",
+      "1s",
+      "1s",
+      "1s",
+      "3s",
+      "3s",
+      "3s",
+      "5s"
+    ],
+    "indicator": "8m",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "6m",
+      "7p",
+      "5s"
+    ],
+    "correct": [
+      "6m"
+    ],
+    "multi": false,
+    "explanation": "6萬切り：約4,724点（受け入れ40枚）、7筒切り：約4,299点（受け入れ32枚）、5索切り：約4,290点（受け入れ38枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 6m 7m 9m 2p 3p 4p 4p 7p 7p 8p 7s 8s 9s-7p",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "5m 6m 7m 9m 2p 3p 4p 4p 7p 7p 8p 7s 8s 9s/7p",
+    "hand": [
+      "5m",
+      "6m",
+      "7m",
+      "9m",
+      "2p",
+      "3p",
+      "4p",
+      "4p",
+      "7p",
+      "7p",
+      "8p",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "indicator": "7p",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "7p",
+      "8p",
+      "9m"
+    ],
+    "correct": [
+      "7p"
+    ],
+    "multi": false,
+    "explanation": "7筒切り：約6,250点（受け入れ17枚）、9萬切り：約6,016点（受け入れ28枚）、8筒切り：約3,579点（受け入れ35枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-1m 3m 2p 4p 4p 6p 7p 8p 9p 2s 2s 2s 3s 4s-4s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "1m 3m 2p 4p 4p 6p 7p 8p 9p 2s 2s 2s 3s 4s/4s",
+    "hand": [
+      "1m",
+      "3m",
+      "2p",
+      "4p",
+      "4p",
+      "6p",
+      "7p",
+      "8p",
+      "9p",
+      "2s",
+      "2s",
+      "2s",
+      "3s",
+      "4s"
+    ],
+    "indicator": "4s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "2p",
+      "9p",
+      "6p"
+    ],
+    "correct": [
+      "2p"
+    ],
+    "multi": false,
+    "explanation": "2筒切り：約4,307点（受け入れ15枚）、9筒切り：約4,144点（受け入れ15枚）、6筒切り：約4,124点（受け入れ15枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-5m 7m 8m 9m 2p 2p 4p 4p 5p 5p 6p 6p 9p 7s-2s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "5m 7m 8m 9m 2p 2p 4p 4p 5p 5p 6p 6p 9p 7s/2s",
+    "hand": [
+      "5m",
+      "7m",
+      "8m",
+      "9m",
+      "2p",
+      "2p",
+      "4p",
+      "4p",
+      "5p",
+      "5p",
+      "6p",
+      "6p",
+      "9p",
+      "7s"
+    ],
+    "indicator": "2s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9p",
+      "7s",
+      "5m"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：約5,874点（受け入れ39枚）、7索切り：約5,584点（受け入れ31枚）、5萬切り：約5,497点（受け入れ32枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-3m 3m 3m 4m 3p 4p 5p 6p 9p 3s 4s 4s 5s 5s-5s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "3m 3m 3m 4m 3p 4p 5p 6p 9p 3s 4s 4s 5s 5s/5s",
+    "hand": [
+      "3m",
+      "3m",
+      "3m",
+      "4m",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "9p",
+      "3s",
+      "4s",
+      "4s",
+      "5s",
+      "5s"
+    ],
+    "indicator": "5s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "9p",
+      "6p",
+      "3p"
+    ],
+    "correct": [
+      "9p"
+    ],
+    "multi": false,
+    "explanation": "9筒切り：約10,002点（受け入れ24枚）、6筒切り：約9,755点（受け入れ21枚）、3筒切り：約8,523点（受け入れ21枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-2m 3m 7p 8p 8p 3s 4s 5s 6s 6s 6s 7s 8s 中-9s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "2m 3m 7p 8p 8p 3s 4s 5s 6s 6s 6s 7s 8s 中/9s",
+    "hand": [
+      "2m",
+      "3m",
+      "7p",
+      "8p",
+      "8p",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "6s",
+      "6s",
+      "7s",
+      "8s",
+      "中"
+    ],
+    "indicator": "9s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "8p",
+      "中",
+      "7p"
+    ],
+    "correct": [
+      "8p"
+    ],
+    "multi": false,
+    "explanation": "8筒切り：約4,269点（受け入れ16枚）、中切り：約4,017点（受け入れ22枚）、7筒切り：約3,346点（受け入れ14枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-3m 4m 5m 6m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s-8s",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "3m 4m 5m 6m 8m 8m 1p 2p 3p 4p 3s 4s 5s 6s/8s",
+    "hand": [
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "8m",
+      "8m",
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "3s",
+      "4s",
+      "5s",
+      "6s"
+    ],
+    "indicator": "8s",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "1p",
+      "3m",
+      "3s"
+    ],
+    "correct": [
+      "1p"
+    ],
+    "multi": false,
+    "explanation": "1筒切り：約5,524点（受け入れ53枚）、3萬切り：約5,322点（受け入れ49枚）、3索切り：約5,314点（受け入れ46枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "value-3m 4m 5m 6m 8m 8m 1p 3p 4p 3s 4s 5s 6s 6s-東",
+    "category": "value",
+    "difficulty": "advanced",
+    "source": "highest-score",
+    "sourceKey": "3m 4m 5m 6m 8m 8m 1p 3p 4p 3s 4s 5s 6s 6s/東",
+    "hand": [
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "8m",
+      "8m",
+      "1p",
+      "3p",
+      "4p",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "6s"
+    ],
+    "indicator": "東",
+    "prompt": "この条件で平均打点が最も高い打牌は？",
+    "conditions": [
+      "東場・南家",
+      "赤あり・リーチ後ツモ和了、裏ドラ込み",
+      "すべて一向聴を維持"
+    ],
+    "choices": [
+      "8m",
+      "1p",
+      "6m"
+    ],
+    "correct": [
+      "8m"
+    ],
+    "multi": false,
+    "explanation": "8萬切り：約8,259点（受け入れ12枚）、1筒切り：約8,126点（受け入れ16枚）、6萬切り：約7,692点（受け入れ12枚）。平均打点の推定値で、実戦の最善打牌や和了率を示すものではありません。"
+  },
+  {
+    "id": "chinitsu-4555566677778",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "4555566677778",
+    "hand": [
+      "4s",
+      "5s",
+      "5s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "7s",
+      "7s",
+      "8s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "3s",
+      "4s",
+      "6s",
+      "8s",
+      "9s"
+    ],
+    "multi": true,
+    "explanation": "正解は3索・4索・6索・8索・9索（5種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1234556677999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "1234556677999",
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "5m",
+      "6m",
+      "6m",
+      "7m",
+      "7m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "4m",
+      "7m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・4萬・7萬・8萬（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2223344445789",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "2223344445789",
+    "hand": [
+      "2p",
+      "2p",
+      "2p",
+      "3p",
+      "3p",
+      "4p",
+      "4p",
+      "4p",
+      "4p",
+      "5p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "2p",
+      "3p",
+      "5p",
+      "6p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・2筒・3筒・5筒・6筒（5種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1222234567999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "1222234567999",
+    "hand": [
+      "1m",
+      "2m",
+      "2m",
+      "2m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "3m",
+      "4m",
+      "7m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・3萬・4萬・7萬・8萬（5種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1122334455999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "1122334455999",
+    "hand": [
+      "1p",
+      "1p",
+      "2p",
+      "2p",
+      "3p",
+      "3p",
+      "4p",
+      "4p",
+      "5p",
+      "5p",
+      "9p",
+      "9p",
+      "9p"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1p",
+      "2p",
+      "3p",
+      "4p",
+      "5p",
+      "6p",
+      "7p",
+      "8p",
+      "9p"
+    ],
+    "correct": [
+      "1p",
+      "2p",
+      "4p",
+      "5p"
+    ],
+    "multi": true,
+    "explanation": "正解は1筒・2筒・4筒・5筒（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-3344556677999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "3344556677999",
+    "hand": [
+      "3s",
+      "3s",
+      "4s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "7s",
+      "7s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "3s",
+      "4s",
+      "6s",
+      "7s"
+    ],
+    "multi": true,
+    "explanation": "正解は3索・4索・6索・7索（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2333456789999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "2333456789999",
+    "hand": [
+      "2m",
+      "3m",
+      "3m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "2m",
+      "4m",
+      "7m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・2萬・4萬・7萬（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1122233378999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "1122233378999",
+    "hand": [
+      "1m",
+      "1m",
+      "2m",
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "3m",
+      "7m",
+      "8m",
+      "9m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "4m",
+      "6m",
+      "9m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・4萬・6萬・9萬（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-3456667777888",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "3456667777888",
+    "hand": [
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "6m",
+      "6m",
+      "7m",
+      "7m",
+      "7m",
+      "7m",
+      "8m",
+      "8m",
+      "8m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "2m",
+      "5m",
+      "6m",
+      "8m",
+      "9m"
+    ],
+    "multi": true,
+    "explanation": "正解は2萬・5萬・6萬・8萬・9萬（5種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-1235666677789",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "1235666677789",
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "5m",
+      "6m",
+      "6m",
+      "6m",
+      "6m",
+      "7m",
+      "7m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "4m",
+      "5m",
+      "7m",
+      "8m"
+    ],
+    "multi": true,
+    "explanation": "正解は4萬・5萬・7萬・8萬（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2233445677799",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "2233445677799",
+    "hand": [
+      "2m",
+      "2m",
+      "3m",
+      "3m",
+      "4m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "7m",
+      "7m",
+      "9m",
+      "9m"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "7m",
+      "8m",
+      "9m"
+    ],
+    "correct": [
+      "1m",
+      "4m",
+      "7m",
+      "9m"
+    ],
+    "multi": true,
+    "explanation": "正解は1萬・4萬・7萬・9萬（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "chinitsu-2333445566999",
+    "category": "waits",
+    "difficulty": "advanced",
+    "source": "chinitsu",
+    "sourceKey": "2333445566999",
+    "hand": [
+      "2s",
+      "3s",
+      "3s",
+      "3s",
+      "4s",
+      "4s",
+      "5s",
+      "5s",
+      "6s",
+      "6s",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "prompt": "アガリ牌をすべて選ぶ",
+    "conditions": [
+      "門前・清一色（七対子も含む）",
+      "手牌だけを見て待ちを数える"
+    ],
+    "choices": [
+      "1s",
+      "2s",
+      "3s",
+      "4s",
+      "5s",
+      "6s",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "correct": [
+      "1s",
+      "2s",
+      "4s",
+      "7s"
+    ],
+    "multi": true,
+    "explanation": "正解は1索・2索・4索・7索（4種類）。雀頭の位置を変えながら4面子＋雀頭、または七対子の完成形を確認しましょう。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan2-013",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan2-013",
+    "hand": [
+      "5m",
+      "6m",
+      "3p",
+      "3p",
+      "3p",
+      "4p",
+      "4p"
+    ],
+    "winningTile": "4m",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "南",
+          "南",
+          "南",
+          "南"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "西",
+          "西",
+          "西",
+          "西"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "11,600点",
+      "12,000点",
+      "18,000点",
+      "24,000点"
+    ],
+    "correct": [
+      "12,000点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・三暗刻 2翻。4翻100符、12,000点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-open2-023",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-open2-023",
+    "hand": [
+      "5s",
+      "7s",
+      "8s",
+      "8s"
+    ],
+    "winningTile": "6s",
+    "melds": [
+      {
+        "kind": "pon",
+        "tiles": [
+          "1s",
+          "1s",
+          "1s"
+        ]
+      },
+      {
+        "kind": "kan",
+        "tiles": [
+          "2m",
+          "2m",
+          "2m",
+          "2m"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "東",
+          "東",
+          "東",
+          "東"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 2",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "11,600点",
+      "12,000点",
+      "18,000点",
+      "24,000点"
+    ],
+    "correct": [
+      "12,000点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 2翻・役牌 1翻・役牌 1翻。4翻70符、12,000点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan1-091",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan1-091",
+    "hand": [
+      "1m",
+      "7p",
+      "8p",
+      "9p",
+      "3s",
+      "4s",
+      "5s",
+      "東",
+      "東",
+      "東"
+    ],
+    "winningTile": "1m",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "1s",
+          "1s",
+          "1s",
+          "1s"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "6,800点",
+      "7,700点",
+      "8,700点",
+      "9,600点"
+    ],
+    "correct": [
+      "7,700点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・役牌 1翻。2翻80符、7,700点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan2-014",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan2-014",
+    "hand": [
+      "4m",
+      "4m",
+      "2p",
+      "2p",
+      "2p",
+      "6p",
+      "7p"
+    ],
+    "winningTile": "5p",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "5s",
+          "5s",
+          "5s",
+          "5s"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "北",
+          "北",
+          "北",
+          "北"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチあり",
+      "ドラ合計 1",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "3,900オール",
+      "4,000オール",
+      "6,000オール",
+      "8,000オール"
+    ],
+    "correct": [
+      "4,000オール"
+    ],
+    "multi": false,
+    "explanation": "ドラ 1翻・リーチ 1翻・三暗刻 2翻・門前清自摸和 1翻。5翻80符、4,000オール。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-open2-054",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-open2-054",
+    "hand": [
+      "4p",
+      "5p",
+      "6p",
+      "6p",
+      "8p",
+      "東",
+      "東"
+    ],
+    "winningTile": "7p",
+    "melds": [
+      {
+        "kind": "kan",
+        "tiles": [
+          "南",
+          "南",
+          "南",
+          "南"
+        ]
+      },
+      {
+        "kind": "kan",
+        "tiles": [
+          "3p",
+          "3p",
+          "3p",
+          "3p"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・東家",
+      "親",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "2,900オール",
+      "3,200オール",
+      "3,600オール",
+      "3,900オール"
+    ],
+    "correct": [
+      "3,200オール"
+    ],
+    "multi": false,
+    "explanation": "役牌 1翻・混一色 2翻。3翻50符、3,200オール。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan1-028",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan1-028",
+    "hand": [
+      "6m",
+      "7m",
+      "8m",
+      "6p",
+      "8p",
+      "3s",
+      "3s",
+      "6s",
+      "7s",
+      "8s"
+    ],
+    "winningTile": "7p",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "東",
+          "東",
+          "東",
+          "東"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・東家",
+      "親",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "3,900オール",
+      "4,000オール",
+      "6,000オール",
+      "8,000オール"
+    ],
+    "correct": [
+      "4,000オール"
+    ],
+    "multi": false,
+    "explanation": "三色同順 2翻・役牌 1翻・役牌 1翻・門前清自摸和 1翻。5翻60符、4,000オール。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan1-020",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan1-020",
+    "hand": [
+      "3m",
+      "3m",
+      "4m",
+      "4m",
+      "4m",
+      "6m",
+      "7m",
+      "8p",
+      "8p",
+      "8p"
+    ],
+    "winningTile": "8m",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "5s",
+          "5s",
+          "5s",
+          "5s"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・南家",
+      "子",
+      "ロン",
+      "リーチあり",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "7,700点",
+      "8,000点",
+      "12,000点",
+      "16,000点"
+    ],
+    "correct": [
+      "8,000点"
+    ],
+    "multi": false,
+    "explanation": "リーチ 1翻・三暗刻 2翻・断么九 1翻。4翻60符、8,000点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-open2-021",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-open2-021",
+    "hand": [
+      "7p"
+    ],
+    "winningTile": "7p",
+    "melds": [
+      {
+        "kind": "kan",
+        "tiles": [
+          "9s",
+          "9s",
+          "9s",
+          "9s"
+        ]
+      },
+      {
+        "kind": "pon",
+        "tiles": [
+          "發",
+          "發",
+          "發"
+        ]
+      },
+      {
+        "kind": "chi",
+        "tiles": [
+          "6p",
+          "7p",
+          "8p"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "4m",
+          "4m",
+          "4m",
+          "4m"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・西家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 1",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "3,600点",
+      "3,900点",
+      "4,500点",
+      "5,200点"
+    ],
+    "correct": [
+      "3,900点"
+    ],
+    "multi": false,
+    "explanation": "ドラ 1翻・役牌 1翻。2翻60符、3,900点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan2-011",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan2-011",
+    "hand": [
+      "5p",
+      "5p",
+      "8p",
+      "8p",
+      "9s",
+      "9s",
+      "9s"
+    ],
+    "winningTile": "8p",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "4m",
+          "4m",
+          "4m",
+          "4m"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "4p",
+          "4p",
+          "4p",
+          "4p"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・西家",
+      "子",
+      "ロン",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "7,700点",
+      "8,000点",
+      "12,000点",
+      "16,000点"
+    ],
+    "correct": [
+      "8,000点"
+    ],
+    "multi": false,
+    "explanation": "三暗刻 2翻・対々和 2翻。4翻80符、8,000点。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan2-012",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan2-012",
+    "hand": [
+      "7m",
+      "7m",
+      "8p",
+      "9p",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "winningTile": "7p",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "1s",
+          "1s",
+          "1s",
+          "1s"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "9m",
+          "9m",
+          "9m",
+          "9m"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・西家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 4",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子2,000 / 親3,900",
+      "子2,000 / 親4,000",
+      "子3,000 / 親6,000",
+      "子4,000 / 親8,000"
+    ],
+    "correct": [
+      "子2,000 / 親4,000"
+    ],
+    "multi": false,
+    "explanation": "ドラ 4翻・門前清自摸和 1翻。5翻90符、子2,000 / 親4,000。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-open2-055",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-open2-055",
+    "hand": [
+      "1m",
+      "1m",
+      "1m",
+      "7m",
+      "8m",
+      "1p",
+      "1p"
+    ],
+    "winningTile": "6m",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "南",
+          "南",
+          "南",
+          "南"
+        ]
+      },
+      {
+        "kind": "kan",
+        "tiles": [
+          "4m",
+          "4m",
+          "4m",
+          "4m"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "南場・北家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子500 / 親1,000",
+      "子600 / 親1,200",
+      "子700 / 親1,300",
+      "子800 / 親1,500"
+    ],
+    "correct": [
+      "子600 / 親1,200"
+    ],
+    "multi": false,
+    "explanation": "役牌 1翻。1翻70符、子600 / 親1,200。"
+  },
+  {
+    "id": "scoring-hard-v2-hard-kan2-010",
+    "category": "scoring",
+    "difficulty": "advanced",
+    "source": "score-hard",
+    "sourceKey": "hard-v2-hard-kan2-010",
+    "hand": [
+      "7m",
+      "7m",
+      "7p",
+      "8p",
+      "7s",
+      "8s",
+      "9s"
+    ],
+    "winningTile": "6p",
+    "melds": [
+      {
+        "kind": "ankan",
+        "tiles": [
+          "北",
+          "北",
+          "北",
+          "北"
+        ]
+      },
+      {
+        "kind": "ankan",
+        "tiles": [
+          "南",
+          "南",
+          "南",
+          "南"
+        ]
+      }
+    ],
+    "prompt": "この手の支払い点数は？",
+    "conditions": [
+      "東場・西家",
+      "子",
+      "ツモ",
+      "リーチなし",
+      "ドラ合計 0",
+      "本場・供託なし"
+    ],
+    "choices": [
+      "子700 / 親1,300",
+      "子800 / 親1,500",
+      "子800 / 親1,600",
+      "子900 / 親1,800"
+    ],
+    "correct": [
+      "子800 / 親1,500"
+    ],
+    "multi": false,
+    "explanation": "門前清自摸和 1翻。1翻90符、子800 / 親1,500。"
+  }
+]

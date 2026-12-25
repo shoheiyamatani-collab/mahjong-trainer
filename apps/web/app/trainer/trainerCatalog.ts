@@ -46,6 +46,11 @@ export const standaloneTrainerDefinitions = [{
   description: "固定のツモ順で一局の手牌を進め、受け入れ・向聴数・ドラを比べながらツモ和了を目指します。",
   screenshot: { src: "/tool-screenshots/trainer-single-round.png", alt: "一局何切るの手牌、捨て牌、ドラ表示牌", width: 720, height: 450 }
 }, {
+  slug: "skill-diagnosis", category: "牌効率" as const, title: "麻雀実力診断",
+  level: "全レベル", focus: "4分野の得意・苦手を確認",
+  description: "24問で牌効率・打点・待ち・点数計算の理解度を測り、レーダーチャートと復習で次の課題を見つけます。",
+  screenshot: { src: "/tool-screenshots/trainer-skill-diagnosis.png", alt: "麻雀実力診断のレーダーチャートと分野別スコア", width: 717, height: 577 }
+}, {
   slug: "highest-score", category: "牌効率" as const, title: "最高打点何切る",
   level: "中級〜上級", focus: "同じシャンテン数で平均打点を比較",
   description: "受け入れ・良形率も比較し、平均打点が最も高い一打を選ぶ3択トレーニング。",

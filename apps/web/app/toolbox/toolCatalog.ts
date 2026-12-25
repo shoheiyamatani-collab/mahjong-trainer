@@ -6,6 +6,7 @@ export type ToolTone = "analysis" | "learning" | "efficiency" | "waits" | "scori
 export type ToolCatalogItem = { id: string; title: string; href: string; description: string; category: string; tone: ToolTone; level: string; training: boolean; keywords: string[]; screenshot?: ToolPreviewScreenshot; badge?: "NEW" };
 export const trainingTone = { 牌効率: "efficiency", 待ち: "waits", 点数計算: "scoring", 実戦判断: "decisions" } as const;
 const keywords: Record<string, string[]> = {
+  "skill-diagnosis": ["実力診断", "麻雀診断", "レーダーチャート", "牌効率", "打点", "待ち", "点数計算"],
   "highest-score": ["最高打点", "平均打点", "何切る", "イーシャンテン", "受け入れ", "ドラ"],
   "combo-theory": ["コンボ", "危険牌", "守備", "スジ", "カベ", "フリテン", "組み合わせ", "シミュレーター"],
   "ukeire-max": ["何切る", "牌効率", "受け入れ", "有効牌", "MAX"],
