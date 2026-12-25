@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { getTileName, meldDisplayAssets, tileAssetName, tileImagePath } from "../../components/TileFigures";
-import { categories, createDiagnosisSession, diagnosisResults, difficultyLabel, DIAGNOSIS_QUESTION_COUNT, type CategoryResult } from "./model";
+import { categories, createDiagnosisSession, diagnosisResults, diagnosisBank, difficultyLabel, DIAGNOSIS_QUESTION_COUNT, type CategoryResult } from "./model";
 import { DIAGNOSIS_CATEGORIES, type DiagnosisAnswer, type DiagnosisQuestion } from "./types";
 import styles from "./skillDiagnosis.module.css";
+import { createQuestionTimer, formatElapsed } from "./timer";
 
 function Tile({tile,asset}:{tile?:string;asset?:string}) {
   const value=asset??tileAssetName(tile??"back");
@@ -55,17 +56,29 @@ export function SkillDiagnosisClient() {
   const [answers,setAnswers]=useState<DiagnosisAnswer[]>([]);
   const [selected,setSelected]=useState<string[]>([]);
   const [reviewAll,setReviewAll]=useState(false);
+  const question=questions[answers.length];
+  const timer=useRef<ReturnType<typeof createQuestionTimer>|null>(null);
+  const submitted=useRef<string|null>(null);
+  useEffect(()=>{
+    if(!question){timer.current=null;return;}
+    const clock=createQuestionTimer(()=>performance.now());
+    timer.current=clock;submitted.current=null;
+    let frame=0;
+    function update(){cancelAnimationFrame(frame);if(document.visibilityState==="visible")frame=requestAnimationFrame(()=>clock.resume());else clock.pause();}
+    update();document.addEventListener("visibilitychange",update);
+    return ()=>{cancelAnimationFrame(frame);clock.pause();document.removeEventListener("visibilitychange",update);};
+  },[question?.id]);
   function start(){
-    setQuestions(createDiagnosisSession(randomSeed()));setAnswers([]);setSelected([]);setReviewAll(false);
+    setQuestions(createDiagnosisSession(randomSeed(),questions.map(q=>q.id)));setAnswers([]);setSelected([]);setReviewAll(false);submitted.current=null;
   }
   function toggle(value:string){
     if(!question)return;
     setSelected(prev=>question.multi?(prev.includes(value)?prev.filter(v=>v!==value):[...prev,value]):[value]);
   }
-  const question=questions[answers.length];
   function submit(skip=false){
-    if(!question||(!skip&&!selected.length))return;
-    const next:DiagnosisAnswer={questionId:question.id,selected:skip?[]:[...selected]};
+    if(!question||(!skip&&!selected.length)||submitted.current===question.id)return;
+    submitted.current=question.id;
+    const next:DiagnosisAnswer={questionId:question.id,selected:skip?[]:[...selected],elapsedMs:timer.current?.finish()??0};
     const expected=answers.length;
     setAnswers(prev=>prev.length===expected?[...prev,next]:prev);
     setSelected([]);
@@ -73,12 +86,12 @@ export function SkillDiagnosisClient() {
   if(!questions.length) return <div className={styles.workspace}>
     <section className={styles.intro} aria-label="診断の開始">
       <div className={styles.kicker}>MAHJONG SKILL CHECK</div>
-      <div className={styles.bigSummary}><span><b>24</b><small> 問</small></span><span><b>4</b><small> 分野</small></span></div>
+      <div className={styles.bigSummary}><span><b>24</b><small> 問</small></span><span><b>4</b><small> 分野</small></span><span><b>{diagnosisBank.length.toLocaleString("ja-JP")}</b><small> 問から出題</small></span></div>
       <h2>いまの得意分野をチェック</h2>
       <p>基礎から応用へ。各分野6問ずつ答えて、いまの理解度を見える化しよう。</p>
       <div className={styles.introGrid}>{DIAGNOSIS_CATEGORIES.map((category,i)=><div className={styles.introAxis} style={{"--accent":categories[category].color} as CSSProperties} key={category}><span className={styles.axisIndex}>0{i+1}</span><h3>{categories[category].label}</h3><p>{categories[category].detail}</p></div>)}</div>
       <button className={styles.primary} type="button" onClick={start}>実力診断をはじめる <span aria-hidden="true">→</span></button>
-      <div className={styles.notes}>時間制限なし ／ 正解は最後に表示 ／ 結果はこの画面だけ（保存なし）</div>
+      <div className={styles.notes}>時間制限なし ／ 解答時間を記録 ／ 結果は保存しません</div>
     </section>
   </div>;
   if(question){
@@ -114,7 +127,8 @@ export function SkillDiagnosisClient() {
       <h2>診断結果</h2>
       <div className={styles.resultTotal}><strong>{result.correct}</strong><span> / {result.total} 問正解</span><b>{result.percentage}%</b></div>
       <Radar rows={result.breakdown}/>
-      <p className={styles.resultNote}>今回の24問での正答率です。段位・順位・実戦勝率を測定するものではありません。</p>
+      <div className={styles.timeSummary}><span>回答時間 <b>{formatElapsed(result.elapsedMs)}</b></span><span>1問平均 <b>{formatElapsed(result.averageMs)}</b></span></div>
+      <p className={styles.resultNote}>今回の24問の正答率です。時間は画面表示中の回答時間のみ。採点には影響しません。段位・順位・実戦勝率を測るものではありません。</p>
     </section>
     <section className={styles.summary} aria-label="分野別の診断結果">
       <h2>分野別スコア</h2>
@@ -122,7 +136,7 @@ export function SkillDiagnosisClient() {
       <div className={styles.breakdown}>{[...result.breakdown].sort((a,b)=>a.correct-b.correct).map(row=><article className={styles.axisCard} style={{"--accent":categories[row.category].color} as CSSProperties} key={row.category}>
         <header><h3>{categories[row.category].label}</h3><strong>{row.correct}<small> / {row.total}問</small></strong></header>
         <div className={styles.axisBar}><span style={{width:row.percentage+"%"}}/></div>
-        <p>{categories[row.category].detail}</p>
+        <div className={styles.axisTime}>平均 {formatElapsed(row.averageMs)} / 問</div><p>{categories[row.category].detail}</p>
         <div className={styles.links}>{categories[row.category].links.map(link=><Link href={link.href} key={link.href}>{link.label} →</Link>)}</div>
       </article>)}</div>
     </section>
@@ -131,7 +145,7 @@ export function SkillDiagnosisClient() {
       {missed.length===0&&!reviewAll&&<p>全問正解です。全24問を開くと、解説も見られます。</p>}
       <div className={styles.reviewList}>{(reviewAll?result.details:missed).map(row=><details key={row.question.id}>
         <summary><span>{row.correct?"○":row.selected.length?"×":"未回答"}</span><span>{categories[row.question.category].label}・{difficultyLabel[row.question.difficulty]}</span><b>{row.question.prompt}</b></summary>
-        <div className={styles.reviewBody}><QuestionTable question={row.question}/><div className={styles.reviewAnswers}><span>あなたの回答<Tiles values={row.selected} plain={row.question.category==="scoring"}/></span><span>正解<Tiles values={row.question.correct} plain={row.question.category==="scoring"}/></span></div><p>{row.question.explanation}</p></div>
+        <div className={styles.reviewBody}><QuestionTable question={row.question}/><div className={styles.reviewAnswers}><span>あなたの回答<Tiles values={row.selected} plain={row.question.category==="scoring"}/></span><span>正解<Tiles values={row.question.correct} plain={row.question.category==="scoring"}/></span></div><p className={styles.reviewTime}>回答時間：{formatElapsed(row.elapsedMs)}</p><p>{row.question.explanation}</p></div>
       </details>)}</div>
       <button type="button" className={styles.primary} onClick={start}>もう一度診断する <span aria-hidden="true">→</span></button>
     </section>

@@ -35,7 +35,9 @@ function shuffled<T>(items:readonly T[],rng:()=>number):T[] {
 
 /** 3 steps, each containing two questions per category. For score tasks every
  * session has exactly three dealer/nondealer and three Ron/Tsumo items. */
-export function createDiagnosisSession(seed:number):DiagnosisQuestion[]{
+export function createDiagnosisSession(seed:number, previousIds:readonly string[]=[]):DiagnosisQuestion[]{
+  const previous=new Set(previousIds);
+  const freshFirst=(items:DiagnosisQuestion[])=>[...shuffled(items.filter(q=>!previous.has(q.id)),rng),...shuffled(items.filter(q=>previous.has(q.id)),rng)];
   const rng=seededRandom(seed);
   const all:DiagnosisQuestion[]=[];
   for(const difficulty of DIAGNOSIS_DIFFICULTIES) {
@@ -44,12 +46,17 @@ export function createDiagnosisSession(seed:number):DiagnosisQuestion[]{
       const pool=diagnosisBank.filter(q=>q.category===category&&q.difficulty===difficulty);
       if(category==="scoring"){
         const method=rng()<.5?"ロン":"ツモ";
-        const parent=shuffled(pool.filter(q=>q.conditions.includes("親")&&q.conditions.includes(method)),rng)[0];
-        const child=shuffled(pool.filter(q=>q.conditions.includes("子")&&q.conditions.includes(method==="ロン"?"ツモ":"ロン")),rng)[0];
+        const parent=freshFirst(pool.filter(q=>q.conditions.includes("親")&&q.conditions.includes(method)))[0];
+        const child=freshFirst(pool.filter(q=>q.conditions.includes("子")&&q.conditions.includes(method==="ロン"?"ツモ":"ロン")))[0];
         if(!parent||!child)throw new Error("Missing balanced scoring questions");
         selected.set(category,shuffled([parent,child],rng));
+      } else if(category==="waits"&&difficulty==="basic") {
+        const seven=freshFirst(pool.filter(q=>q.source==="seven-shape"))[0];
+        const flush=freshFirst(pool.filter(q=>q.source==="chinitsu"))[0];
+        if(!seven||!flush)throw new Error("Missing balanced wait questions");
+        selected.set(category,shuffled([seven,flush],rng));
       } else {
-        selected.set(category,shuffled(pool,rng).slice(0,2));
+        selected.set(category,freshFirst(pool).slice(0,2));
       }
     }
     for(const round of [0,1]) {
@@ -69,18 +76,23 @@ export function answerIsCorrect(question:DiagnosisQuestion, selected:readonly st
     && selected.every(value=>question.choices.includes(value) && question.correct.includes(value));
 }
 
-export type CategoryResult = { category:DiagnosisCategory; correct:number; total:number; percentage:number };
+export type CategoryResult = { category:DiagnosisCategory; correct:number; total:number; percentage:number; elapsedMs:number; averageMs:number };
 export function diagnosisResults(questions:readonly DiagnosisQuestion[], answers:readonly DiagnosisAnswer[]){
-  const answerById=new Map(answers.map(a=>[a.questionId,a.selected]));
+  const answerById=new Map(answers.map(a=>[a.questionId,a]));
   const details=questions.map(question=>{
-    const selected=answerById.get(question.id)??[];
-    return {question,selected,correct:answerIsCorrect(question,selected)};
+    const answer=answerById.get(question.id);
+    const selected=answer?.selected??[], elapsedMs=Math.max(0,answer?.elapsedMs??0);
+    return {question,selected,elapsedMs,correct:answerIsCorrect(question,selected)};
   });
   const breakdown:CategoryResult[]=DIAGNOSIS_CATEGORIES.map(category=>{
     const rows=details.filter(x=>x.question.category===category);
     const correct=rows.filter(x=>x.correct).length,total=rows.length;
-    return {category,correct,total,percentage:total?Math.round(correct/total*100):0};
+    const elapsedMs=rows.reduce((sum,row)=>sum+row.elapsedMs,0);
+    const answered=rows.filter(row=>answerById.has(row.question.id)).length;
+    return {category,correct,total,percentage:total?Math.round(correct/total*100):0,elapsedMs,averageMs:answered?Math.round(elapsedMs/answered):0};
   });
   const correct=breakdown.reduce((sum,row)=>sum+row.correct,0);
-  return {details,breakdown,correct,total:questions.length,percentage:questions.length?Math.round(correct/questions.length*100):0,complete:questions.every(q=>answerById.has(q.id))};
+  const elapsedMs=breakdown.reduce((sum,row)=>sum+row.elapsedMs,0);
+  const answered=details.filter(row=>answerById.has(row.question.id)).length;
+  return {details,breakdown,correct,total:questions.length,percentage:questions.length?Math.round(correct/questions.length*100):0,elapsedMs,averageMs:answered?Math.round(elapsedMs/answered):0,complete:questions.every(q=>answerById.has(q.id))};
 }

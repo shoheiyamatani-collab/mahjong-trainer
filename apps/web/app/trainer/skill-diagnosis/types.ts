@@ -21,4 +21,4 @@ export type DiagnosisQuestion = {
   melds?: { kind: string; tiles: string[] }[];
 };
 
-export type DiagnosisAnswer = { questionId: string; selected: string[] };
+export type DiagnosisAnswer = { questionId: string; selected: string[]; elapsedMs?: number };

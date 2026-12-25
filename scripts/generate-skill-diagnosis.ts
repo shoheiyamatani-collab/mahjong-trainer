@@ -1,7 +1,7 @@
 /** Build a compact, reproducible diagnosis pool from the existing validated banks.
  * pnpm dlx tsx scripts/generate-skill-diagnosis.ts
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { parseHand, countsToTiles } from "../packages/mahjong-core/src/tiles";
 import { parseBeginnerIishantenHand, parseBeginnerIishantenTile } from "../packages/mahjong-core/src/beginnerIishanten";
 import { analyzeDiscards } from "../packages/mahjong-core/src/analyzer";
@@ -15,8 +15,12 @@ import waitsBank from "../packages/mahjong-core/src/chinitsuTrainingBank.json";
 import scoreBank from "../apps/web/app/trainer/scoreQuestionAdditions.json";
 import type { DiagnosisDifficulty, DiagnosisQuestion } from "../apps/web/app/trainer/skill-diagnosis/types";
 
-const pool: DiagnosisQuestion[] = [];
-const size = 12;
+const filename=new URL("../apps/web/app/trainer/skill-diagnosis/diagnosisBank.json",import.meta.url);
+// Preserve the original bank records, IDs and order.
+const pool: DiagnosisQuestion[] = (JSON.parse(readFileSync(filename,"utf8")) as DiagnosisQuestion[]).slice(0,144);
+if(pool.length!==144)throw new Error("Original diagnosis bank missing");
+const legacy = new Set(pool.map(q=>q.id));
+const size = 100;
 const tiers: DiagnosisDifficulty[] = ["basic", "standard", "advanced"];
 function hash(key: string): number {
   let n = 2166136261;
@@ -40,8 +44,9 @@ const valueGap = (q: typeof valueBank[number]) => {
   return (scores[0]! - scores[1]!) / scores[0]!;
 };
 for (const [index,difficulty] of tiers.entries()) {
-  const eligible = efficiencyBank.filter(q => index===0 ? efficiencyGap(q)>=10 : index===1 ? efficiencyGap(q)>=6 && efficiencyGap(q)<10 : efficiencyGap(q)<6);
-  for (const q of pick(eligible, q=>q.hand)) {
+  const missing = size - 12;
+  const eligible = efficiencyBank.filter(q => !legacy.has("efficiency-"+q.hand) && (index===0 ? efficiencyGap(q)>=10 : index===1 ? efficiencyGap(q)>=6 && efficiencyGap(q)<10 : efficiencyGap(q)<6));
+  for (const q of pick(eligible, q=>q.hand,missing)) {
     const counts = parseBeginnerIishantenHand(q.hand), choices=q.choices.map(parseBeginnerIishantenTile), answer=parseBeginnerIishantenTile(q.answer), results = analyzeDiscards(counts, {includeTenpaiDetails:false}).filter(x=>choices.includes(x.discard));
     if (results.length!==3 || results.some(x=>x.afterDiscardShanten!==1) || results.sort((a,b)=>b.ukeireTiles-a.ukeireTiles)[0]?.discard!==answer || results[0]!.ukeireTiles===results[1]!.ukeireTiles) throw new Error("Invalid effort source "+q.hand);
     pool.push({
@@ -52,8 +57,12 @@ for (const [index,difficulty] of tiers.entries()) {
       explanation: q.metrics.slice().sort((a,b)=>b.tiles-a.tiles).map(m=>name(parseBeginnerIishantenTile(m.discard))+"切り："+m.types+"種"+m.tiles+"枚").join("、")+"。候補はすべて一向聴を維持します。"
     });
   }
-  const eligibleValue = valueBank.filter(q => index===0 ? valueGap(q)>=.30 : index===1 ? valueGap(q)>=.15 && valueGap(q)<.30 : valueGap(q)<.15);
-  for (const q of pick(eligibleValue, q=>q.notation+"/"+q.indicator)) {
+  const usedValue=new Set(pool.filter(q=>q.category==="value").map(q=>q.sourceKey));
+  const eligibleValue = valueBank.filter(q=>!usedValue.has(q.notation+"/"+q.indicator) && (index===0 ? valueGap(q)>=.18 : index===1 ? valueGap(q)>=.12 : valueGap(q)<.12));
+  // Reserve the widest score gaps for the easiest missing slots.
+  const chosenValue = index===0 ? [...eligibleValue].sort((a,b)=>valueGap(b)-valueGap(a)||hash(a.notation)-hash(b.notation)).slice(0,missing) : pick(eligibleValue,q=>q.notation+"/"+q.indicator,missing);
+  if(chosenValue.length!==missing)throw new Error("Not enough distinct value questions");
+  for (const q of chosenValue) {
     const ordered=q.choices.slice().sort((a,b)=>b.average-a.average);
     if (ordered.length!==3 || ordered.some(c=>c.shanten!==1) || ordered[0]!.average===ordered[1]!.average) throw new Error("Invalid value source");
     pool.push({
@@ -65,8 +74,8 @@ for (const [index,difficulty] of tiers.entries()) {
     });
   }
   if (index===0) {
-    const seven = SEVEN_SHAPE_PATTERNS.filter(q=>q.difficulty!=="hard");
-    for (const q of pick(seven,q=>String(q.id),Math.min(size,seven.length))) {
+    const seven = SEVEN_SHAPE_PATTERNS.filter(q=>q.difficulty!=="hard"&&!legacy.has("seven-"+q.id));
+    for (const q of pick(seven,q=>String(q.id),Math.min(missing,seven.length))) {
       const suit=["m","p","s"][q.id%3]!;
       if (JSON.stringify(findSevenShapeWaits(q.tiles))!==JSON.stringify(q.waits)) throw new Error("Invalid seven source "+q.id);
       const names=q.waits.map(n=>String(n)+suit);
@@ -75,9 +84,11 @@ for (const [index,difficulty] of tiers.entries()) {
         conditions:["残りの2面子は完成済み", "2面子＋雀頭が完成する牌の種類"],choices:Array.from({length:9},(_,i)=>String(i+1)+suit),correct:names,multi:true,
         explanation:"正解は"+names.map(name).join("・")+"。"+q.explanation});
     }
-  } else {
-    const eligibleWaits=waitsBank.filter(q=>index===1 ? q.waits.length>=2 && q.waits.length<=3 : q.waits.length>=4 && q.waits.length<=6);
-    for (const q of pick(eligibleWaits,q=>q.hand)) {
+  }
+  {
+    const missingWaits=size-pool.filter(q=>q.category==="waits"&&q.difficulty===difficulty).length;
+    const eligibleWaits=waitsBank.filter(q=>!legacy.has("chinitsu-"+q.hand) && (index===0 ? q.waits.length===1 : index===1 ? q.waits.length>=2 && q.waits.length<=3 : q.waits.length>=4 && q.waits.length<=6));
+    for (const q of pick(eligibleWaits,q=>q.hand,missingWaits)) {
       const suit=["m","p","s"][hash(q.hand)%3]!;
       if (JSON.stringify(findChinitsuWaits13(parseChinitsuHand(q.hand,13)))!==JSON.stringify(q.waits)) throw new Error("Invalid chinitsu source");
       const names=q.waits.map(n=>String(n)+suit);
@@ -91,22 +102,24 @@ for (const [index,difficulty] of tiers.entries()) {
   const eligibleScore=scores.filter(q => index===0 ? !q.melds?.length && (q.expectedFu??0)<=40 && q.expectedHan<=3 : index===1 ? (q.melds?.length??0)>0 || (q.expectedFu??0)>40 || q.expectedHan>=4 : (q.expectedFu??0)>=40 && q.expectedHan<=5);
   // Include both kinds of win and both parent roles in each band's compact pool.
   const selectedScore = [true,false].flatMap(dealer=>["ron","tsumo"].flatMap(method=>{
-    const group=eligibleScore.filter(q=>q.isDealer===dealer && q.winMethod===method);
-    if(index===2){
-      const closedKan=pick(group.filter(q=>q.melds?.some(m=>m.kind==="ankan")),q=>q.id,1)[0]!;
-      const openKan=pick(group.filter(q=>q.melds?.some(m=>m.kind==="kan")&&q.id!==closedKan.id),q=>q.id,1)[0]!;
-      const highFu=pick(group.filter(q=>(q.expectedFu??0)>=60&&q.id!==closedKan.id&&q.id!==openKan.id),q=>q.id,1)[0]!;
-      return [closedKan,openKan,highFu];
+    const group=eligibleScore.filter(q=>q.isDealer===dealer && q.winMethod===method && !legacy.has("scoring-"+q.id));
+    // Keep family and meld patterns varied by running a round-robin across families.
+    const families=new Map<string,typeof group>();
+    for(const q of [...group].sort((a,b)=>hash(a.id)-hash(b.id))){
+      const family=q.id.replace(/-\d+$/,"");
+      families.set(family,[...(families.get(family)??[]),q]);
     }
     const selected: typeof group=[];
-    const families=new Set<string>();
-    for(const q of [...group].sort((a,b)=>hash(a.id)-hash(b.id))){
-      const family=q.id.replace(/-\d+$/,"" );
-      if(families.has(family))continue;
-      families.add(family); selected.push(q);
-      if(selected.length===3)break;
+    const need=25-3;
+    while(selected.length<need){
+      let added=false;
+      for(const items of families.values()){
+        const q=items.shift();if(!q)continue;selected.push(q);added=true;
+        if(selected.length===need)break;
+      }
+      if(!added)throw new Error("Not enough distinct score questions");
     }
-    return selected.length===3?selected:pick(group,q=>q.id,3);
+    return selected;
   }));
   for (const q of selectedScore) {
     const counts=parseHand(q.tiles.join(" "));
@@ -137,7 +150,6 @@ for (const [index,difficulty] of tiers.entries()) {
   }
 }
 
-const filename=new URL("../apps/web/app/trainer/skill-diagnosis/diagnosisBank.json",import.meta.url);
 writeFileSync(filename,JSON.stringify(pool,null,2)+"\n","utf8");
 console.log("Diagnosis bank:",pool.length);
 for(const difficulty of tiers) for(const category of ["efficiency","value","waits","scoring"]) console.log(category,difficulty,pool.filter(q=>q.category===category&&q.difficulty===difficulty).length);

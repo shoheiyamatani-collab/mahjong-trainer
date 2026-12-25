@@ -49,7 +49,7 @@ export const standaloneTrainerDefinitions = [{
   slug: "skill-diagnosis", category: "牌効率" as const, title: "麻雀実力診断",
   level: "全レベル", focus: "4分野の得意・苦手を確認",
   description: "24問で牌効率・打点・待ち・点数計算の理解度を測り、レーダーチャートと復習で次の課題を見つけます。",
-  screenshot: { src: "/tool-screenshots/trainer-skill-diagnosis.png", alt: "麻雀実力診断のレーダーチャートと分野別スコア", width: 717, height: 577 }
+  screenshot: { src: "/tool-screenshots/trainer-skill-diagnosis.png", alt: "麻雀実力診断のレーダーチャートと分野別スコア", width: 717, height: 653 }
 }, {
   slug: "highest-score", category: "牌効率" as const, title: "最高打点何切る",
   level: "中級〜上級", focus: "同じシャンテン数で平均打点を比較",
