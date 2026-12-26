@@ -43,7 +43,7 @@ export type TrainerDefinition = {
 export const standaloneTrainerDefinitions = [{
   slug: "single-round", category: "牌効率" as const, title: "一局何切る β版",
   level: "初級〜上級", focus: "ツモごとの打牌で、和了までの手作りを練習",
-  description: "固定の10局で毎巡の打牌を○△×で評価し、受け入れと平均打点を比べながらツモ和了を目指します。",
+  description: "固定の1,000局で毎巡の打牌を○△×で評価し、受け入れと平均打点を比べながらツモ和了を目指します。",
   screenshot: { src: "/tool-screenshots/trainer-single-round.png", alt: "一局何切る β版の打牌評価と受け入れ・平均打点比較", width: 720, height: 450 }
 }, {
   slug: "skill-diagnosis", category: "牌効率" as const, title: "麻雀実力診断 β版",

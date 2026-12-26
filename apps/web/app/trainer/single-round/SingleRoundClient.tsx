@@ -5,7 +5,7 @@ import { analyzeHandProgress, doraFromIndicator, type Tile } from "@mahjong-trai
 import { getTileName, tileAssetName, tileImagePath } from "../../components/TileFigures";
 import { advanceDraw, checkerHref, countTiles, currentDraw, currentHand, finalizeDiscard, isRed, kind, MAX_DRAWS, ROUND_BANK_SIZE, GRADE_SYMBOL, gradeDiscard, startRound, totalDora, type Candidate, type DiscardGrade, type PhysicalTile, type TurnRecord } from "./roundModel";
 import { trendsForRound, trendForCandidate, trendReason, TREND_LABEL, type ValueTrend } from "./roundValueTrend";
-import { readRoundSequence, recordManualRound, takeRandomRound, type RoundSequence } from "./roundSequence";
+import { readRoundSequence, recordManualRound, takeRandomRound, migrateRoundSequence, type RoundSequence } from "./roundSequence";
 import styles from "./singleRound.module.css";
 
 const name = (id:PhysicalTile) => getTileName(tileAssetName(kind(id),isRed(id)));
@@ -85,7 +85,15 @@ export function SingleRoundClient() {
   const initialized=useRef(false);
   const storageKey="jongfolio.single-round.sequence.v1."+ROUND_BANK_SIZE;
   function loadSequence(){
-    try { const raw=localStorage.getItem(storageKey);return raw===null?sequence.current:readRoundSequence(JSON.parse(raw),ROUND_BANK_SIZE); }
+    try {
+      const raw=localStorage.getItem(storageKey);
+      if(raw!==null)return readRoundSequence(JSON.parse(raw),ROUND_BANK_SIZE);
+      if(ROUND_BANK_SIZE>10){
+        const previous=localStorage.getItem("jongfolio.single-round.sequence.v1.10");
+        if(previous!==null)return migrateRoundSequence(JSON.parse(previous),10,ROUND_BANK_SIZE);
+      }
+      return sequence.current;
+    }
     catch { return sequence.current; }
   }
   function saveSequence(value:RoundSequence){
@@ -164,7 +172,7 @@ export function SingleRoundClient() {
         <ol className={styles.history}>{state.records.map(r=><li key={r.drawIndex}><span>{r.drawIndex+1}巡 {GRADE_SYMBOL[r.feedback.grade]}</span><Picture id={r.selected.id}/><span>{shantenLabel(r.selected.shanten)}・{r.selected.ukeireCount}枚</span><Link href={checkerHref(r,state.deal.indicator)} target="_blank" rel="noopener">比較 ↗</Link></li>)}</ol></details>}
       <div className={styles.resetButtons}><button type="button" className={styles.secondary} onClick={()=>reset(true)}>同じ牌順で再挑戦</button><button type="button" className={styles.primary} onClick={()=>reset(false)}>別の局へ →</button></div>
     </section>}
-    <details className={styles.utility}><summary>10局から局番号を選ぶ</summary><div className={styles.chooseControls}><label htmlFor="round-bank-select">局番号（1〜{ROUND_BANK_SIZE}）<input id="round-bank-select" type="number" min={1} max={ROUND_BANK_SIZE} value={roundNumber} onChange={e=>setRoundNumber(e.target.value)}/></label><button type="button" className={styles.secondary} disabled={!Number.isInteger(Number(roundNumber))||Number(roundNumber)<1||Number(roundNumber)>ROUND_BANK_SIZE} onClick={()=>{const n=Number(roundNumber);saveSequence(recordManualRound(loadSequence(),ROUND_BANK_SIZE,n));setState(startRound(n));setSelected(null)}}>この局を始める</button></div><p>選び直すと途中の記録はリセットされます。同じ局番号なら配牌とツモ順は同じです。</p></details>
+    <details className={styles.utility}><summary>{ROUND_BANK_SIZE.toLocaleString("ja-JP")}局から局番号を選ぶ</summary><div className={styles.chooseControls}><label htmlFor="round-bank-select">局番号（1〜{ROUND_BANK_SIZE}）<input id="round-bank-select" type="number" min={1} max={ROUND_BANK_SIZE} value={roundNumber} onChange={e=>setRoundNumber(e.target.value)}/></label><button type="button" className={styles.secondary} disabled={!Number.isInteger(Number(roundNumber))||Number(roundNumber)<1||Number(roundNumber)>ROUND_BANK_SIZE} onClick={()=>{const n=Number(roundNumber);saveSequence(recordManualRound(loadSequence(),ROUND_BANK_SIZE,n));setState(startRound(n));setSelected(null)}}>この局を始める</button></div><p>選び直すと途中の記録はリセットされます。同じ局番号なら配牌とツモ順は同じです。</p></details>
     {!done && <details className={styles.utility}><summary>この局をやり直す</summary><p>途中の記録をリセットします。同じ局ではツモの順番も変わりません。</p><div className={styles.resetButtons}><button type="button" className={styles.secondary} onClick={()=>reset(true)}>同じ牌順で再挑戦</button><button type="button" className={styles.secondary} onClick={()=>reset(false)}>別の局へ</button></div></details>}
   </div>;
 }

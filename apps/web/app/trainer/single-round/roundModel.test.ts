@@ -1,4 +1,5 @@
 import roundBank from "./roundBank.json";
+import { EXPANDED_ROUND_COUNT, ORIGINAL_ROUND_COUNT, SHANTEN_TARGETS, structuralHandKey } from "./roundBankGeneration";
 import { goodShapePercent } from "../../analysis/mahjong-tool/beta/candidateRanks";
 import { describe,it,expect } from "vitest";
 import { analyzeCheckerBeta, emptyCheckerBetaInput, emptyCounts, analyzeHandProgress, handProgressShanten, tileIndex, type Tile } from "@mahjong-trainer/mahjong-core";
@@ -9,7 +10,7 @@ function own(id:number[], property:number[]) {
 }
 describe("single-round training model",()=>{
   it("makes a deterministic physical 136-tile deal with 3 red fives, 18 fixed draws and 2–4 shanten",()=>{
-    expect(ROUND_BANK_SIZE).toBe(10);const signatures=new Set<string>(),indicators=new Set<Tile>(),shantens:Record<number,number>={};
+    expect(ROUND_BANK_SIZE).toBe(EXPANDED_ROUND_COUNT);const signatures=new Set<string>(),structures=new Set<string>(),sourceSeeds=new Set<number>(),indicators=new Set<Tile>(),shantens:Record<number,number>={};
     for(let seed=1;seed<=ROUND_BANK_SIZE;seed++){
       const d=dealFor(seed);
       expect(d).toEqual(dealFor(seed));
@@ -21,16 +22,16 @@ describe("single-round training model",()=>{
       expect(d.concealed).toHaveLength(13);
       expect(d.draws).toHaveLength(MAX_DRAWS);
       const generated=generateRoundDeal(roundBank[seed-1]!.sourceSeed);expect(d.concealed).toEqual(generated.concealed);expect(d.draws).toEqual(generated.draws);expect(d.indicator).toBe(generated.indicator);
-      signatures.add(canonicalStartingHand(d.concealed));indicators.add(kind(d.indicator));
+      signatures.add(canonicalStartingHand(d.concealed));structures.add(structuralHandKey(d.concealed));sourceSeeds.add(roundBank[seed-1]!.sourceSeed);indicators.add(kind(d.indicator));
       const s=handProgressShanten(countTiles(d.concealed));shantens[s]=(shantens[s]??0)+1;
       expect(s).toBeGreaterThanOrEqual(2);expect(s).toBeLessThanOrEqual(4);
     }
-    expect(signatures.size).toBe(10);expect(indicators.size).toBe(10);expect(Object.keys(shantens)).toEqual(["2","3","4"]);console.log("BANK",shantens);
-    expect(nextRoundNumber(10)).toBe(1);expect(nextRoundNumber(1)).toBe(2);expect(()=>dealFor(11)).toThrow();expect(dealFor(1)).not.toEqual(dealFor(2));
+    expect(signatures.size).toBe(ROUND_BANK_SIZE);expect(structures.size).toBe(ROUND_BANK_SIZE);expect(sourceSeeds.size).toBe(ROUND_BANK_SIZE);expect(indicators.size).toBe(34);expect(shantens).toEqual(SHANTEN_TARGETS);console.log("BANK",shantens);
+    expect(nextRoundNumber(ROUND_BANK_SIZE)).toBe(1);expect(nextRoundNumber(1)).toBe(2);expect(()=>dealFor(ROUND_BANK_SIZE+1)).toThrow();expect(dealFor(1)).not.toEqual(dealFor(2));
   });
   it("provides both wins and exhaustion under repeatable pace-only play, without adapting draws",{timeout:120000},()=>{
     let wins=0,exhausted=0,scoredTradeoffs=0,scoredDominations=0;
-    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++){
+    for(let seed=1;seed<=ORIGINAL_ROUND_COUNT;seed++){
       let state=startRound(seed), original=state.deal.draws.slice();
       while(state.phase==="choose"){
         const chosen=candidateAnalysis(state)[0]!;
@@ -46,11 +47,11 @@ describe("single-round training model",()=>{
       if(state.phase==="won")wins++;else if(state.phase==="exhausted")exhausted++;
     }
     console.log("PACE AUDIT",{wins,exhausted,scoredTradeoffs,scoredDominations});
-    expect(wins).toBeGreaterThan(0);expect(exhausted).toBeGreaterThan(0);expect(wins+exhausted).toBe(10);expect(scoredTradeoffs).toBeGreaterThan(0);expect(scoredDominations).toBeGreaterThan(0);
+    expect(wins).toBeGreaterThan(0);expect(exhausted).toBeGreaterThan(0);expect(wins+exhausted).toBe(ORIGINAL_ROUND_COUNT);expect(scoredTradeoffs).toBeGreaterThan(0);expect(scoredDominations).toBeGreaterThan(0);
   });
   it("guarantees a circle without changing existing circles or poor classifications across diverse legal routes",{timeout:180000},()=>{
     let turns=0,promotions=0,checks=0,random=0x3ec28b9d,firstFallback:null|{seed:number;policy:number;turn:number;steps:number[];selected:number}=null;
-    for(let seed=1;seed<=ROUND_BANK_SIZE;seed++) for(let policy=0;policy<4;policy++){
+    for(let seed=1;seed<=ORIGINAL_ROUND_COUNT;seed++) for(let policy=0;policy<4;policy++){
       let state=startRound(seed);const steps:number[]=[];
       while(state.phase==="choose"){
         const raw=candidateAnalysis(state),hand=currentHand(state);random=(Math.imul(random,1664525)+1013904223)>>>0;

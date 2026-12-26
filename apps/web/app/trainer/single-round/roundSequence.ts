@@ -22,3 +22,14 @@ export function recordManualRound(raw:unknown,size:number,number:number):RoundSe
   const previous=readRoundSequence(raw,size);
   return {remaining:previous.remaining.filter(n=>n!==number),last:number};
 }
+/** Continue an in-progress ten-round cycle on bank expansion. Preserve seen
+ * original rounds; append and shuffle the newly introduced IDs. If the old
+ * cycle already completed, begin a fresh full cycle excluding the boundary repeat.
+ */
+export function migrateRoundSequence(raw:unknown,oldSize:number,newSize:number,random:()=>number=Math.random):RoundSequence {
+  const old=readRoundSequence(raw,oldSize);
+  if(newSize<=oldSize||old.last===null||old.remaining.length===0)return {remaining:[],last:old.last};
+  const remaining=[...old.remaining,...Array.from({length:newSize-oldSize},(_,i)=>i+oldSize+1)];
+  for(let i=remaining.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[remaining[i],remaining[j]]=[remaining[j]!,remaining[i]!]}
+  return {remaining,last:old.last};
+}
