@@ -25,6 +25,9 @@ describe("push-fold table view", () => {
     const ids = [...html.matchAll(/data-tile-id="(\d+)"/g)].map((match) => Number(match[1]));
     expect(ids).toEqual(question.players.flatMap((player) => player.river.map((discard) => discard.tile.id)));
     expect(JSON.stringify(question)).toBe(before);
+    expect(html).not.toContain("リーチなし");
+    const sticks=[...html.matchAll(/data-stick-position="(top|left|right|bottom)" data-riichi-seat="([^"]+)"/g)].map(m=>[m[1],m[2]]);
+    expect(sticks).toEqual(question.players.filter(p=>p.riichi).map(p=>[getPushFoldTableSeat(question.seatWind,p.seat).position,p.seat]));
     for (const player of question.players) {
       expect(pushFoldRiverRows(player.river).flat()).toEqual(player.river);
       expect(pushFoldRiverRows(player.river).every((row) => row.length <= 6)).toBe(true);

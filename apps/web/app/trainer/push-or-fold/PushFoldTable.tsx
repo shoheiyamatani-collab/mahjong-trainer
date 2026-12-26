@@ -22,8 +22,9 @@ export function pushFoldRiverRows(river: RiverTile[]) {
   return Array.from({ length: Math.ceil(river.length / 6) }, (_, row) => river.slice(row * 6, row * 6 + 6));
 }
 
-function attackLabel(player: PushFoldPlayer) {
-  return player.riichi ? `リーチ・${player.riichi.turn}打目` : player.attacking ? "副露の攻撃" : "リーチなし";
+function RiichiStick({player,position}:{player:PushFoldPlayer;position:"top"|"right"|"bottom"|"left"|"zoom"}) {
+  if(!player.riichi)return null;
+  return <span className={styles.riichiStick} role="img" data-stick-position={position} data-riichi-seat={position==="zoom"?undefined:player.seat} aria-label={`${player.seat}家・${player.riichi.turn}打目にリーチ・千点棒`} title={`${player.seat}家・${player.riichi.turn}打目にリーチ`}/>;
 }
 
 function RiverTiles({ player, expanded = false }: { player: PushFoldPlayer; expanded?: boolean }) {
@@ -68,12 +69,13 @@ export function PushFoldTable({ question: q }: { question: PushFoldQuestion }) {
         <div className={styles.tableCenter} aria-label="局の情報">
           <strong>{q.roundWind}{q.roundNumber}局</strong><span>{q.turn}巡目</span>
           <small>{q.honba}本場<br />供託{q.riichiSticks}本</small>
+          {q.players.map(player=><RiichiStick key={player.seat} player={player} position={getPushFoldTableSeat(q.seatWind,player.seat).position}/>)}
         </div>
         {q.players.map((player) => {
           const seat = getPushFoldTableSeat(q.seatWind, player.seat);
           return <section key={player.seat} className={styles.tableSeat} data-table-position={seat.position} data-seat={player.seat} style={{ "--river-angle": `${seat.rotation}deg` } as CSSProperties} aria-label={`${player.seat}家・${seat.relative}の河`}>
             <header className={styles.tablePlayerHeader}>
-              <div><h3><span>{player.seat}家・{seat.relative}</span>{player.seat === "東" ? <small>親</small> : null}</h3><p className={player.riichi || player.attacking ? styles.tableAttack : ""}>{attackLabel(player)}</p></div>
+              <div><h3><span>{player.seat}家・{seat.relative}</span>{player.seat === "東" ? <small>親</small> : null}</h3>{player.attacking&&!player.riichi?<p className={styles.tableAttack}>副露の攻撃</p>:null}</div>
               <button type="button" className={styles.riverZoomButton} aria-label={`${player.seat}家・${seat.relative}の捨て牌を拡大`} title={`${player.seat}家の捨て牌を拡大`} onClick={() => setSelectedSeat(player.seat)}><ZoomIn aria-hidden="true" /></button>
             </header>
             <div className={styles.tableRiverFrame}><RiverTiles player={player} /></div>
@@ -81,7 +83,7 @@ export function PushFoldTable({ question: q }: { question: PushFoldQuestion }) {
         })}
       </div>
     </div>
-    <figcaption className={styles.tableLegend}><span><b>手</b>手出し</span><span><b>ツ</b>ツモ切り</span><span><b>立</b>リーチ宣言</span><span><b>鳴</b>鳴かれた牌</span></figcaption>
+    <figcaption className={styles.tableLegend}><span><b>手</b>手出し</span><span><b>ツ</b>ツモ切り</span><span><b>立</b>リーチ宣言</span><span><span className={styles.riichiStick} data-stick-position="legend" aria-hidden="true"/>リーチ棒</span><span><b>鳴</b>鳴かれた牌</span></figcaption>
     {q.players.some((player) => player.melds.length) ? <div className={styles.tableMelds} aria-label="各家の副露">{q.players.filter((player) => player.melds.length).map((player) => <div key={player.seat}><strong>{player.seat}家・{getPushFoldTableSeat(q.seatWind, player.seat).relative}</strong><PlayerMelds player={player} /></div>)}</div> : null}
     <dialog className={styles.tableDialog} ref={dialogRef} aria-labelledby={`${dialogId}-title`} onClose={() => setSelectedSeat(null)} onKeyDown={(event) => {
       if (event.key !== "Tab") return;
@@ -95,7 +97,7 @@ export function PushFoldTable({ question: q }: { question: PushFoldQuestion }) {
       const bounds = event.currentTarget.getBoundingClientRect();
       if (event.target === event.currentTarget && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialogRef.current?.close();
     }}>
-      {selected ? <><header className={styles.dialogHeader}><div><h2 id={`${dialogId}-title`}>{selected.seat}家・{getPushFoldTableSeat(q.seatWind, selected.seat).relative}{selected.seat === "東" ? "（親）" : ""}</h2><p>{attackLabel(selected)}{selected.attacking && !selected.riichi ? "・テンパイ不明" : ""}</p></div><button type="button" onClick={() => dialogRef.current?.close()} aria-label="閉じる" title="閉じる"><X aria-hidden="true" /></button></header>
+      {selected ? <><header className={styles.dialogHeader}><div><h2 id={`${dialogId}-title`}>{selected.seat}家・{getPushFoldTableSeat(q.seatWind, selected.seat).relative}{selected.seat === "東" ? "（親）" : ""}</h2>{selected.riichi?<p className={styles.zoomRiichi}><RiichiStick player={selected} position="zoom"/>{selected.riichi.turn}打目</p>:selected.attacking?<p>副露の攻撃・テンパイ不明</p>:null}</div><button type="button" onClick={() => dialogRef.current?.close()} aria-label="閉じる" title="閉じる"><X aria-hidden="true" /></button></header>
         <div className={styles.zoomRiver}><RiverTiles player={selected} expanded /></div><div className={styles.zoomMelds}><PlayerMelds player={selected} /></div>
       </> : null}
     </dialog>
