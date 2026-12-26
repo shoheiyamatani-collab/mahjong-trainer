@@ -8,7 +8,7 @@ import { TedashiTrainingClient } from "./TedashiTrainingClient";
 import { loadTrainingQuestions } from "./data/loadQuestions";
 import styles from "./tedashi.module.css";
 
-const title = "手出し・ツモ切りから手牌変化を読む";
+const title = "手出し・ツモ切りから手牌変化を読む（試作）";
 const description = "相手の河と手出し・ツモ切りを見て、牌譜で実際に起きた手牌変化を学ぶ麻雀トレーニング。回答後に手牌を公開し、推測と事実の違いを確認します。";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/training/tedashi-reading" }, robots: getRobotsPolicy("/training/tedashi-reading"), openGraph: { title, description, type: "website", url: "/training/tedashi-reading" } };
 const faq = [

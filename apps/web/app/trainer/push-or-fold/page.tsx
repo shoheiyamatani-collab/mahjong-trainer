@@ -14,7 +14,7 @@ import { actionLabels } from "./pushFoldTypes";
 import shared from "../call-or-pass/call.module.css";
 
 const path = "/trainer/push-or-fold";
-const title = "麻雀 押す？オリる？トレーニング | 手牌価値・安全牌・着順を比べる | 雀フォリオ";
+const title = "麻雀 押す？オリる？トレーニング（試作） | 手牌価値・安全牌・着順を比べる | 雀フォリオ";
 const description = "他家のリーチや仕掛けに対し、手牌価値・安全牌・巡目・点棒を比較する麻雀トレーニング。初級・中級・上級120問で、役・受け入れ・現物・スジ・カベ・オーラス条件を復習できます。";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
 
@@ -37,11 +37,11 @@ export default function PushOrFoldPage() {
   const prepared = buildPushFoldCorpus().map(({ question }) => preparePushFoldQuestion(question));
   const url = `${getSiteUrl()}${path}`;
   return <main data-tone="decisions" className={`shell trainingWorkspacePage ${shared.page}`}>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "押す？オリる？トレーニング", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "押す？オリる？トレーニング（試作）", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "押す？オリる？", item: url }] }} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
     <nav className={shared.breadcrumb} aria-label="パンくず"><Link href="/trainer">麻雀トレーニング</Link><span aria-hidden="true">/</span><span>押す？オリる？</span></nav>
-    <header className={`topbar ${shared.header}`}><div><p className="eyebrow">PUSH OR FOLD</p><h1>押す？オリる？トレーニング</h1></div><a className="secondaryCta" href="#push-fold-learning">学習ガイド</a></header>
+    <header className={`topbar ${shared.header}`}><div><p className="eyebrow">PUSH OR FOLD</p><h1>押す？オリる？トレーニング（試作）</h1></div><a className="secondaryCta" href="#push-fold-learning">学習ガイド</a></header>
     <PushFoldTrainingClient prepared={prepared} />
     <p><Link href="/trainer/combo-theory">コンボ理論トレーニングで、スジ・カベ・フリテンから待ちの組み合わせを数える</Link></p>
     <article id="push-fold-learning" className={`trainerLearningContent articleReadingBody ${shared.guide}`}>

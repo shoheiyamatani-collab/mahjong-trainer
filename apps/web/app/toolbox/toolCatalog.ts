@@ -35,7 +35,7 @@ export function getToolCatalog(includeTedashi = false): ToolCatalogItem[] {
     { id: "score-table", title: "点数早見表", href: "/tools/score-table", description: "親子・ロン・ツモの点数を、符と翻からすばやく確認。", category: "解析・計算", tone: "analysis", level: "初心者", training: false, keywords: ["点数", "符計算", "早見表", "満貫", "翻"] },
     ...trainers,
     { id: "yaku-quiz", title: "役判定クイズ", href: "/training/yaku-quiz", description: "牌姿の役を選び、鳴きや成立条件も確認。", category: "役とルール", tone: "learning", level: "初心者", training: true, keywords: ["役", "タンヤオ", "役牌", "ルール"] },
-    ...(includeTedashi ? [{ id: "tedashi-reading", title: "手出し読みトレーニング", href: "/training/tedashi-reading", description: trainerPresentation["tedashi-reading"]!.summary, category: "実戦判断", tone: "decisions" as const, level: "中級者", training: true, keywords: ["手出し", "ツモ切り", "河", "捨て牌"], screenshot: { src: "/tool-screenshots/tedashi-reading.jpg", alt: "手出し読みの問題画面", width: 1144, height: 539, crop: trainerPresentation["tedashi-reading"]!.crop } }] : [])
+    ...(includeTedashi ? [{ id: "tedashi-reading", title: "手出し読みトレーニング（試作）", href: "/training/tedashi-reading", description: trainerPresentation["tedashi-reading"]!.summary, category: "実戦判断", tone: "decisions" as const, level: "中級者", training: true, keywords: ["手出し", "ツモ切り", "河", "捨て牌"], screenshot: { src: "/tool-screenshots/tedashi-reading.jpg", alt: "手出し読みの問題画面", width: 1144, height: 539, crop: trainerPresentation["tedashi-reading"]!.crop } }] : [])
   ];
 }
 export function filterTools(items: ToolCatalogItem[], query: string, category = "all") {

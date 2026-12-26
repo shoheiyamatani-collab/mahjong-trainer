@@ -10,17 +10,17 @@ import { comboTheoryFaq } from "../../learn/guides/comboTheoryGuide";
 import { ComboTrainingClient } from "./ComboTrainingClient";
 
 const path = "/trainer/combo-theory";
-const title = "麻雀 コンボ理論トレーニング | 待ちの組み合わせを計算・比較 | 雀フォリオ";
+const title = "麻雀 コンボ理論トレーニング（試作） | 待ちの組み合わせを計算・比較 | 雀フォリオ";
 const description = "両面・カンチャン・ペンチャン・シャンポン・単騎のコンボ数を計算。4モードのseed問題生成、フリテン判定、実戦形式、任意入力シミュレーターで守備の数え方を練習します。";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, url: path, type: "website" } };
 
 export default function ComboTheoryPage() {
   const url = `${getSiteUrl()}${path}`;
   return <main className="shell trainingWorkspacePage" data-tone="decisions">
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "コンボ理論トレーニング", url, description, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "コンボ理論トレーニング", item: url }] }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "コンボ理論トレーニング（試作）", url, description, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "コンボ理論トレーニング（試作）", item: url }] }} />
     <nav aria-label="パンくず" className="platformPopularSearches"><Link href="/trainer">麻雀トレーニング</Link><span>コンボ理論</span></nav>
-    <header className="topbar"><div><p className="eyebrow">COMBO THEORY</p><h1>コンボ理論トレーニング</h1><p>待ちの形を数え、スジ・カベ・フリテンの違いを確かめる。</p></div><Link className="secondaryCta" href="/learn/guides/combo-theory">コンボ理論とは？</Link></header>
+    <header className="topbar"><div><p className="eyebrow">COMBO THEORY</p><h1>コンボ理論トレーニング（試作）</h1><p>待ちの形を数え、スジ・カベ・フリテンの違いを確かめる。</p></div><Link className="secondaryCta" href="/learn/guides/combo-theory">コンボ理論とは？</Link></header>
     <ComboTrainingClient />
     <article className="trainerLearningContent articleReadingBody" id="combo-learning">
       <section className="trainerLearningBand"><SectionTitle title="待ちの組み合わせを見える数で学ぶ" /><p>コンボ数は、見えていない物理牌から局所的な待ちの形を作る選び方の数です。自分の手牌、河、副露、ドラ表示牌を4枚から引き、必要な形が何通り残るかを確認します。牌の危険度を一つの実測放銃率に置き換えるツールではありません。</p></section>

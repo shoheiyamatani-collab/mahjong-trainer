@@ -1,4 +1,5 @@
 import roundBank from "./roundBank.json";
+import { goodShapePercent } from "../../analysis/mahjong-tool/beta/candidateRanks";
 import { analyzeCheckerBeta, emptyCheckerBetaInput, analyzeHandProgress, calculateHandScore, doraFromIndicator, emptyCounts, handProgressShanten, tileIndex, tileName, type Counts34, type HandScoreResult, type Tile } from "@mahjong-trainer/mahjong-core";
 
 export const MAX_DRAWS = 18;
@@ -75,6 +76,7 @@ export interface Candidate {
   ukeire: Array<{tile: Tile; remaining:number}>;
   dora: number;
   averagePoints?: number | null;
+  goodShapeRate?: number | null;
 }
 export interface TurnRecord {
   drawIndex: number;
@@ -141,7 +143,7 @@ export function evaluateCandidateValues(state: RoundState, candidates: Candidate
     roundWind:"東",seatWind:"南",draws:Math.max(0,MAX_DRAWS-state.drawIndex-1),estimateUra:true,
     redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:countTiles(river,true),indicators:countTiles(indicators,true)}});
   return candidates.map(c=>{const b=beta.find(x=>x.discard===c.tile && Boolean(x.discardRed)===c.red);
-    return {...c,averagePoints:c.shanten===0?b?.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b?.oneShanten?.withRedAverage??null:null};});
+    return {...c,averagePoints:c.shanten===0?b?.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b?.oneShanten?.withRedAverage??null:null,goodShapeRate:c.shanten===1&&b?.oneShanten?goodShapePercent(b.oneShanten.draws):null};});
 }
 export type DiscardGrade = "good" | "near" | "poor";
 export interface DiscardFeedback { grade: DiscardGrade; reason: string; recommended: Candidate }

@@ -1,4 +1,5 @@
 import roundBank from "./roundBank.json";
+import { goodShapePercent } from "../../analysis/mahjong-tool/beta/candidateRanks";
 import { describe,it,expect } from "vitest";
 import { analyzeCheckerBeta, emptyCheckerBetaInput, emptyCounts, analyzeHandProgress, handProgressShanten, tileIndex, type Tile } from "@mahjong-trainer/mahjong-core";
 import { advanceDraw, candidateAnalysis, checkerHref, countTiles, currentDraw, currentHand, dealFor, generateRoundDeal, canonicalStartingHand, ROUND_BANK_SIZE, nextRoundNumber, evaluateCandidateValues, baseDiscardGrade, gradeDiscard, finalizeDiscard, isRed, kind, MAX_DRAWS, startRound, totalDora, type RoundState, type Candidate } from "./roundModel";
@@ -224,10 +225,10 @@ describe("three-level discard feedback",()=>{
     const rows=candidateAnalysis(state);expect(rows.every(c=>c.averagePoints===undefined)).toBe(true);
     const valued=evaluateCandidateValues(state,rows);const hand=currentHand(state);
     const beta=analyzeCheckerBeta({...emptyCheckerBetaInput(),hand:countTiles(hand),indicators:countTiles([indicator]),roundWind:"東",seatWind:"南",draws:17,estimateUra:true,redFives:{hand:countTiles(hand,true),visible:emptyCounts(),river:emptyCounts(),indicators:countTiles([indicator],true)}});
-    for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b.oneShanten?.withRedAverage??null:null);}
+    for(const c of valued){const b=beta.find(x=>x.discard===c.tile&&Boolean(x.discardRed)===c.red)!;expect(c.averagePoints).toBe(c.shanten===0?b.redAverages?.withRed.tsumoRiichi??null:c.shanten===1?b.oneShanten?.withRedAverage??null:null);expect(c.goodShapeRate).toBe(c.shanten===1&&b.oneShanten?goodShapePercent(b.oneShanten.draws):null);}
     expect(valued.some(c=>c.shanten===0&&c.averagePoints!=null)).toBe(true);
     expect(beta.some(b=>b.redAverages?.withRed.tsumoRiichi!=null&&b.redAverages.withRed.tsumoDama!=null&&b.redAverages.withRed.tsumoRiichi>b.redAverages.withRed.tsumoDama)).toBe(true);
-    expect(valued.some(c=>c.shanten===1&&c.averagePoints!=null)).toBe(true);
+    expect(valued.some(c=>c.shanten===1&&c.averagePoints!=null)).toBe(true);expect(valued.some(c=>c.shanten===1&&c.goodShapeRate!=null)).toBe(true);expect(valued.filter(c=>c.shanten!==1).every(c=>c.goodShapeRate==null)).toBe(true);
     const r=finalizeDiscard(state,draw).records[0]!;expect(r.feedback.grade).toBeDefined();expect(r.selected.averagePoints).not.toBeNull();
   });
 });

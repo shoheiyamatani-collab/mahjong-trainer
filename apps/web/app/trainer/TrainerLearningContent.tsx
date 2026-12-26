@@ -38,7 +38,7 @@ export function TrainerPortal() {
       </section>
 
       <nav className="trainerPortalJumpNav" aria-label="練習分野を選ぶ">
-        {categoryOrder.map(category => <Link data-tone={trainingTone[category]} href={`#trainer-category-${category}`} key={category}>{category}</Link>)}
+        {categoryOrder.map(category => <Link data-tone={trainingTone[category]} href={`#trainer-category-${category}`} key={category}>{category==="実戦判断"?"実戦判断（試作）":category}</Link>)}
         <Link data-tone="learning" href="#trainer-category-yaku">役とルール</Link>
         <Link href="/toolbox">検索する</Link>
       </nav>
@@ -48,7 +48,7 @@ export function TrainerPortal() {
         return (
           <section className="trainerPortalCategory" data-tone={trainingTone[category]} id={`trainer-category-${category}`} aria-labelledby={`trainer-heading-${category}`} key={category}>
             <header>
-              <h2 id={`trainer-heading-${category}`}>{category}</h2>
+              <h2 id={`trainer-heading-${category}`}>{category==="実戦判断"?"実戦判断（試作）":category}</h2>
               <p>{categoryDescriptions[category]}</p>
             </header>
             <div className="trainerPortalGrid">
@@ -60,7 +60,7 @@ export function TrainerPortal() {
         );
       })}
       <section className="trainerPortalCategory" data-tone="learning" id="trainer-category-yaku" aria-labelledby="trainer-heading-yaku"><header><h2 id="trainer-heading-yaku">役とルール</h2><p>牌姿と成立条件を比べ、アガれる役を覚えます。</p></header><div className="trainerPortalGrid"><ToolCard item={getToolCatalog().find(item => item.id === "yaku-quiz")!} /></div></section>
-      {process.env.NODE_ENV === "development" || approvedTedashi.length > 0 ? <section className="trainerPortalCategory" aria-labelledby="trainer-reading-category"><header><h2 id="trainer-reading-category">捨て牌を読む</h2><p>手出しとツモ切りを見て、牌譜上の手牌変化と比べます。</p></header><div className="trainerPortalGrid"><TrainerPortalCard slug="tedashi-reading" href="/training/tedashi-reading" title="手出し読みトレーニング" level="中級者" description="河から候補を考え、回答後に実際の手牌を確認します。相手の意図を断定せず、事実と読みを分ける練習です。" screenshot={{ src: "/tool-screenshots/tedashi-reading.jpg", alt: "手出し読みトレーニングの河と4択問題（合成テストデータ）", width: 1144, height: 539 }} /></div></section> : null}
+      {process.env.NODE_ENV === "development" || approvedTedashi.length > 0 ? <section className="trainerPortalCategory" aria-labelledby="trainer-reading-category"><header><h2 id="trainer-reading-category">捨て牌を読む</h2><p>手出しとツモ切りを見て、牌譜上の手牌変化と比べます。</p></header><div className="trainerPortalGrid"><TrainerPortalCard slug="tedashi-reading" href="/training/tedashi-reading" title="手出し読みトレーニング（試作）" level="中級者" description="河から候補を考え、回答後に実際の手牌を確認します。相手の意図を断定せず、事実と読みを分ける練習です。" screenshot={{ src: "/tool-screenshots/tedashi-reading.jpg", alt: "手出し読みトレーニングの河と4択問題（合成テストデータ）", width: 1144, height: 539 }} /></div></section> : null}
     </div>
   );
 }

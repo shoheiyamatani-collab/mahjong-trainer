@@ -14,7 +14,7 @@ import { riichiQuestions, riichiRepresentativeIds } from "./riichiQuestions";
 import shared from "../call-or-pass/call.module.css";
 
 const path = "/trainer/riichi-or-dama";
-const title = "麻雀 リーチ？ダマ？トレーニング | 待ち・打点・点棒で判断を練習 | 雀フォリオ";
+const title = "麻雀 リーチ？ダマ？トレーニング（試作） | 待ち・打点・点棒で判断を練習 | 雀フォリオ";
 const description = "リーチかダマかを初級・中級・上級の120問で練習。実際の13枚の牌姿で役、待ち、ロン・ツモ点数、フリテン、オーラス条件を比較する雀フォリオ独自の麻雀教材です。";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
 
@@ -73,10 +73,10 @@ export default function RiichiOrDamaPage() {
   const prepared = riichiQuestions.map(prepareRiichiQuestion);
   const url = `${getSiteUrl()}${path}`;
   return <main data-tone="decisions" className={`shell trainingWorkspacePage ${shared.page}`}>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "リーチ？ダマ？トレーニング", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "リーチ？ダマ？トレーニング", item: url }] }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "リーチ？ダマ？トレーニング（試作）", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "リーチ？ダマ？トレーニング（試作）", item: url }] }} />
     <nav className={shared.breadcrumb} aria-label="パンくず"><Link href="/trainer">麻雀トレーニング</Link><span aria-hidden="true">/</span><span>リーチ？ダマ？</span></nav>
-    <header className={`topbar ${shared.header}`}><div><p className="eyebrow">RIICHI OR DAMA</p><h1>リーチ？ダマ？トレーニング</h1></div><a className="secondaryCta" href="#riichi-learning">学習ガイド</a></header>
+    <header className={`topbar ${shared.header}`}><div><p className="eyebrow">RIICHI OR DAMA</p><h1>リーチ？ダマ？トレーニング（試作）</h1></div><a className="secondaryCta" href="#riichi-learning">学習ガイド</a></header>
     <RiichiTrainingClient prepared={prepared} />
     <article className={`trainerLearningContent articleReadingBody ${shared.guide}`} id="riichi-learning">
       <section className="trainerLearningBand"><SectionTitle title="テンパイから、どうアガリを目指すか" /><p>初級は役と点数、中級は待ち・手変わり・巡目、上級は点棒と相手のリーチまで比べます。1回10問を解いた後に、推奨の理由と実際の点数を復習できます。「リーチ寄り」「ダマ寄り」は唯一の正解ではなく、提示した条件で何を重視するかを学ぶための判断です。</p></section>

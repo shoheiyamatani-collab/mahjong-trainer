@@ -56,22 +56,22 @@ export const standaloneTrainerDefinitions = [{
   description: "受け入れ・良形率も比較し、平均打点が最も高い一打を選ぶ3択トレーニング。",
   screenshot: { src: "/tool-screenshots/trainer-highest-score.png", alt: "最高打点何切るの手牌と3択", width: 720, height: 450 }
 }, {
-  slug: "combo-theory", category: "実戦判断" as const, title: "コンボ理論トレーニング",
+  slug: "combo-theory", category: "実戦判断" as const, title: "コンボ理論トレーニング（試作）",
   level: "初級〜上級", focus: "待ちの組み合わせを枚数とフリテンから数える力",
   description: "両面・愚形・縦待ちのコンボ数を、計算・比較・実戦形式・シミュレーターで練習します。",
   screenshot: { src: "/tool-screenshots/trainer-combo-theory.jpg", alt: "コンボ理論の牌とコンボ数回答ボタン", width: 1265, height: 889 }
 }, {
-  slug: "call-or-pass", category: "実戦判断" as const, title: "鳴く？鳴かない？トレーニング",
+  slug: "call-or-pass", category: "実戦判断" as const, title: "鳴く？鳴かない？トレーニング（試作）",
   level: "初級〜上級", focus: "役・速度・打点・守備から鳴き判断を選ぶ力",
   description: "120の実戦・条件比較牌姿でポン・チー・スルーを選び、鳴いた後の手牌と受け入れ、役、打点を比べます。",
   screenshot: { src: "/tool-screenshots/trainer-call-or-pass.jpg", alt: "鳴くかスルーするかを選ぶ手牌、点棒とポン・チー・スルーの回答ボタン", width: 1280, height: 1100 }
 }, {
-  slug: "riichi-or-dama", category: "実戦判断" as const, title: "リーチ？ダマ？トレーニング",
+  slug: "riichi-or-dama", category: "実戦判断" as const, title: "リーチ？ダマ？トレーニング（試作）",
   level: "初級〜上級", focus: "役・待ち・打点・点棒からリーチ判断を比べる力",
   description: "120の門前テンパイでリーチかダマを選び、ロン・ツモ点数、手変わり、守備、オーラス条件を比べます。",
   screenshot: { src: "/tool-screenshots/trainer-riichi-or-dama.jpg", alt: "リーチかダマかを選ぶ13枚の手牌、打牌候補と点棒状況", width: 1265, height: 1087 }
 }, {
-  slug: "push-or-fold", category: "実戦判断" as const, title: "押す？オリる？トレーニング",
+  slug: "push-or-fold", category: "実戦判断" as const, title: "押す？オリる？トレーニング（試作）",
   level: "初級〜上級", focus: "手牌価値と失点リスクを、相手ごとの安全情報から比べる力",
   description: "他家のリーチや仕掛けに対して、手牌価値・安全牌・巡目・点棒状況を比べ、押し引きを判断する練習です。",
   screenshot: { src: "/tool-screenshots/trainer-push-or-fold.jpg", alt: "押し引きを選ぶ自分の手牌と4人の河、リーチ状態と点棒状況", width: 1044, height: 1039 }

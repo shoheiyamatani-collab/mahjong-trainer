@@ -12,7 +12,7 @@ import { parseHand } from "@mahjong-trainer/mahjong-core";
 import { callQuestions, callRepresentativeIds } from "./callQuestions";
 import styles from "./call.module.css";
 
-const title = "麻雀 鳴く？鳴かない？トレーニング | ポン・チー判断を練習 | 雀フォリオ";
+const title = "麻雀 鳴く？鳴かない？トレーニング（試作） | ポン・チー判断を練習 | 雀フォリオ";
 const description = "鳴くかスルーするかを初級・中級・上級の120問で練習。シャンテン数、受け入れ、役、打点、巡目、守備を実際の牌姿で比較する雀フォリオ独自の麻雀教材です。";
 const path = "/trainer/call-or-pass";
 export const metadata: Metadata = { title, description, alternates: { canonical: path }, robots: getRobotsPolicy(path), openGraph: { title, description, type: "website", url: path } };
@@ -30,10 +30,10 @@ export default function CallOrPassPage() {
   const prepared = callQuestions.map((question) => { validateCallQuestion(question); return { question, comparison: compareCallQuestion(question), multipleChiForms: legalCallForms(parseHand(question.hand), question.offered, question.offeredBy).filter((form) => form.action === "chi").length > 1 }; });
   const url = `${getSiteUrl()}${path}`;
   return <main data-tone="decisions" className={`shell trainingWorkspacePage ${styles.page}`}>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "鳴く？鳴かない？トレーニング", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "鳴く？鳴かない？トレーニング", item: url }] }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "鳴く？鳴かない？トレーニング（試作）", description, url, applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: "ja" }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "麻雀トレーニング", item: `${getSiteUrl()}/trainer` }, { "@type": "ListItem", position: 2, name: "鳴く？鳴かない？トレーニング（試作）", item: url }] }} />
     <nav className={styles.breadcrumb} aria-label="パンくず"><Link href="/trainer">麻雀トレーニング</Link><span aria-hidden="true">/</span><span>鳴く？鳴かない？</span></nav>
-    <header className={`topbar ${styles.header}`}><div><p className="eyebrow">CALL OR PASS</p><h1>鳴く？鳴かない？トレーニング</h1></div><a className="secondaryCta" href="#call-learning">学習ガイド</a></header>
+    <header className={`topbar ${styles.header}`}><div><p className="eyebrow">CALL OR PASS</p><h1>鳴く？鳴かない？トレーニング（試作）</h1></div><a className="secondaryCta" href="#call-learning">学習ガイド</a></header>
     <CallTrainingClient prepared={prepared} />
     <article className={`trainerLearningContent ${styles.guide}`} id="call-learning">
       <section className="trainerLearningBand"><SectionTitle title="鳴くか迷ったときに見るポイント" description="鳴ける牌だから鳴くのではなく、何を得て何を失うかを比べます。" /><p>役、速度、打点、巡目、点棒、守備の順に整理すると、チー・ポン・スルーを選んだ理由がはっきりします。初級は役とテンパイ、中級は門前の価値と受け入れ、上級は河と点棒まで含めて練習します。判断が分かれる問題には「寄り」を付け、別の選択を一律に誤りとは扱いません。</p></section>
