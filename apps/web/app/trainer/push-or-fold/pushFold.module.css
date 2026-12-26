@@ -121,9 +121,9 @@
 }
 
 /* Actual 1000-point riichi sticks next to each player's side of the central panel. */
-.tableCenter{position:relative;box-sizing:border-box;padding:12px 10px;--stick-length:clamp(28px,7.5cqi,60px);--stick-thickness:clamp(6px,1.25cqi,9px)}
-.riichiStick{position:relative;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:var(--stick-length,36px);height:var(--stick-thickness,7px);border-radius:2px;border:1px solid #c9c9bd;box-sizing:border-box;background:#fffef0;box-shadow:0 1px 2px #052a2166;color:transparent;pointer-events:none}
-.riichiStick::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#c12c36;flex:none}
+.tableCenter{position:relative;box-sizing:border-box;padding:16px 14px;--stick-length:clamp(42px,12cqi,80px);--stick-thickness:clamp(10px,2cqi,14px)}
+.riichiStick{position:relative;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:var(--stick-length,50px);height:var(--stick-thickness,10px);border-radius:2px;border:1px solid #c9c9bd;box-sizing:border-box;background:#fffef0;box-shadow:0 1px 2px #052a2166;color:transparent;pointer-events:none}
+.riichiStick::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#c12c36;flex:none}
 .tableCenter .riichiStick{position:absolute;z-index:1}
 .tableCenter .riichiStick[data-stick-position="top"]{top:2px;left:50%;transform:translateX(-50%)}
 .tableCenter .riichiStick[data-stick-position="bottom"]{bottom:2px;left:50%;transform:translateX(-50%)}
@@ -131,4 +131,4 @@
 .tableCenter .riichiStick[data-stick-position="left"]{left:2px}
 .tableCenter .riichiStick[data-stick-position="right"]{right:2px}
 .zoomRiichi{display:flex;align-items:center;gap:8px}
-@media(max-width:360px){.tableCenter{padding-inline:9px}.tableCenter strong{font-size:16px}.riichiStick::after{width:3px;height:3px}}
+@media(max-width:360px){.tableCenter{padding-inline:13px}.tableCenter strong{font-size:16px}.riichiStick::after{width:5px;height:5px}}
